@@ -1351,7 +1351,8 @@ function startTask(force) {
         if(!confirm("目前還有保留中的題目，重新抽取會放棄它。確定要重抽嗎？")) return;
     }
 
-    const t = TASKS[Math.floor(Math.random() * TASKS.length)];
+    const t = pickTask();
+    rememberRecentTask(t);
     let extra = "";
     let ans = null;
     let usedLyric = false;
@@ -1381,6 +1382,48 @@ function startTask(force) {
     if(usedLyric) syncData();   // 抽過的歌詞句子記進 collectLog，存到本機和雲端
     renderTaskPage();
     showPage('page-challenge');
+}
+
+// ===== 抽題機率 =====
+// 一般題目權重 1；歌詞猜謎 2；累積型依「那一類已用過幾個答案」：0～9 個 2、10～19 個 1、20 個以上 0.5。
+// 最近抽到的 RECENT_TASK_COUNT 題（記在這支手機）下一次不會抽到。
+const LYRIC_WEIGHT = 2;
+const RECENT_TASK_COUNT = 3;
+
+function taskWeight(t) {
+    if(t.type === "lyric") return LYRIC_WEIGHT;
+    if(t.type === "collect" && COLLECT_META[t.ck]) {
+        const used = getCollectList(t.ck).length;
+        if(used < 10) return 2;
+        if(used < 20) return 1;
+        return 0.5;
+    }
+    return 1;
+}
+
+function getRecentTasks() {
+    const v = lsRead('recent');
+    return Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
+}
+
+function rememberRecentTask(t) {
+    const list = getRecentTasks().filter(x => x !== t.t);
+    list.push(t.t);
+    lsWrite('recent', list.slice(-RECENT_TASK_COUNT));
+}
+
+function pickTask() {
+    const recent = new Set(getRecentTasks());
+    let pool = TASKS.filter(t => !recent.has(t.t));
+    if(pool.length === 0) pool = TASKS.slice();
+    const weights = pool.map(taskWeight);
+    const total = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * total;
+    for(let i = 0; i < pool.length; i++) {
+        r -= weights[i];
+        if(r < 0) return pool[i];
+    }
+    return pool[pool.length - 1];
 }
 
 // 歌詞猜謎抽題：每位玩家抽過的句子不會再出現（抽到就算）。

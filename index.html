@@ -44,6 +44,7 @@
         }
         .btn-main { background: linear-gradient(45deg, #ff4081, #f50057); width: 100%; font-size: 18px;
             box-shadow: 0 4px 10px rgba(245,0,87,0.3); }
+        .btn-main:disabled { background: #444; box-shadow: none; color: #888; cursor: not-allowed; }
         .btn-task { background: linear-gradient(45deg, #2196f3, #00e5ff);
             width: 100%; height: 60px; font-size: 20px; box-shadow: 0 4px 10px rgba(33,150,243,0.3);
         }
@@ -341,8 +342,16 @@
         <div id="task-extra" style="font-size:28px; color:var(--gold); font-weight:900; white-space: pre-wrap;"></div>
         <p id="task-reward" style="color:#aaa;"></p>
         <div id="task-collect-info" style="display:none; text-align:left; font-size:13px; color:#aaa; border-top:1px dashed #444; padding-top:10px; margin-top:5px;"></div>
+        <div id="task-answer-box" style="display:none; border-top:1px dashed #444; padding-top:12px; margin-top:5px;">
+            <div style="display:flex; gap:8px; align-items:center;">
+                <input id="task-answer-input" class="input-field" placeholder="輸入歌名" autocomplete="off"
+                       onkeydown="if(event.key==='Enter') checkLyricAnswer()">
+                <button class="btn-sec" style="width:auto; white-space:nowrap; margin:0;" onclick="checkLyricAnswer()">送出答案</button>
+            </div>
+            <div id="task-answer-msg" style="margin-top:8px; font-size:15px; min-height:20px;"></div>
+        </div>
     </div>
-    <button class="btn-main" onclick="goToSettlement()">✅ 挑戰成功 (前往登錄)</button>
+    <button id="btn-task-success" class="btn-main" onclick="goToSettlement()">✅ 挑戰成功 (前往登錄)</button>
     <button class="btn-sec" onclick="rerollTask()">🎲 消耗1位隨機歌手重抽</button>
     <button class="btn-sec" style="border-color:var(--highlight); color:var(--highlight);" onclick="keepAndHome()">🏠 回主畫面（保留題目）</button>
     <button class="btn-sec" onclick="abandonTask()">🚫 放棄返回（題目作廢）</button>
@@ -1307,8 +1316,16 @@ function migrateTask(task) {
         type: task.type || null,
         extra: task.extra || "",
         st: task.st || null,
-        ck: task.ck || null
+        ck: task.ck || null,
+        ans: task.ans || null,
+        ok: task.ok === true ? true : null
     };
+    // 舊版存下來的歌詞題沒有存答案：用題目那句歌詞回推是哪首歌
+    if (out.type === "lyric" && !out.ans) {
+        const line = String(out.extra || "").trim().replace(/^"|"$/g, "");
+        const hit = LYRICS_DB.find(s => s.lines.includes(line));
+        if (hit) out.ans = hit.song;
+    }
     if (out.type === "num" || out.t === "歌名要有數字：") {
         out.t = "歌名要有【數字】";
         out.type = "collect";
@@ -1332,6 +1349,7 @@ function startTask(force) {
 
     const t = TASKS[Math.floor(Math.random() * TASKS.length)];
     let extra = "";
+    let ans = null;
     
     if(t.type === "zy") {
         extra = VALID_ZHUYIN[Math.floor(Math.random() * VALID_ZHUYIN.length)];
@@ -1339,6 +1357,7 @@ function startTask(force) {
         const songObj = LYRICS_DB[Math.floor(Math.random() * LYRICS_DB.length)];
         const randomLine = songObj.lines[Math.floor(Math.random() * songObj.lines.length)];
         extra = `\n"${randomLine}"`;
+        ans = songObj.song;
     }
     // collect 型不再給隨機答案，由挑戰者自己選擇
 
@@ -1349,7 +1368,9 @@ function startTask(force) {
         type: t.type || null,
         extra: extra,
         st: t.st || null,
-        ck: t.ck || null
+        ck: t.ck || null,
+        ans: ans,
+        ok: null
     };
     persistTask();
     renderTaskPage();
@@ -1406,6 +1427,62 @@ function renderTaskPage() {
         document.getElementById('task-reward').textContent = `獎勵：${currentTask.n} 張卡片`;
         info.style.display = 'none';
         info.innerHTML = "";
+    }
+    renderLyricAnswer();
+}
+
+// ===== 歌詞猜謎：要先輸入正確歌名，才能按「挑戰成功」 =====
+function needsLyricAnswer() {
+    return !!(currentTask && currentTask.type === "lyric" && currentTask.ans && !currentTask.ok);
+}
+
+// 比對時不管大小寫、空白和標點
+function normalizeAnswer(s) {
+    return String(s || "").toLowerCase().replace(/[\s\p{P}\p{S}]/gu, "");
+}
+
+function renderLyricAnswer() {
+    const box = document.getElementById('task-answer-box');
+    const input = document.getElementById('task-answer-input');
+    const msg = document.getElementById('task-answer-msg');
+    const btn = document.getElementById('btn-task-success');
+    const isLyric = !!(currentTask && currentTask.type === "lyric" && currentTask.ans);
+
+    box.style.display = isLyric ? 'block' : 'none';
+    btn.disabled = needsLyricAnswer();
+    btn.textContent = btn.disabled ? "🔒 答對歌名才能完成挑戰" : "✅ 挑戰成功 (前往登錄)";
+
+    if(!isLyric) return;
+    if(currentTask.ok) {
+        input.value = currentTask.ans;
+        input.disabled = true;
+        msg.style.color = "#4caf50";
+        msg.textContent = `答對了！就是《${currentTask.ans}》`;
+    } else {
+        input.value = "";
+        input.disabled = false;
+        msg.textContent = "";
+    }
+}
+
+function checkLyricAnswer() {
+    if(!currentTask || currentTask.type !== "lyric" || !currentTask.ans) return;
+    const input = document.getElementById('task-answer-input');
+    const msg = document.getElementById('task-answer-msg');
+    const guess = normalizeAnswer(input.value);
+    if(!guess) {
+        msg.style.color = "#aaa";
+        msg.textContent = "請先輸入歌名";
+        return;
+    }
+    if(guess === normalizeAnswer(currentTask.ans)) {
+        currentTask.ok = true;
+        persistTask();
+        renderLyricAnswer();
+    } else {
+        msg.style.color = "#ff5252";
+        msg.textContent = "答錯了，再想想看";
+        input.select();
     }
 }
 
@@ -1532,6 +1609,7 @@ function globalExchange() {
 
 function goToSettlement() {
     if(!currentTask) return alert("目前沒有進行中的題目，請先抽取挑戰任務");
+    if(needsLyricAnswer()) return showToast("要先輸入正確的歌名才能完成挑戰");
     renderCollectBox();
     document.getElementById('singer-input-container').innerHTML = "";
     addSingerInputRow();

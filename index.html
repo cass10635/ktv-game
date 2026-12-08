@@ -662,12 +662,14 @@ const COLLECT_META = {
     color:   { label: "顏色", step: 4, ph: "例如：紅、藍色、黑" },
     plant:   { label: "植物", step: 5, ph: "例如：玫瑰、稻香、柳丁" }
 };
-const COLLECT_KEYS = Object.keys(COLLECT_META);
+// lyric：歌詞猜謎抽過的句子（每位玩家各自記錄），跟累積型答案存在同一個 collectLog，
+// 這樣不用改資料庫規則；它不在 COLLECT_META 裡，所以不會被當成累積型題目
+const COLLECT_KEYS = [...Object.keys(COLLECT_META), 'lyric'];
 
 // ==================== 狀態與初始化 ====================
 let myName = "", myRoom = "", collection = {}, singers = { m: [], f: [], g: [] }, currentTask = null;
 let singerHistory = { m: [], f: [], g: [] }; 
-let collectLog = { num: [], animal: [], surname: [], color: [], plant: [] }; // 累積型題目已使用過的答案
+let collectLog = { num: [], animal: [], surname: [], color: [], plant: [], lyric: [] }; // 累積型題目已使用過的答案、抽過的歌詞
 let rankingRef = null; // 保存 ranking 監聽器，避免重複綁定
 let lastRankingData = {}; // 最近一次雲端排行資料（用來與本機即時狀態合併）
 
@@ -1352,14 +1354,15 @@ function startTask(force) {
     const t = TASKS[Math.floor(Math.random() * TASKS.length)];
     let extra = "";
     let ans = null;
+    let usedLyric = false;
     
     if(t.type === "zy") {
         extra = VALID_ZHUYIN[Math.floor(Math.random() * VALID_ZHUYIN.length)];
     } else if(t.type === "lyric") {
-        const songObj = LYRICS_DB[Math.floor(Math.random() * LYRICS_DB.length)];
-        const randomLine = songObj.lines[Math.floor(Math.random() * songObj.lines.length)];
-        extra = `\n"${randomLine}"`;
-        ans = songObj.song;
+        const pick = pickLyric();
+        extra = `\n"${pick.line}"`;
+        ans = pick.song;
+        usedLyric = true;
     }
     // collect 型不再給隨機答案，由挑戰者自己選擇
 
@@ -1375,8 +1378,29 @@ function startTask(force) {
         ok: null
     };
     persistTask();
+    if(usedLyric) syncData();   // 抽過的歌詞句子記進 collectLog，存到本機和雲端
     renderTaskPage();
     showPage('page-challenge');
+}
+
+// 歌詞猜謎抽題：每位玩家抽過的句子不會再出現（抽到就算）。
+// 先從「還有沒抽過句子的歌」裡選一首，再從那首沒抽過的句子選一句；
+// 一首歌的句子全部抽過，那首歌就不會再出現。全部抽完就清空重來。
+function pickLyric() {
+    if(!Array.isArray(collectLog.lyric)) collectLog.lyric = [];
+    const used = new Set(collectLog.lyric.map(normCollect));
+    let songs = LYRICS_DB
+        .map(s => ({ song: s.song, lines: s.lines.filter(l => !used.has(normCollect(l))) }))
+        .filter(s => s.lines.length > 0);
+    if(songs.length === 0) {
+        collectLog.lyric = [];
+        songs = LYRICS_DB.map(s => ({ song: s.song, lines: s.lines.slice() }));
+        showToast("歌詞題全部抽過一輪了，重新開始！");
+    }
+    const s = songs[Math.floor(Math.random() * songs.length)];
+    const line = s.lines[Math.floor(Math.random() * s.lines.length)];
+    collectLog.lyric.push(line);
+    return { song: s.song, line: line };
 }
 
 // 依 currentTask 把挑戰頁畫出來（重新整理後也能還原）

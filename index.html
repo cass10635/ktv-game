@@ -1947,6 +1947,40 @@ window.handleThumbError = function(img, group, member) {
     img.src = getCardImage(group, member);
 };
 
+// 大圖先顯示小圖（已經預先載好，馬上出現），原圖下載完再換上去，不用等
+function setCardImage(img, group, member) {
+    const full = getCardImage(group, member);
+    img.dataset.want = full;
+    img.onerror = function() { handleThumbError(this, group, member); };
+    img.src = getCardThumb(group, member);
+    img.style.filter = "blur(2px)";             // 小圖放大會糊，先柔化，原圖到了再拿掉
+    const hi = new Image();
+    hi.onload = function() {
+        if (img.dataset.want !== full) return;   // 已經換成別張卡了
+        img.onerror = function() { handleImgError(this, member); };
+        img.src = full;
+        img.style.filter = "";
+    };
+    hi.onerror = function() {
+        if (img.dataset.want === full) img.style.filter = "";
+    };
+    hi.src = full;
+}
+
+// 打開網頁就在背景把所有小圖（共約 1 MB）載好並留在記憶體，
+// 之後打開蒐集冊、抽卡、點開卡片都不用等小圖下載
+const thumbCache = [];
+function preloadThumbs() {
+    for (const g in GIRL_GROUPS) {
+        GIRL_GROUPS[g].forEach(m => {
+            const im = new Image();
+            im.src = getCardThumb(g, m);
+            thumbCache.push(im);
+        });
+    }
+}
+window.addEventListener('load', () => setTimeout(preloadThumbs, 200));
+
 window.handleImgError = function(img, member) {
     img.onerror = null; 
     const safe = encodeURIComponent(String(member || "?")).replace(/'/g, "%27");
@@ -1969,9 +2003,8 @@ function renderDrawResult(cards) {
         }
 
         const img = document.createElement('img');
-        img.src = getCardImage(p.g, p.m);
         img.style.cssText = "width:100px; height:140px; background:#333; border-radius:5px; margin-bottom:5px; object-fit:cover;";
-        img.onerror = function() { handleImgError(this, p.m); };
+        setCardImage(img, p.g, p.m);
 
         const nameEl = document.createElement('div');
         nameEl.style.cssText = "font-size:12px; font-weight:bold;";
@@ -2112,7 +2145,6 @@ function renderCollection() {
 
             const img = document.createElement('img');
             img.className = "card-thumb";
-            img.loading = "lazy";   // 捲到畫面上才下載
             img.onerror = function() { handleThumbError(this, g, m); };
             img.src = getCardThumb(g, m);
             img.style.opacity = num ? 1 : 0.3;
@@ -2144,10 +2176,7 @@ function renderCollection() {
 
 function openCardView(group, member) {
     const imgEl = document.getElementById('view-img');
-    if (imgEl) {
-        imgEl.src = getCardImage(group, member);
-        imgEl.onerror = function() { handleImgError(this, member); };
-    }
+    if (imgEl) setCardImage(imgEl, group, member);
     
     document.getElementById('view-name').textContent = member;
     document.getElementById('view-group').textContent = group;

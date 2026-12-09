@@ -1,0 +1,296 @@
+[
+{
+"group": "BLACKPINK",
+"c1": "#F7A7BB",
+"c2": "#1A1A1A",
+"basis": "應援",
+"note": "粉紅＋黑（YG 周邊常用，沒正式公布）"
+},
+{
+"group": "aespa",
+"c1": "#A78BFA",
+"c2": "#7CF2C4",
+"basis": "官方",
+"note": "Aurora 極光（官方沒給色碼，用紫綠極光表現）"
+},
+{
+"group": "IVE",
+"c1": "#E50914",
+"c2": "#7A1FA2",
+"basis": "推測",
+"note": "紅（無官方色，粉絲資料互相矛盾）"
+},
+{
+"group": "NewJeans",
+"c1": "#3A6EA5",
+"c2": "#F7C8D8",
+"basis": "推測",
+"note": "丹寧藍＋兔子粉（無官方色）"
+},
+{
+"group": "ITZY",
+"c1": "#C8FF00",
+"c2": "#FF2E88",
+"basis": "應援",
+"note": "Neon 螢光（色碼是近似值）"
+},
+{
+"group": "LE SSERAFIM",
+"c1": "#7BA4DB",
+"c2": "#2E4A7D",
+"basis": "官方",
+"note": "Fearless Blue（PANTONE 7453C）"
+},
+{
+"group": "(G)I-DLE",
+"c1": "#FF1E3C",
+"c2": "#7B4DAA",
+"basis": "官方",
+"note": "Neon Red＋Chic Violet"
+},
+{
+"group": "NMIXX",
+"c1": "#4A6CF7",
+"c2": "#9BE7FF",
+"basis": "推測",
+"note": "藍（無團體色，只有成員色）"
+},
+{
+"group": "BabyMonster",
+"c1": "#E60012",
+"c2": "#1A1A1A",
+"basis": "應援",
+"note": "紅＋黑（YG 周邊常用）"
+},
+{
+"group": "TWICE",
+"c1": "#FCC89B",
+"c2": "#FF5FA2",
+"basis": "官方",
+"note": "Apricot＋Neon Magenta"
+},
+{
+"group": "ILLIT",
+"c1": "#F9B6CF",
+"c2": "#A9D8F5",
+"basis": "推測",
+"note": "粉＋天空藍（無官方色）"
+},
+{
+"group": "Red Velvet",
+"c1": "#F4A08C",
+"c2": "#E25B6A",
+"basis": "官方",
+"note": "Pastel Coral"
+},
+{
+"group": "MEOVV",
+"c1": "#FF2E88",
+"c2": "#1A1A1A",
+"basis": "推測",
+"note": "桃紅＋黑（黑貓概念）"
+},
+{
+"group": "QWER",
+"c1": "#9ADCF5",
+"c2": "#5AA9E6",
+"basis": "推測",
+"note": "天空藍（無官方色）"
+},
+{
+"group": "IZ*ONE",
+"c1": "#F7A1B5",
+"c2": "#A6D5F7",
+"basis": "應援",
+"note": "玫瑰粉＋天空藍"
+},
+{
+"group": "Gfriend",
+"c1": "#00ABC0",
+"c2": "#5F4B8B",
+"basis": "官方",
+"note": "Scuba Blue＋Ultra Violet（另有 Cloud Dancer 白）"
+},
+{
+"group": "EXID",
+"c1": "#CA4F8B",
+"c2": "#7474C1",
+"basis": "官方",
+"note": "Eclipse（PANTONE 7432C、272C，另有 7499C 淡黃）"
+},
+{
+"group": "Girls' Generation",
+"c1": "#F7B7C3",
+"c2": "#E8829A",
+"basis": "官方",
+"note": "Pastel Rose Pink"
+},
+{
+"group": "tripleS",
+"c1": "#AB62B4",
+"c2": "#1A1A1A",
+"basis": "推測",
+"note": "紫＋黑（無團體色，只有成員色）"
+},
+{
+"group": "fromis_9",
+"c1": "#A8E6CF",
+"c2": "#F6C6D0",
+"basis": "應援",
+"note": "薄荷＋粉（只有粉絲資料庫這樣寫）"
+},
+{
+"group": "FIFTY FIFTY",
+"c1": "#FFC8DD",
+"c2": "#FF8FB8",
+"basis": "應援",
+"note": "淺粉＋白"
+},
+{
+"group": "KISS OF LIFE",
+"c1": "#D7262F",
+"c2": "#1A1A1A",
+"basis": "推測",
+"note": "紅＋黑（應援棒是黑色愛心）"
+},
+{
+"group": "STAYC",
+"c1": "#E1253C",
+"c2": "#FFB3C1",
+"basis": "推測",
+"note": "紅（2020 有公布官方色，但查不到名稱）"
+},
+{
+"group": "APINK",
+"c1": "#FF4D8D",
+"c2": "#FFC2D6",
+"basis": "官方",
+"note": "Strawberry Pink"
+},
+{
+"group": "MAMAMOO",
+"c1": "#6BBF59",
+"c2": "#CDEB9E",
+"basis": "應援",
+"note": "綠（蘿蔔應援棒）"
+},
+{
+"group": "CLC",
+"c1": "#FFCD00",
+"c2": "#8E1F5E",
+"basis": "官方",
+"note": "Supernova＋Rose Bud Cherry（另有 Blue Stone 綠）"
+},
+{
+"group": "AOA",
+"c1": "#C9A227",
+"c2": "#1A1A1A",
+"basis": "推測",
+"note": "金＋黑（無官方色）"
+},
+{
+"group": "2NE1",
+"c1": "#FF1493",
+"c2": "#1A1A1A",
+"basis": "官方",
+"note": "Hot Pink"
+},
+{
+"group": "4minute",
+"c1": "#9B6DC6",
+"c2": "#D9C2F0",
+"basis": "官方",
+"note": "Pearl Purple"
+},
+{
+"group": "After School",
+"c1": "#8E9CDB",
+"c2": "#C3CBF0",
+"basis": "官方",
+"note": "Pearl Metal Periwinkle"
+},
+{
+"group": "I.O.I",
+"c1": "#F59AC0",
+"c2": "#FFD6E7",
+"basis": "推測",
+"note": "粉（無官方色）"
+},
+{
+"group": "f(x)",
+"c1": "#9FAEDB",
+"c2": "#7C8BD0",
+"basis": "官方",
+"note": "Pearl Light Periwinkle（原色太淡，調深一點）"
+},
+{
+"group": "KARA",
+"c1": "#F9C3A1",
+"c2": "#E98A6B",
+"basis": "官方",
+"note": "Pearl Peach"
+},
+{
+"group": "Miss A",
+"c1": "#B3122E",
+"c2": "#F28C9B",
+"basis": "推測",
+"note": "深紅（無官方色）"
+},
+{
+"group": "SISTAR",
+"c1": "#E0218A",
+"c2": "#FF9ACB",
+"basis": "官方",
+"note": "Fuchsia"
+},
+{
+"group": "T-ara",
+"c1": "#E3D3A8",
+"c2": "#B89B5E",
+"basis": "官方",
+"note": "Pearl Ivory（原色太淡，調深一點）"
+},
+{
+"group": "RESCENE",
+"c1": "#C8A2E0",
+"c2": "#8E6BBF",
+"basis": "推測",
+"note": "淡紫（香氣概念）"
+},
+{
+"group": "H1-KEY",
+"c1": "#8FB0E3",
+"c2": "#5C7FC7",
+"basis": "推測",
+"note": "淺藍（無官方色）"
+},
+{
+"group": "Hearts2Hearts",
+"c1": "#8FD3FF",
+"c2": "#4FA8E0",
+"basis": "應援",
+"note": "Sky Blue（SM 粉絲色）"
+},
+{
+"group": "KiiiKiii",
+"c1": "#B5E61D",
+"c2": "#FF7AC8",
+"basis": "推測",
+"note": "萊姆綠（Y2K 概念）"
+},
+{
+"group": "A2O LITE",
+"c1": "#00E5FF",
+"c2": "#7A5CFF",
+"basis": "推測",
+"note": "霓虹青（出道曲 NEON）"
+},
+{
+"group": "BESTie",
+"c1": "#98E2C6",
+"c2": "#4FB99A",
+"basis": "推測",
+"note": "薄荷綠（無官方色）"
+}
+]

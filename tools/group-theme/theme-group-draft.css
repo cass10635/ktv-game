@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@400;700;900&display=swap');
+:root {
+  --g1:#ff6f9f; --g2:#b9a6ff; --g1-ink:#fff; --g2-ink:#fff;
+  --g-tint: color-mix(in srgb, var(--g1) 9%, #fffaf7);
+  --g-dot: color-mix(in srgb, var(--g1) 28%, #ffffff);
+  --g-deep: color-mix(in srgb, var(--g1) 70%, #000);
+  --g2-deep: color-mix(in srgb, var(--g2) 70%, #000);
+  --bg-dark: var(--g-tint); --card-bg:#fff;
+  --accent: var(--g1); --highlight: var(--g-deep); --gold:#d99a00;
+}
+body { font-family:'Noto Sans TC',sans-serif !important; color:#352b33 !important; background-color:var(--g-tint) !important; background-image:radial-gradient(var(--g-dot) 1.2px,transparent 1.2px) !important; background-size:18px 18px !important; }
+.header { background:rgba(255,255,255,.94) !important; border-bottom:none !important; box-shadow:0 3px 0 var(--g1), 0 6px 0 var(--g2); }
+#display-name { color:var(--g-deep) !important; }
+button { border-radius:999px !important; }
+.btn-main, .btn-task { background:var(--g1) !important; color:var(--g1-ink) !important; box-shadow:0 6px 0 var(--g-deep) !important; text-shadow:none !important; border:none !important; }
+.btn-book { background:var(--g2) !important; color:var(--g2-ink) !important; box-shadow:0 6px 0 var(--g2-deep) !important; border:none !important; }
+.btn-sec { background:#fff !important; border:2px solid color-mix(in srgb, var(--g1) 25%, #fff) !important; color:#6d5f68 !important; }
+.btn-singer-ex { background:#ffd56b !important; color:#5a4100 !important; box-shadow:0 5px 0 #e8b94a !important; }
+.home-singer-section, #card-stat-box, #ranking-box, .task-box, .group-section, #book-summary { background:#fff !important; border:none !important; border-radius:22px !important; box-shadow:0 6px 20px color-mix(in srgb, var(--g1) 18%, transparent) !important; color:#352b33 !important; }
+#home-card-stat, #ranking-list, #task-desc { color:#352b33 !important; }
+.member-card { background:color-mix(in srgb, var(--g1) 6%, #fff) !important; border:none !important; border-radius:10px !important; color:#352b33 !important; }
+.member-card.owned { background:#fff !important; padding:6px 6px 4px !important; box-shadow:0 0 0 2px var(--g1), 0 3px 10px rgba(0,0,0,.12) !important; }
+.member-card.has-dupe { box-shadow:0 0 0 3px var(--g2), 0 3px 10px rgba(0,0,0,.12) !important; }
+.card-thumb { border-radius:6px !important; }
+.card-view-content { background:#fff !important; border:none !important; border-radius:24px !important; box-shadow:0 0 0 4px var(--g1), 0 10px 40px rgba(0,0,0,.25) !important; color:#352b33 !important; }
+.card-big-name { color:#352b33 !important; font-family:'Fredoka','Noto Sans TC',sans-serif; }
+.card-big-group { color:var(--g-deep) !important; }
+#draw-modal, #card-view-modal { background:color-mix(in srgb, var(--g1) 25%, rgba(255,255,255,.8)) !important; }
+.draw-card-wrap { background:#fff !important; border:none !important; border-radius:12px !important; box-shadow:0 0 0 2px var(--g1), 0 4px 14px rgba(0,0,0,.18) !important; color:#352b33 !important; }
+.draw-card-wrap.is-new { box-shadow:0 0 0 3px var(--g2), 0 4px 14px rgba(0,0,0,.18) !important; }
+.tag-display { border-radius:999px !important; }
+.input-field { background:#fff !important; color:#352b33 !important; }
+/* 專屬橫幅 */
+.g-banner { margin:0 0 16px; border-radius:22px; padding:16px 16px 14px; text-align:left; color:var(--g1-ink); background:linear-gradient(120deg,var(--g1) 0%,var(--g1) 45%,var(--g2) 100%); box-shadow:0 6px 0 var(--g-deep); position:relative; overflow:hidden; }
+.g-banner .g-label { font-size:11px; font-weight:700; letter-spacing:2px; opacity:.85; }
+.g-banner .g-name { font-family:'Fredoka','Noto Sans TC',sans-serif; font-size:30px; font-weight:700; line-height:1.1; margin:2px 0 10px; }
+.g-banner .g-faces { display:flex; }
+.g-banner .g-faces img { width:38px; height:38px; border-radius:50%; object-fit:cover; object-position:top; border:2px solid #fff; margin-right:-8px; background:#fff; }
+.g-banner .g-crown { position:absolute; right:14px; top:10px; font-size:30px; }

@@ -35,6 +35,7 @@
 
 - 換外觀風格（2026-12-09 討論中）：方向是「集滿一團解鎖那團的專屬風格」，以 B 偶像小卡冊為共用版型，每團只換主色、副色，主畫面加成員照片橫幅。42 團的預覽在外觀風格白板下半部。草稿：`tools/group-theme/group-colors.json`（每團 c1／c2、依據：官方／應援／推測）、`tools/group-theme/theme-group-draft.css`（用 CSS 變數 `--g1`、`--g2`）。還沒進 `index.html`。
   - 只換顏色，擁有者覺得「大同小異沒什麼特殊性」。改成每團有自己的版型、字型、背景圖案、飄動小圖案、粉絲名稱號，先做了 4 團樣品（aespa 科幻金屬、BLACKPINK 黑色專輯、TWICE 糖果小卡、MAMAMOO 蘿蔔趣味），在白板最下面。草稿：`tools/group-theme/samples-4groups.css`、`samples-4groups.js`（body 加 `th-<團>` class）。等擁有者看樣品。
+  - 擁有者看了 4 團樣品說有趣，要每團參考自己的作品（例：NewJeans 用兔子），團名字型參考專輯或 LOGO 的字體感覺。做法：每團查了粉絲名、作品裡的代表物、LOGO 字體風格（`tools/group-theme/research/`），團名用感覺接近的 Google Fonts（不照抄 LOGO 字形），圖案自己畫（`icons.js`，71 個）。42 團分到 8 種版型（`themes.css`：cyber／album／candy／sticker／dreamy／y2k／street／retro），每團設定在 `themes-data.js`（`why` 寫參考了哪些作品），`theme-engine.js` 套用。測試頁網址參數 `?gt=<團名>`。2026-12-09 做到：42 團截圖中，還沒放上白板。
   - 預覽截圖用無頭 Chromium：`--virtual-time-budget`（不要用 `--timeout`，它會中斷載入），每次用新的 `--user-data-dir`（不然會讀到上次的本機紀錄、跳出還原提示）。
   - 團體 LOGO：已說明風險（商標與著作權，跟成員照片同一類；最可能的後果是權利人向 GitHub 檢舉、要求下架）。要放的話由擁有者自己找檔案、上傳到 `images/logos/`，有 LOGO 就顯示，沒有就顯示團名。Claude 不自己上網下載 LOGO。
   - 正式做之前要先把寫死在 JS 裡的顏色（`cssText`、行內 `style`）收進樣式表。

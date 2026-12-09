@@ -200,3 +200,49 @@ body.th { font-family:'Noto Sans TC',sans-serif !important; color:var(--ink) !im
 .b-retro .sb { background:var(--c1); border:4px double var(--ink); color:var(--c1-ink); border-radius:4px; }
 .b-retro .sb-faces img { border-radius:50%; border:2px solid var(--ink); filter:sepia(.2); }
 .b-retro .fx { opacity:.6; }
+
+/* ===== 介面圖示（ui-icons.js 把表情符號換成 .ti） ===== */
+.ti { display:inline-block; width:1.15em; height:1.15em; vertical-align:-.2em; margin-right:.3em; position:relative; }
+.ti::before { content:''; position:absolute; inset:0; -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:center; mask-position:center; background:var(--ti-fill, currentColor); }
+.th .score-display .ti, .th .group-name .ti { margin:0 0 0 .2em; }
+/* 按鈕上的圖示跟著按鈕文字色 */
+.th button .ti { --ti-fill: currentColor; }
+.b-cyber { --ti-fill: linear-gradient(135deg, var(--c2), var(--c1)); }
+.b-cyber .ti { filter: drop-shadow(0 0 3px var(--c2)); }
+.b-cyber button .ti { filter:none; }
+.b-album { --ti-fill: var(--c1); }
+.b-album .ti::before { -webkit-mask-size:85%; mask-size:85%; }
+.b-album .ti { background: color-mix(in srgb, var(--c1) 18%, transparent); }
+.b-candy { --ti-fill: linear-gradient(180deg, color-mix(in srgb, var(--c1) 70%, #fff), var(--c1)); }
+.b-candy .ti { filter: drop-shadow(0 1.5px 0 var(--c1-deep)); }
+.b-sticker { --ti-fill: var(--c1); }
+.b-sticker .ti { filter: drop-shadow(1px 0 0 var(--ink)) drop-shadow(-1px 0 0 var(--ink)) drop-shadow(0 1px 0 var(--ink)) drop-shadow(0 -1px 0 var(--ink)) drop-shadow(1.5px 1.5px 0 var(--ink)); transform: rotate(-8deg); }
+.b-sticker button .ti { --ti-fill:#fff; }
+.b-dreamy { --ti-fill: linear-gradient(135deg, var(--c1), var(--c2)); }
+.b-dreamy .ti { filter: drop-shadow(0 0 4px rgba(255,255,255,.9)); }
+.b-y2k { --ti-fill: linear-gradient(180deg, color-mix(in srgb, var(--c1) 45%, #fff) 0%, var(--c1) 55%, var(--c1-deep) 100%); }
+.b-y2k .ti { filter: drop-shadow(.8px 0 0 var(--ink)) drop-shadow(-.8px 0 0 var(--ink)) drop-shadow(0 .8px 0 var(--ink)) drop-shadow(0 -.8px 0 var(--ink)); }
+.b-y2k button .ti { --ti-fill:#fff; filter:none; }
+.b-street { --ti-fill: var(--c1); }
+.b-street .ti { filter: drop-shadow(2px 2px 0 var(--c2)); transform: skewX(-8deg); }
+.b-street button .ti { filter: drop-shadow(1.5px 1.5px 0 rgba(0,0,0,.5)); }
+.b-retro { --ti-fill: var(--c1-deep); }
+.b-retro .ti { border:1.5px solid var(--ink); border-radius:50%; background:#faf4e8; width:1.35em; height:1.35em; vertical-align:-.3em; }
+.b-retro .ti::before { inset:18%; }
+.b-retro button .ti { background:transparent; border-color:currentColor; }
+
+/* ===== 歌手名冊外框：保留 男（藍）／女（粉）／團體（綠）的分別，造型跟著版型 ===== */
+.th .tag-display { --tc: #3d8bfd; transition:none; }
+.th .tag-display.f { --tc: #ff4f8b; } .th .tag-display.g { --tc: #2fb36b; }
+.b-cyber .tag-display { background: color-mix(in srgb, var(--tc) 12%, transparent) !important; color: color-mix(in srgb, var(--tc) 55%, #fff) !important; border:1px solid var(--tc) !important; border-radius:0 !important; clip-path: polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px); box-shadow: inset 0 0 8px color-mix(in srgb, var(--tc) 40%, transparent); }
+.b-album .tag-display { background:#151515 !important; color:#f4f4f4 !important; border:none !important; border-left:4px solid var(--tc) !important; border-radius:0 !important; letter-spacing:.5px; }
+.b-street .tag-display { background: var(--tc) !important; color:#111 !important; border:none !important; border-radius:2px !important; font-weight:800; transform: skewX(-8deg); box-shadow: 2px 2px 0 #000; }
+.b-candy .tag-display { background: color-mix(in srgb, var(--tc) 18%, #fff) !important; color: color-mix(in srgb, var(--tc) 70%, #000) !important; border:2px solid #fff !important; border-radius:999px !important; box-shadow: 0 3px 0 color-mix(in srgb, var(--tc) 45%, #fff); padding:4px 10px !important; }
+.b-sticker .tag-display { background:#fff !important; color: var(--ink) !important; border:2px solid var(--ink) !important; border-radius:10px !important; box-shadow: 2px 2px 0 var(--tc); }
+.b-sticker .tag-display:nth-child(odd) { transform: rotate(-2deg); } .b-sticker .tag-display:nth-child(even) { transform: rotate(1.5deg); }
+.b-sticker .tag-display::before { content:''; width:8px; height:8px; border-radius:50%; background: var(--tc); border:1.5px solid var(--ink); }
+.b-dreamy .tag-display { background: rgba(255,255,255,.6) !important; color: color-mix(in srgb, var(--tc) 75%, #000) !important; border:1px solid #fff !important; border-radius:999px !important; box-shadow: 0 0 10px color-mix(in srgb, var(--tc) 35%, transparent); backdrop-filter: blur(6px); }
+.b-y2k .tag-display { background: linear-gradient(180deg, #fff 0%, color-mix(in srgb, var(--tc) 30%, #fff) 55%, color-mix(in srgb, var(--tc) 50%, #fff) 100%) !important; color: var(--ink) !important; border:1.5px solid var(--ink) !important; border-radius:999px !important; box-shadow: inset 0 1px 0 #fff; }
+.b-retro .tag-display { background:#fffaf0 !important; color: color-mix(in srgb, var(--tc) 70%, #000) !important; border:1.5px dashed color-mix(in srgb, var(--tc) 70%, #000) !important; border-radius:3px !important; font-family: 'Noto Serif TC', serif; }
+.b-y2k .btn-book .ti, .b-y2k .btn-sec .ti { --ti-fill: var(--c1-deep); }
+.b-sticker .btn-book .ti, .b-sticker .btn-sec .ti { --ti-fill: var(--c1); }

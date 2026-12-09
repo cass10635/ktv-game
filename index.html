@@ -955,6 +955,7 @@ function initGame() {
             // 一律走 syncData：畫面 → 本機 → 雲端，確保三邊一致
             showPage('page-home');
             syncData();
+            preloadOwnedFull();   // 背景下載已擁有卡片的原圖，點開時不用等
             clearLegacyLocal();   // 舊版備份已搬進「房號+暱稱」的新 key，移除避免跨房汙染
             if (useLocal && localRev > cloudRev) {
                 showToast("已從本機備份還原較新的紀錄，正在補傳到雲端");
@@ -1998,6 +1999,28 @@ function setCardImage(img, group, member) {
         img.onerror = function() { handleImgError(this, member); };   // 原圖壞了就用小圖，小圖也沒有才顯示名字
         img.src = getCardThumb(group, member);
     }, { once: true });
+}
+
+// 登入後在背景下載已擁有卡片的原圖（一次 3 張，不影響操作）。
+// 留在 fullCache，之後點開卡片直接顯示，不用再問伺服器。換人登入會重新排。
+let preloadRun = 0;
+const PRELOAD_START_MS = 1500;   // 先讓主畫面和小圖載完
+const PRELOAD_PARALLEL = 3;
+function preloadOwnedFull() {
+    const run = ++preloadRun;
+    const queue = [];
+    for (const g in GIRL_GROUPS) {
+        GIRL_GROUPS[g].forEach(m => { if (collection[getSafeKey(g, m)]) queue.push([g, m]); });
+    }
+    const next = () => {
+        if (run !== preloadRun || !queue.length) return;
+        const [g, m] = queue.shift();
+        const im = loadFull(g, m);
+        if (im.complete) { next(); return; }
+        im.addEventListener('load', next, { once: true });
+        im.addEventListener('error', next, { once: true });
+    };
+    setTimeout(() => { for (let i = 0; i < PRELOAD_PARALLEL; i++) next(); }, PRELOAD_START_MS);
 }
 
 // 打開網頁就在背景把所有小圖（共約 1 MB）載好並留在記憶體，

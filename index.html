@@ -1949,24 +1949,55 @@ window.handleThumbError = function(img, group, member) {
     img.src = getCardImage(group, member);
 };
 
-// 大圖先顯示小圖（已經預先載好，馬上出現），原圖下載完再換上去，不用等
+// 原圖下載過就留在這裡，同一張不用再等
+const fullCache = {};
+function loadFull(group, member) {
+    const url = getCardImage(group, member);
+    if (!fullCache[url]) {
+        const im = new Image();
+        im.src = url;
+        fullCache[url] = im;
+    }
+    return fullCache[url];
+}
+
+const BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const THUMB_DELAY_MS = 300;   // 原圖這段時間內到了就直接顯示，不先閃一下模糊的小圖
+
+// 大圖：原圖已經下載過就直接顯示；還沒有的話，等一下還沒到才先放小圖（已經預先載好），
+// 原圖下載完再換上去
 function setCardImage(img, group, member) {
     const full = getCardImage(group, member);
     img.dataset.want = full;
-    img.onerror = function() { handleThumbError(this, group, member); };
-    img.src = getCardThumb(group, member);
-    img.style.filter = "blur(2px)";             // 小圖放大會糊，先柔化，原圖到了再拿掉
-    const hi = new Image();
-    hi.onload = function() {
+    const hi = loadFull(group, member);
+    const showFull = () => {
         if (img.dataset.want !== full) return;   // 已經換成別張卡了
         img.onerror = function() { handleImgError(this, member); };
         img.src = full;
         img.style.filter = "";
+        img.style.objectPosition = "";
     };
-    hi.onerror = function() {
-        if (img.dataset.want === full) img.style.filter = "";
-    };
-    hi.src = full;
+    if (hi.complete && hi.naturalWidth > 0) { showFull(); return; }
+
+    img.onerror = null;
+    img.src = BLANK_IMG;                          // 先清掉上一張，避免看到別人的卡
+    img.style.filter = "";
+    const timer = setTimeout(() => {
+        if (img.dataset.want !== full || (hi.complete && hi.naturalWidth > 0)) return;
+        img.onerror = function() { handleThumbError(this, group, member); };
+        img.src = getCardThumb(group, member);
+        img.style.filter = "blur(2px)";          // 小圖放大會糊，先柔化，原圖到了再拿掉
+        img.style.objectPosition = "top center"; // 小圖是從原圖上緣裁的，貼上緣換圖時比較不會跳
+    }, THUMB_DELAY_MS);
+    hi.addEventListener('load', () => { clearTimeout(timer); showFull(); }, { once: true });
+    hi.addEventListener('error', () => {
+        clearTimeout(timer);
+        if (img.dataset.want !== full) return;
+        img.style.filter = "";
+        img.style.objectPosition = "";
+        img.onerror = function() { handleImgError(this, member); };   // 原圖壞了就用小圖，小圖也沒有才顯示名字
+        img.src = getCardThumb(group, member);
+    }, { once: true });
 }
 
 // 打開網頁就在背景把所有小圖（共約 1 MB）載好並留在記憶體，
@@ -2167,6 +2198,8 @@ function renderCollection() {
                     : "font-size:10px; color:var(--accent);";
                 cnt.textContent = `x${num}`;
                 card.appendChild(cnt);
+                // 手指一碰到就開始下載原圖，放開時多半已經在路上了
+                card.onpointerdown = () => loadFull(g, m);
                 card.onclick = () => openCardView(g, m);
             }
             grid.appendChild(card);

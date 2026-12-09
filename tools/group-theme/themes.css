@@ -1,0 +1,202 @@
+/* 團體專屬風格：8 種基本版型（b-*），每團用 CSS 變數換顏色、字型、圖案
+   --c1 主色 --c2 副色 --c3 點綴 --bg 底色 --ink 文字色 --nf 團名字型 --motif 背景圖案 */
+.th { --c1:#ff5fa2; --c2:#fcc89b; --c3:#fff; --bg:#fff; --ink:#333; --nf:'Noto Sans TC'; }
+.th, .th * { --accent:var(--c1); --highlight:var(--c1); --gold:var(--c1); --bg-dark:var(--bg); }
+body.th { font-family:'Noto Sans TC',sans-serif !important; color:var(--ink) !important; background-color:var(--bg) !important; }
+.th .page, .th .header { position:relative; z-index:1; }
+.fx-layer { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.fx { position:absolute; background-size:contain; background-repeat:no-repeat; }
+.fan-badge { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:800; vertical-align:2px; background:var(--c1); color:var(--c1-ink,#fff); }
+.sb { margin:0 0 16px; padding:16px; position:relative; overflow:hidden; text-align:left; }
+.sb-name { font-family:var(--nf),'Noto Sans TC',sans-serif; font-size:44px; line-height:1.15; white-space:nowrap; }
+.sb-label { font-size:12px; font-weight:700; letter-spacing:1px; }
+.sb-faces { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.sb-faces img { width:38px; height:38px; object-fit:cover; object-position:top; }
+.th .group-name, .th .card-big-name { font-family:var(--nf),'Noto Sans TC',sans-serif; }
+.th #home-card-stat, .th #ranking-list, .th #task-desc { color:var(--ink) !important; }
+@keyframes twinkle { 0%,100% { opacity:.15; transform:scale(.6); } 50% { opacity:1; transform:scale(1); } }
+@keyframes fall { from { transform:translateY(-15vh) rotate(0); } to { transform:translateY(115vh) rotate(360deg); } }
+@keyframes rise { from { transform:translateY(115vh); } to { transform:translateY(-15vh); } }
+@keyframes drift { 0%,100% { transform:translate(0,0) rotate(-8deg); } 50% { transform:translate(24px,-30px) rotate(8deg); } }
+@keyframes glow { 0%,100% { transform:translate(0,0) scale(1); } 50% { transform:translate(30px,40px) scale(1.15); } }
+.fx-twinkle .fx { animation:twinkle 3s ease-in-out infinite; }
+.fx-fall .fx { animation:fall 12s linear infinite; }
+.fx-rise .fx { animation:rise 12s linear infinite; }
+.fx-drift .fx { animation:drift 6s ease-in-out infinite; }
+/* 共用：區塊、卡片 */
+.th .home-singer-section, .th #card-stat-box, .th #ranking-box, .th .task-box, .th .group-section, .th #book-summary { color:var(--ink) !important; }
+.th .member-card, .th .draw-card-wrap, .th .card-view-content { color:var(--ink) !important; }
+
+/* ===== 科幻 cyber（深色） ===== */
+.b-cyber { --bg:#07070f; --ink:#e8e8f4; background-image:var(--motif) !important; background-size:96px 96px !important; }
+.b-cyber::before, .b-cyber::after { content:''; position:fixed; width:420px; height:420px; border-radius:50%; filter:blur(70px); opacity:.45; z-index:0; animation:glow 12s ease-in-out infinite; }
+.b-cyber::before { background:var(--c1); top:-120px; left:-160px; } .b-cyber::after { background:var(--c2); bottom:-160px; right:-160px; animation-delay:-6s; }
+.b-cyber .header { background:rgba(10,10,22,.75) !important; backdrop-filter:blur(10px); border-bottom:1px solid color-mix(in srgb,var(--c2) 50%,transparent) !important; }
+.b-cyber #display-name { color:#fff !important; } .b-cyber .fan-badge { background:linear-gradient(90deg,var(--c1),var(--c2)); color:#07070f; }
+.b-cyber button { border-radius:4px !important; letter-spacing:1px; clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); }
+.b-cyber .btn-main, .b-cyber .btn-task { background:linear-gradient(90deg,var(--c1),var(--c2)) !important; color:#07070f !important; box-shadow:none !important; text-shadow:none !important; border:none !important; }
+.b-cyber .btn-book { background:linear-gradient(180deg,#f4f4fa,#9a9ab0) !important; color:#07070f !important; border:none !important; }
+.b-cyber .btn-sec { background:rgba(255,255,255,.04) !important; border:1px solid rgba(255,255,255,.2) !important; color:#cfcfe0 !important; }
+.b-cyber .btn-singer-ex { background:color-mix(in srgb,var(--c1) 15%,transparent) !important; border:1px solid var(--c1) !important; color:var(--c1) !important; animation:none; }
+.b-cyber .home-singer-section, .b-cyber #card-stat-box, .b-cyber #ranking-box, .b-cyber .task-box, .b-cyber .group-section, .b-cyber #book-summary { background:rgba(255,255,255,.04) !important; backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.12) !important; border-radius:4px !important; }
+.b-cyber .member-card { background:rgba(255,255,255,.03) !important; border-radius:2px !important; }
+.b-cyber .member-card.owned { border:1px solid transparent !important; background:linear-gradient(#0d0d1a,#0d0d1a) padding-box, linear-gradient(135deg,var(--c1),var(--c2),#f4f4fa) border-box !important; }
+.b-cyber .card-view-content, .b-cyber .draw-card-wrap { background:linear-gradient(#0d0d1a,#0d0d1a) padding-box, linear-gradient(135deg,var(--c1),var(--c2),#f4f4fa) border-box !important; border:2px solid transparent !important; border-radius:4px !important; box-shadow:0 0 40px color-mix(in srgb,var(--c2) 35%,transparent) !important; }
+.b-cyber .card-big-name, .b-cyber .group-name { background:linear-gradient(180deg,#fff,#9a9ab0); -webkit-background-clip:text; color:transparent !important; }
+.b-cyber .sb { border:1px solid rgba(255,255,255,.18); background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 20%,transparent),color-mix(in srgb,var(--c2) 24%,transparent)); border-radius:4px; }
+.b-cyber .sb-name { background:linear-gradient(180deg,#fff 20%,#8a8aa8 60%,#fff 90%); -webkit-background-clip:text; color:transparent; }
+.b-cyber .sb-label { color:var(--c1); letter-spacing:4px; font-size:10px; }
+.b-cyber .sb-faces img { border:1px solid rgba(255,255,255,.5); clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); }
+.b-cyber .fx { opacity:.9; }
+
+/* ===== 專輯 album（黑底） ===== */
+.b-album { --bg:#0a0a0a; --ink:#f4f4f4; background-image:var(--motif) !important; background-size:64px 64px !important; }
+.b-album .header { background:#0a0a0a !important; border-bottom:3px solid var(--c1) !important; }
+.b-album #display-name { color:var(--c1) !important; } .b-album .fan-badge { border-radius:0; color:#0a0a0a; }
+.b-album .score-display { color:var(--c1) !important; }
+.b-album button { border-radius:0 !important; letter-spacing:2px; }
+.b-album .btn-main, .b-album .btn-task { background:var(--c1) !important; color:var(--c1-ink) !important; box-shadow:6px 6px 0 var(--c2) !important; border:none !important; text-shadow:none !important; }
+.b-album .btn-book { background:#0a0a0a !important; color:var(--c1) !important; border:2px solid var(--c1) !important; box-shadow:6px 6px 0 var(--c1) !important; }
+.b-album .btn-sec { background:#0a0a0a !important; border:1px solid #444 !important; color:#bbb !important; }
+.b-album .btn-singer-ex { background:#f4f4f4 !important; color:#0a0a0a !important; animation:none; }
+.b-album .home-singer-section, .b-album #card-stat-box, .b-album #ranking-box, .b-album .task-box, .b-album .group-section, .b-album #book-summary { background:#0a0a0a !important; border:1px solid #2a2a2a !important; border-left:4px solid var(--c1) !important; border-radius:0 !important; }
+.b-album .group-name { font-size:26px !important; color:var(--c1); }
+.b-album .member-card { background:#151515 !important; border-radius:0 !important; } .b-album .member-card.owned { border:none !important; box-shadow:inset 0 0 0 2px var(--c1) !important; }
+.b-album .card-thumb { border-radius:0 !important; }
+.b-album .card-view-content, .b-album .draw-card-wrap { background:#0a0a0a !important; border:2px solid var(--c1) !important; border-radius:0 !important; box-shadow:10px 10px 0 var(--c1) !important; }
+.b-album .card-big-name { font-size:44px !important; color:var(--c1) !important; }
+.b-album .sb { background:var(--c1); color:var(--c1-ink); } .b-album .sb-name { font-size:54px; line-height:.95; }
+.b-album .sb-label { letter-spacing:4px; font-size:11px; font-weight:900; }
+.b-album .sb-faces img { filter:grayscale(1) contrast(1.1); border:2px solid #0a0a0a; }
+.b-album .fx { opacity:.5; }
+
+/* ===== 糖果 candy（淺色） ===== */
+.b-candy { --bg:color-mix(in srgb,var(--c2) 22%,#fff); --ink:#4a2f2a; background-image:var(--motif) !important; background-size:80px 80px !important; }
+.b-candy .header { background:rgba(255,255,255,.92) !important; border-bottom:none !important; box-shadow:0 4px 0 var(--c2); }
+.b-candy #display-name { color:var(--c1-deep) !important; }
+.b-candy button { border-radius:999px !important; }
+.b-candy .btn-main, .b-candy .btn-task { background:repeating-linear-gradient(-45deg,var(--c1) 0 14px,color-mix(in srgb,var(--c1) 75%,#fff) 14px 28px) !important; color:var(--c1-ink) !important; box-shadow:0 6px 0 var(--c1-deep), inset 0 3px 0 rgba(255,255,255,.4) !important; border:none !important; }
+.b-candy .btn-book { background:repeating-linear-gradient(-45deg,var(--c2) 0 14px,color-mix(in srgb,var(--c2) 70%,#fff) 14px 28px) !important; color:var(--c2-ink) !important; box-shadow:0 6px 0 var(--c2-deep), inset 0 3px 0 rgba(255,255,255,.5) !important; border:none !important; }
+.b-candy .btn-sec { background:#fff !important; border:2px solid color-mix(in srgb,var(--c1) 25%,#fff) !important; color:#8a5a63 !important; }
+.b-candy .btn-singer-ex { background:#fff3a6 !important; color:#7a5a00 !important; box-shadow:0 5px 0 #e8d36a !important; }
+.b-candy .home-singer-section, .b-candy #card-stat-box, .b-candy #ranking-box, .b-candy .task-box, .b-candy .group-section, .b-candy #book-summary { background:#fff !important; border:3px dashed color-mix(in srgb,var(--c1) 35%,#fff) !important; border-radius:26px !important; }
+.b-candy .group-name { font-size:22px; color:var(--c1-deep); }
+.b-candy .member-card { background:color-mix(in srgb,var(--c2) 12%,#fff) !important; border-radius:16px !important; border:none !important; }
+.b-candy .member-card.owned { background:#fff !important; box-shadow:0 0 0 3px var(--c1), 0 4px 0 var(--c2) !important; }
+.b-candy .card-thumb { border-radius:50% !important; }
+.b-candy .card-view-content, .b-candy .draw-card-wrap { background:#fff !important; border:none !important; border-radius:28px !important; box-shadow:0 0 0 6px var(--c2), 0 0 0 10px var(--c1) !important; }
+.b-candy .card-big-name { color:var(--c1-deep) !important; }
+.b-candy #draw-modal, .b-candy #card-view-modal { background:color-mix(in srgb,var(--c2) 40%,rgba(255,255,255,.7)) !important; }
+.b-candy .sb { background:linear-gradient(135deg,var(--c2),var(--c1)); border-radius:28px; color:#fff; box-shadow:0 6px 0 var(--c1-deep); }
+.b-candy .sb-name { text-shadow:0 3px 0 var(--c1-deep); }
+.b-candy .sb-faces img { border-radius:50%; border:3px solid #fff; width:34px; height:34px; }
+.b-candy .fx { opacity:.8; }
+
+/* ===== 貼紙 sticker（奶油底、粗框） ===== */
+.b-sticker { --bg:#fbf7ec; --ink:#3b3a2a; font-family:'LXGW WenKai TC','Noto Sans TC',sans-serif !important; background-image:var(--motif) !important; background-size:90px 90px !important; }
+.b-sticker .header { background:#fffdf5 !important; border-bottom:3px solid var(--ink) !important; }
+.b-sticker #display-name { color:var(--c1-deep) !important; }
+.b-sticker .fan-badge { background:#fff; color:var(--c1-deep); border:2px solid var(--ink); transform:rotate(-4deg); }
+.b-sticker button { border-radius:14px !important; font-family:'LXGW WenKai TC','Noto Sans TC',sans-serif; font-weight:700; border:3px solid var(--ink) !important; }
+.b-sticker .btn-main, .b-sticker .btn-task { background:var(--c1) !important; color:var(--c1-ink) !important; box-shadow:4px 5px 0 var(--ink) !important; transform:rotate(-1deg); text-shadow:none !important; }
+.b-sticker .btn-book { background:#fff !important; color:var(--ink) !important; box-shadow:4px 5px 0 var(--ink) !important; transform:rotate(1deg); }
+.b-sticker .btn-sec { background:#fffdf5 !important; color:#5a5844 !important; border-width:2px !important; }
+.b-sticker .btn-singer-ex { background:#ffd56b !important; color:var(--ink) !important; box-shadow:3px 4px 0 var(--ink) !important; animation:none; }
+.b-sticker .home-singer-section, .b-sticker #card-stat-box, .b-sticker #ranking-box, .b-sticker .task-box, .b-sticker .group-section, .b-sticker #book-summary { background:#fffdf5 !important; border:3px solid var(--ink) !important; border-radius:18px 24px 16px 22px !important; box-shadow:4px 5px 0 var(--ink) !important; }
+.b-sticker .group-name { font-size:22px; font-weight:700; }
+.b-sticker .member-card { background:#f3efdf !important; border-radius:12px !important; border:none !important; }
+.b-sticker .member-card.owned { background:#fff !important; border:2px solid var(--ink) !important; box-shadow:3px 3px 0 var(--c1) !important; }
+.b-sticker .card-view-content, .b-sticker .draw-card-wrap { background:#fffdf5 !important; border:3px solid var(--ink) !important; border-radius:20px !important; box-shadow:6px 7px 0 var(--c1) !important; }
+.b-sticker #draw-modal, .b-sticker #card-view-modal { background:rgba(251,247,236,.88) !important; }
+.b-sticker .sb { background:var(--c1); border:3px solid var(--ink); border-radius:20px; box-shadow:5px 6px 0 var(--ink); transform:rotate(-1deg); color:var(--c1-ink); }
+.b-sticker .sb-name { color:#fff; -webkit-text-stroke:2px var(--ink); paint-order:stroke fill; }
+.b-sticker .sb-faces img { border-radius:50%; border:3px solid var(--ink); background:#fff; }
+
+/* ===== 夢幻 dreamy（粉彩漸層、霧面玻璃） ===== */
+.b-dreamy { --ink:#4a3b52; background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 30%,#fff) 0%,color-mix(in srgb,var(--c2) 30%,#fff) 55%,#fff 100%) fixed !important; }
+.b-dreamy .header { background:rgba(255,255,255,.55) !important; backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,.8) !important; }
+.b-dreamy #display-name { color:var(--c1-deep) !important; }
+.b-dreamy button { border-radius:20px !important; }
+.b-dreamy .btn-main, .b-dreamy .btn-task { background:linear-gradient(120deg,var(--c1),var(--c2)) !important; color:#fff !important; box-shadow:0 8px 24px color-mix(in srgb,var(--c1) 45%,transparent) !important; border:none !important; text-shadow:0 1px 2px rgba(0,0,0,.15); }
+.b-dreamy .btn-book { background:rgba(255,255,255,.65) !important; color:var(--c1-deep) !important; border:1px solid #fff !important; backdrop-filter:blur(8px); box-shadow:0 8px 24px rgba(120,90,140,.15) !important; }
+.b-dreamy .btn-sec { background:rgba(255,255,255,.45) !important; border:1px solid rgba(255,255,255,.9) !important; color:#6a5a72 !important; }
+.b-dreamy .btn-singer-ex { background:linear-gradient(120deg,#fff3c4,#ffd9ec) !important; color:#6a4a20 !important; animation:none; }
+.b-dreamy .home-singer-section, .b-dreamy #card-stat-box, .b-dreamy #ranking-box, .b-dreamy .task-box, .b-dreamy .group-section, .b-dreamy #book-summary { background:rgba(255,255,255,.55) !important; backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.9) !important; border-radius:28px !important; box-shadow:0 10px 30px rgba(120,90,140,.12) !important; }
+.b-dreamy .group-name { font-size:24px; color:var(--c1-deep); font-style:italic; }
+.b-dreamy .member-card { background:rgba(255,255,255,.4) !important; border-radius:18px !important; border:none !important; }
+.b-dreamy .member-card.owned { background:rgba(255,255,255,.85) !important; box-shadow:0 0 0 2px #fff, 0 0 18px color-mix(in srgb,var(--c1) 60%,transparent) !important; }
+.b-dreamy .card-thumb { border-radius:50% 50% 12px 12px !important; }
+.b-dreamy .card-view-content, .b-dreamy .draw-card-wrap { background:rgba(255,255,255,.75) !important; backdrop-filter:blur(14px); border:1px solid #fff !important; border-radius:32px !important; box-shadow:0 0 50px color-mix(in srgb,var(--c1) 50%,transparent) !important; }
+.b-dreamy .card-big-name { color:var(--c1-deep) !important; font-style:italic; }
+.b-dreamy #draw-modal, .b-dreamy #card-view-modal { background:color-mix(in srgb,var(--c1) 25%,rgba(255,255,255,.6)) !important; backdrop-filter:blur(6px); }
+.b-dreamy .sb { background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 80%,#fff),color-mix(in srgb,var(--c2) 80%,#fff)); border-radius:32px; color:#fff; box-shadow:0 10px 30px color-mix(in srgb,var(--c1) 40%,transparent); border:1px solid rgba(255,255,255,.8); }
+.b-dreamy .sb-name { text-shadow:0 2px 12px rgba(0,0,0,.15); font-style:italic; }
+.b-dreamy .sb-faces img { border-radius:50%; border:2px solid #fff; box-shadow:0 0 10px rgba(255,255,255,.8); }
+.b-dreamy .fx { opacity:.75; }
+
+/* ===== Y2K（格線底、亮面泡泡、全像） ===== */
+.b-y2k { --bg:color-mix(in srgb,var(--c2) 14%,#f7f9ff); --ink:#22304a; background-image:linear-gradient(color-mix(in srgb,var(--c1) 12%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--c1) 12%,transparent) 1px,transparent 1px),var(--motif) !important; background-size:24px 24px,24px 24px,96px 96px !important; }
+.b-y2k .header { background:linear-gradient(180deg,#fff,#e9eef8) !important; border-bottom:2px solid var(--c1) !important; }
+.b-y2k #display-name { color:var(--c1-deep) !important; }
+.b-y2k button { border-radius:999px !important; }
+.b-y2k .btn-main, .b-y2k .btn-task { background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 55%,#fff) 0%,var(--c1) 50%,var(--c1-deep) 100%) !important; color:#fff !important; border:2px solid var(--c1-deep) !important; box-shadow:inset 0 2px 0 rgba(255,255,255,.7), 0 4px 10px rgba(0,0,0,.15) !important; text-shadow:0 1px 0 rgba(0,0,0,.25); }
+.b-y2k .btn-book { background:linear-gradient(180deg,#ffffff 0%,#dfe6f2 50%,#b9c4d6 100%) !important; color:var(--ink) !important; border:2px solid #9aa6ba !important; box-shadow:inset 0 2px 0 #fff !important; }
+.b-y2k .btn-sec { background:#fff !important; border:2px solid #c9d3e4 !important; color:#4a5a78 !important; }
+.b-y2k .btn-singer-ex { background:linear-gradient(90deg,#ffd1f0,#c8f0ff,#e2ffc8) !important; color:var(--ink) !important; border:2px solid #fff !important; animation:none; }
+.b-y2k .home-singer-section, .b-y2k #card-stat-box, .b-y2k #ranking-box, .b-y2k .task-box, .b-y2k .group-section, .b-y2k #book-summary { background:#fff !important; border:2px solid var(--ink) !important; border-radius:12px !important; box-shadow:4px 4px 0 var(--c2) !important; }
+.b-y2k .home-singer-section::before, .b-y2k #card-stat-box::before { content:'● ● ●'; display:block; font-size:8px; letter-spacing:2px; color:var(--c1); margin:-4px 0 6px; }
+.b-y2k .group-name { font-size:22px; color:var(--c1-deep); }
+.b-y2k .member-card { background:#f2f5fb !important; border-radius:10px !important; border:none !important; }
+.b-y2k .member-card.owned { border:2px solid transparent !important; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(135deg,#ffb3e6,#b3e9ff,#d6ffb3,#ffe0b3) border-box !important; }
+.b-y2k .card-view-content, .b-y2k .draw-card-wrap { border:3px solid transparent !important; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(135deg,#ffb3e6,#b3e9ff,#d6ffb3,#ffe0b3) border-box !important; border-radius:18px !important; box-shadow:6px 6px 0 var(--c1) !important; }
+.b-y2k .card-big-name { color:var(--c1-deep) !important; }
+.b-y2k #draw-modal, .b-y2k #card-view-modal { background:rgba(235,240,250,.85) !important; }
+.b-y2k .sb { background:linear-gradient(135deg,var(--c1),var(--c2)); border:2px solid var(--ink); border-radius:16px; box-shadow:5px 5px 0 var(--ink); color:#fff; }
+.b-y2k .sb-name { background:linear-gradient(180deg,#fff 30%,#cfd8ea 55%,#fff 80%); -webkit-background-clip:text; color:transparent; filter:drop-shadow(2px 2px 0 var(--ink)); }
+.b-y2k .sb-faces img { border-radius:10px; border:2px solid #fff; }
+.b-y2k .fx { opacity:.9; }
+
+/* ===== 街頭 street（深色、膠帶、斜切） ===== */
+.b-street { --bg:#16161a; --ink:#f2f2f2; background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px),var(--motif) !important; background-size:6px 6px,110px 110px !important; }
+.b-street .header { background:#0e0e11 !important; border-bottom:none !important; box-shadow:0 6px 0 var(--c1); }
+.b-street .header::after { content:''; position:absolute; left:0; right:0; bottom:-6px; height:6px; background:repeating-linear-gradient(-45deg,var(--c1) 0 10px,#0e0e11 10px 20px); }
+.b-street #display-name { color:var(--c1) !important; } .b-street .fan-badge { border-radius:2px; transform:skewX(-10deg); }
+.b-street button { border-radius:2px !important; transform:skewX(-6deg); letter-spacing:1px; }
+.b-street .btn-main, .b-street .btn-task { background:var(--c1) !important; color:var(--c1-ink) !important; border:none !important; box-shadow:5px 5px 0 var(--c2) !important; text-shadow:none !important; }
+.b-street .btn-book { background:#0e0e11 !important; color:var(--c2) !important; border:2px solid var(--c2) !important; box-shadow:5px 5px 0 var(--c1) !important; }
+.b-street .btn-sec { background:#222 !important; border:1px solid #444 !important; color:#bbb !important; }
+.b-street .btn-singer-ex { background:#f2f2f2 !important; color:#111 !important; animation:none; }
+.b-street .home-singer-section, .b-street #card-stat-box, .b-street #ranking-box, .b-street .task-box, .b-street .group-section, .b-street #book-summary { background:#1e1e23 !important; border:none !important; border-radius:2px !important; box-shadow:inset 0 0 0 1px #333; position:relative; }
+.b-street .home-singer-section::before, .b-street #card-stat-box::before, .b-street .group-section::before { content:''; position:absolute; top:-8px; left:18px; width:70px; height:16px; background:color-mix(in srgb,var(--c2) 80%,transparent); transform:rotate(-4deg); }
+.b-street .group-name { font-size:26px !important; color:var(--c1); }
+.b-street .member-card { background:#24242a !important; border-radius:0 !important; }
+.b-street .member-card.owned { border:none !important; box-shadow:inset 0 0 0 2px var(--c1) !important; }
+.b-street .card-thumb { border-radius:0 !important; }
+.b-street .card-view-content, .b-street .draw-card-wrap { background:#1e1e23 !important; border:3px solid var(--c1) !important; border-radius:2px !important; box-shadow:8px 8px 0 var(--c2) !important; }
+.b-street .card-big-name { color:var(--c1) !important; font-size:40px !important; }
+.b-street .sb { background:#0e0e11; border:3px solid var(--c1); transform:rotate(-1.5deg); }
+.b-street .sb-name { color:var(--c1); text-shadow:3px 3px 0 var(--c2); }
+.b-street .sb-label { color:var(--c2); }
+.b-street .sb-faces img { border:2px solid var(--c1); filter:contrast(1.1) saturate(1.2); }
+.b-street .fx { opacity:.7; }
+
+/* ===== 復古 retro（紙張、雙線框） ===== */
+.b-retro { --bg:#f4ecdc; --ink:#3a2c22; background-image:var(--motif) !important; background-size:100px 100px !important; }
+.b-retro .header { background:#efe4cf !important; border-bottom:4px double var(--ink) !important; }
+.b-retro #display-name { color:var(--c1-deep) !important; } .b-retro .fan-badge { border-radius:0; border:1px solid var(--ink); background:var(--c1); }
+.b-retro button { border-radius:6px !important; font-family:var(--nf),'Noto Serif TC',serif; letter-spacing:1px; }
+.b-retro .btn-main, .b-retro .btn-task { background:var(--c1) !important; color:var(--c1-ink) !important; border:2px solid var(--ink) !important; box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--c1) 60%,#fff) !important; text-shadow:none !important; }
+.b-retro .btn-book { background:var(--c2) !important; color:var(--c2-ink) !important; border:2px solid var(--ink) !important; box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--c2) 60%,#fff) !important; }
+.b-retro .btn-sec { background:#faf4e8 !important; border:1px solid #b9a88f !important; color:#5a4a3a !important; }
+.b-retro .btn-singer-ex { background:#e8c66a !important; color:var(--ink) !important; border:2px solid var(--ink) !important; animation:none; }
+.b-retro .home-singer-section, .b-retro #card-stat-box, .b-retro #ranking-box, .b-retro .task-box, .b-retro .group-section, .b-retro #book-summary { background:#faf4e8 !important; border:4px double var(--ink) !important; border-radius:4px !important; box-shadow:none !important; }
+.b-retro .group-name { font-size:24px; color:var(--c1-deep); }
+.b-retro .member-card { background:#efe6d3 !important; border-radius:4px !important; border:none !important; }
+.b-retro .member-card.owned { background:#fffaf0 !important; border:1px solid var(--ink) !important; box-shadow:3px 3px 0 var(--c1) !important; }
+.b-retro .card-thumb { border-radius:2px !important; filter:sepia(.15); }
+.b-retro .card-view-content, .b-retro .draw-card-wrap { background:#faf4e8 !important; border:6px double var(--ink) !important; border-radius:4px !important; box-shadow:0 10px 30px rgba(60,40,20,.25) !important; }
+.b-retro .card-big-name { color:var(--c1-deep) !important; }
+.b-retro #draw-modal, .b-retro #card-view-modal { background:rgba(244,236,220,.9) !important; }
+.b-retro .sb { background:var(--c1); border:4px double var(--ink); color:var(--c1-ink); border-radius:4px; }
+.b-retro .sb-faces img { border-radius:50%; border:2px solid var(--ink); filter:sepia(.2); }
+.b-retro .fx { opacity:.6; }

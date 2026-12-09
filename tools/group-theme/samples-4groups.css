@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Anton&family=Fredoka:wght@500;700&family=Baloo+2:wght@600;800&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700;900&display=swap');
+/* ===== 共用 ===== */
+body.th { font-family:'Noto Sans TC',sans-serif !important; }
+.th .page, .th .header { position:relative; z-index:1; }
+.fx-layer { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.fx { position:absolute; background-size:contain; background-repeat:no-repeat; opacity:.8; }
+.fan-badge { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:800; vertical-align:2px; }
+.sb { margin:0 0 16px; padding:16px; position:relative; overflow:hidden; text-align:left; }
+.sb-faces { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.sb-faces img { width:40px; height:40px; object-fit:cover; object-position:top; }
+.th .member-card, .th .draw-card-wrap { transition:none; }
+@keyframes twinkle { 0%,100% { opacity:.15; transform:scale(.6); } 50% { opacity:1; transform:scale(1); } }
+@keyframes fall { from { transform:translateY(-60px) rotate(0); } to { transform:translateY(110vh) rotate(360deg); } }
+@keyframes rise { from { transform:translateY(110vh) scale(.8); } to { transform:translateY(-60px) scale(1.1); } }
+@keyframes aurora { 0%,100% { transform:translate(0,0) scale(1); } 50% { transform:translate(30px,40px) scale(1.15); } }
+
+/* ===== aespa：科幻金屬 ===== */
+.th-aespa { --accent:#a78bfa; --highlight:#7cf2c4; --gold:#e6e6f0; --bg-dark:#07070f; color:#e8e8f4 !important; background:#07070f !important; }
+.th-aespa::before, .th-aespa::after { content:''; position:fixed; width:420px; height:420px; border-radius:50%; filter:blur(70px); opacity:.45; z-index:0; animation:aurora 12s ease-in-out infinite; }
+.th-aespa::before { background:#7cf2c4; top:-120px; left:-160px; }
+.th-aespa::after { background:#a78bfa; bottom:-160px; right:-160px; animation-delay:-6s; }
+.th-aespa .header { background:rgba(10,10,22,.75) !important; backdrop-filter:blur(10px); border-bottom:1px solid rgba(167,139,250,.4) !important; }
+.th-aespa #display-name { color:#fff !important; }
+.th-aespa .fan-badge { background:linear-gradient(90deg,#7cf2c4,#a78bfa); color:#07070f; }
+.th-aespa button { border-radius:4px !important; font-family:'Orbitron','Noto Sans TC',sans-serif; letter-spacing:1px; clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); }
+.th-aespa .btn-main, .th-aespa .btn-task { background:linear-gradient(90deg,#7cf2c4,#a78bfa) !important; color:#07070f !important; box-shadow:none !important; text-shadow:none !important; border:none !important; }
+.th-aespa .btn-book { background:linear-gradient(180deg,#f4f4fa,#9a9ab0) !important; color:#07070f !important; border:none !important; }
+.th-aespa .btn-sec { background:rgba(255,255,255,.04) !important; border:1px solid rgba(255,255,255,.2) !important; color:#cfcfe0 !important; }
+.th-aespa .btn-singer-ex { background:rgba(124,242,196,.15) !important; border:1px solid #7cf2c4 !important; color:#7cf2c4 !important; animation:none; }
+.th-aespa .home-singer-section, .th-aespa #card-stat-box, .th-aespa #ranking-box, .th-aespa .task-box, .th-aespa .group-section, .th-aespa #book-summary { background:rgba(255,255,255,.04) !important; backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.12) !important; border-radius:4px !important; }
+.th-aespa #home-card-stat { color:#d6d6e6 !important; }
+.th-aespa .member-card { background:rgba(255,255,255,.03) !important; border-radius:2px !important; }
+.th-aespa .member-card.owned { border:1px solid transparent !important; background:linear-gradient(#0d0d1a,#0d0d1a) padding-box, linear-gradient(135deg,#7cf2c4,#a78bfa,#f4f4fa) border-box !important; }
+.th-aespa .card-view-content, .th-aespa .draw-card-wrap { background:linear-gradient(#0d0d1a,#0d0d1a) padding-box, linear-gradient(135deg,#7cf2c4,#a78bfa,#f4f4fa) border-box !important; border:2px solid transparent !important; border-radius:4px !important; box-shadow:0 0 40px rgba(167,139,250,.35) !important; }
+.th-aespa .card-big-name, .th-aespa .group-name { font-family:'Orbitron','Noto Sans TC',sans-serif; background:linear-gradient(180deg,#fff,#9a9ab0); -webkit-background-clip:text; color:transparent !important; }
+.th-aespa .sb { border:1px solid rgba(255,255,255,.18); background:linear-gradient(135deg,rgba(124,242,196,.18),rgba(167,139,250,.22)); border-radius:4px; }
+.th-aespa .sb-name { font-family:'Orbitron',sans-serif; font-weight:900; font-size:40px; letter-spacing:3px; background:linear-gradient(180deg,#fff 20%,#8a8aa8 60%,#fff 90%); -webkit-background-clip:text; color:transparent; }
+.th-aespa .sb-label { font-family:'Orbitron',sans-serif; font-size:10px; letter-spacing:4px; color:#7cf2c4; }
+.th-aespa .sb-faces img { border-radius:2px; border:1px solid rgba(255,255,255,.5); clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); }
+.th-aespa .fx { animation:twinkle 3s ease-in-out infinite; }
+
+/* ===== BLACKPINK：黑色專輯 ===== */
+.th-blackpink { --accent:#f7a7bb; --highlight:#f7a7bb; --gold:#f7a7bb; --bg-dark:#0a0a0a; color:#f4f4f4 !important; background-color:#0a0a0a !important; background-image:var(--motif) !important; background-size:64px 64px !important; }
+.th-blackpink .header { background:#0a0a0a !important; border-bottom:3px solid #f7a7bb !important; }
+.th-blackpink #display-name { color:#f7a7bb !important; font-family:'Anton','Noto Sans TC',sans-serif; font-size:18px; letter-spacing:1px; }
+.th-blackpink .fan-badge { background:#f7a7bb; color:#0a0a0a; border-radius:0; }
+.th-blackpink .score-display { font-family:'Anton',sans-serif; font-weight:400; font-size:28px !important; color:#f7a7bb !important; }
+.th-blackpink button { border-radius:0 !important; font-family:'Anton','Noto Sans TC',sans-serif; font-weight:400; letter-spacing:2px; text-transform:uppercase; }
+.th-blackpink .btn-main, .th-blackpink .btn-task { background:#f7a7bb !important; color:#0a0a0a !important; box-shadow:6px 6px 0 #f4f4f4 !important; border:none !important; text-shadow:none !important; }
+.th-blackpink .btn-book { background:#0a0a0a !important; color:#f7a7bb !important; border:2px solid #f7a7bb !important; box-shadow:6px 6px 0 #f7a7bb !important; }
+.th-blackpink .btn-sec { background:#0a0a0a !important; border:1px solid #444 !important; color:#bbb !important; }
+.th-blackpink .btn-singer-ex { background:#f4f4f4 !important; color:#0a0a0a !important; animation:none; }
+.th-blackpink .home-singer-section, .th-blackpink #card-stat-box, .th-blackpink #ranking-box, .th-blackpink .task-box, .th-blackpink .group-section, .th-blackpink #book-summary { background:#0a0a0a !important; border:1px solid #2a2a2a !important; border-left:4px solid #f7a7bb !important; border-radius:0 !important; }
+.th-blackpink .group-name { font-family:'Anton','Noto Sans TC',sans-serif; font-weight:400; font-size:26px !important; letter-spacing:1px; color:#f7a7bb; }
+.th-blackpink .member-card { background:#151515 !important; border-radius:0 !important; }
+.th-blackpink .member-card.owned { border:none !important; box-shadow:inset 0 0 0 2px #f7a7bb !important; }
+.th-blackpink .card-thumb { border-radius:0 !important; }
+.th-blackpink .card-view-content, .th-blackpink .draw-card-wrap { background:#0a0a0a !important; border:2px solid #f7a7bb !important; border-radius:0 !important; box-shadow:10px 10px 0 #f7a7bb !important; }
+.th-blackpink .card-big-name { font-family:'Anton','Noto Sans TC',sans-serif; font-weight:400; font-size:44px !important; color:#f7a7bb !important; text-transform:uppercase; }
+.th-blackpink .sb { background:#f7a7bb; color:#0a0a0a; }
+.th-blackpink .sb-name { font-family:'Anton',sans-serif; font-size:56px; line-height:.9; letter-spacing:-1px; }
+.th-blackpink .sb-label { font-size:11px; font-weight:900; letter-spacing:4px; }
+.th-blackpink .sb-faces img { filter:grayscale(1) contrast(1.1); border:2px solid #0a0a0a; }
+.th-blackpink .fx { opacity:.5; animation:fall 14s linear infinite; }
+
+/* ===== TWICE：糖果小卡 ===== */
+.th-twice { --accent:#ff5fa2; --highlight:#e2467f; --gold:#f08a2a; --bg-dark:#fff1e6; color:#4a2f2a !important; background-color:#fff1e6 !important; background-image:var(--motif) !important; background-size:80px 80px !important; }
+.th-twice .header { background:rgba(255,255,255,.92) !important; border-bottom:none !important; box-shadow:0 4px 0 #fcc89b; }
+.th-twice #display-name { color:#e2467f !important; font-family:'Fredoka','Noto Sans TC',sans-serif; font-size:18px; }
+.th-twice .fan-badge { background:#ff5fa2; color:#fff; }
+.th-twice button { border-radius:999px !important; font-family:'Fredoka','Noto Sans TC',sans-serif; }
+.th-twice .btn-main, .th-twice .btn-task { background:repeating-linear-gradient(-45deg,#ff5fa2 0 14px,#ff7fb6 14px 28px) !important; color:#fff !important; box-shadow:0 6px 0 #d63f80, inset 0 3px 0 rgba(255,255,255,.4) !important; border:none !important; text-shadow:0 1px 0 rgba(0,0,0,.15); }
+.th-twice .btn-book { background:repeating-linear-gradient(-45deg,#fcc89b 0 14px,#fdd8b8 14px 28px) !important; color:#7a3e16 !important; box-shadow:0 6px 0 #e0a374, inset 0 3px 0 rgba(255,255,255,.5) !important; border:none !important; }
+.th-twice .btn-sec { background:#fff !important; border:2px solid #ffd3e3 !important; color:#8a5a63 !important; }
+.th-twice .btn-singer-ex { background:#fff3a6 !important; color:#7a5a00 !important; box-shadow:0 5px 0 #e8d36a !important; }
+.th-twice .home-singer-section, .th-twice #card-stat-box, .th-twice #ranking-box, .th-twice .task-box, .th-twice .group-section, .th-twice #book-summary { background:#fff !important; border:3px dashed #ffc2da !important; border-radius:26px !important; color:#4a2f2a !important; }
+.th-twice #home-card-stat { color:#4a2f2a !important; }
+.th-twice .group-name { font-family:'Fredoka','Noto Sans TC',sans-serif; font-size:22px; color:#e2467f; }
+.th-twice .member-card { background:#fff7f0 !important; border-radius:16px !important; color:#4a2f2a !important; border:none !important; }
+.th-twice .member-card.owned { background:#fff !important; box-shadow:0 0 0 3px #ff5fa2, 0 4px 0 #fcc89b !important; }
+.th-twice .card-thumb { border-radius:50% !important; }
+.th-twice .card-view-content, .th-twice .draw-card-wrap { background:#fff !important; border:none !important; border-radius:28px !important; box-shadow:0 0 0 6px #fcc89b, 0 0 0 10px #ff5fa2 !important; color:#4a2f2a !important; }
+.th-twice .card-big-name { font-family:'Fredoka','Noto Sans TC',sans-serif; color:#e2467f !important; }
+.th-twice #draw-modal, .th-twice #card-view-modal { background:rgba(255,225,205,.85) !important; }
+.th-twice .sb { background:linear-gradient(135deg,#fcc89b,#ff8fbf); border-radius:28px; color:#fff; box-shadow:0 6px 0 #e98bb0; }
+.th-twice .sb-name { font-family:'Fredoka',sans-serif; font-weight:700; font-size:46px; line-height:1; text-shadow:0 3px 0 #e2467f; }
+.th-twice .sb-label { font-family:'Fredoka',sans-serif; font-size:13px; font-weight:700; }
+.th-twice .sb-faces img { border-radius:50%; border:3px solid #fff; width:34px; height:34px; }
+.th-twice .fx { animation:rise 11s linear infinite; }
+
+/* ===== MAMAMOO：蘿蔔趣味 ===== */
+body.th-mamamoo { --accent:#4f9d3a; --highlight:#3f8a2c; --gold:#d98c1f; --bg-dark:#fbf7ec; color:#3b3a2a !important; font-family:'LXGW WenKai TC','Noto Sans TC',sans-serif !important; background-color:#fbf7ec !important; background-image:var(--motif) !important; background-size:90px 90px !important; }
+.th-mamamoo .header { background:#fffdf5 !important; border-bottom:3px solid #3b3a2a !important; }
+.th-mamamoo #display-name { color:#3f8a2c !important; font-size:18px; }
+.th-mamamoo .fan-badge { background:#fff; color:#3f8a2c; border:2px solid #3b3a2a; transform:rotate(-4deg); }
+.th-mamamoo button { border-radius:14px !important; font-family:'LXGW WenKai TC','Noto Sans TC',sans-serif; font-weight:700; border:3px solid #3b3a2a !important; }
+.th-mamamoo .btn-main, .th-mamamoo .btn-task { background:#8fd16f !important; color:#1f3a14 !important; box-shadow:4px 5px 0 #3b3a2a !important; transform:rotate(-1deg); text-shadow:none !important; }
+.th-mamamoo .btn-book { background:#fff !important; color:#3b3a2a !important; box-shadow:4px 5px 0 #3b3a2a !important; transform:rotate(1deg); }
+.th-mamamoo .btn-sec { background:#fffdf5 !important; color:#5a5844 !important; border-width:2px !important; }
+.th-mamamoo .btn-singer-ex { background:#ffd56b !important; color:#3b3a2a !important; box-shadow:3px 4px 0 #3b3a2a !important; animation:none; }
+.th-mamamoo .home-singer-section, .th-mamamoo #card-stat-box, .th-mamamoo #ranking-box, .th-mamamoo .task-box, .th-mamamoo .group-section, .th-mamamoo #book-summary { background:#fffdf5 !important; border:3px solid #3b3a2a !important; border-radius:18px 24px 16px 22px !important; box-shadow:4px 5px 0 #3b3a2a !important; color:#3b3a2a !important; }
+.th-mamamoo #home-card-stat { color:#3b3a2a !important; }
+.th-mamamoo .group-name { font-size:22px; font-weight:700; }
+.th-mamamoo .member-card { background:#f3efdf !important; border-radius:12px !important; color:#3b3a2a !important; border:none !important; }
+.th-mamamoo .member-card.owned { background:#fff !important; border:2px solid #3b3a2a !important; box-shadow:3px 3px 0 #8fd16f !important; }
+.th-mamamoo .card-view-content, .th-mamamoo .draw-card-wrap { background:#fffdf5 !important; border:3px solid #3b3a2a !important; border-radius:20px !important; box-shadow:6px 7px 0 #8fd16f !important; color:#3b3a2a !important; }
+.th-mamamoo .card-big-name { color:#3b3a2a !important; }
+.th-mamamoo #draw-modal, .th-mamamoo #card-view-modal { background:rgba(251,247,236,.88) !important; }
+.th-mamamoo .sb { background:#8fd16f; border:3px solid #3b3a2a; border-radius:20px; box-shadow:5px 6px 0 #3b3a2a; transform:rotate(-1deg); color:#1f3a14; }
+.th-mamamoo .sb-name { font-family:'Baloo 2',sans-serif; font-weight:800; font-size:44px; line-height:1; color:#fff; -webkit-text-stroke:2px #3b3a2a; paint-order:stroke fill; }
+.th-mamamoo .sb-label { font-size:14px; font-weight:700; }
+.th-mamamoo .sb-faces img { border-radius:50%; border:3px solid #3b3a2a; background:#fff; }
+.th-mamamoo .fx { animation:fall 9s linear infinite; opacity:1; }

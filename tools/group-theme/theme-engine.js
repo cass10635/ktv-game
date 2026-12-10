@@ -9,7 +9,9 @@
   const deep = h => { const [r, g, b] = hex(h), k = lum(h) > 160 ? 0.55 : 0.75; return `rgb(${r*k|0},${g*k|0},${b*k|0})`; };
   const svgUrl = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
   const b = document.body, st = b.style;
-  b.classList.add('th', 'b-' + t.base, 'fx-' + (t.fxAnim || 'drift'));
+  // g-<代號>：每團專屬 CSS 用（團名轉小寫、英數以外換成 -），規則見 DESIGN-BRIEF.md
+  const gid = 'g-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  b.classList.add('th', 'b-' + t.base, 'fx-' + (t.fxAnim || 'drift'), gid);
   st.setProperty('--c1', t.c1); st.setProperty('--c2', t.c2);
   st.setProperty('--c1-ink', ink(t.c1)); st.setProperty('--c2-ink', ink(t.c2));
   st.setProperty('--c1-deep', deep(t.c1)); st.setProperty('--c2-deep', deep(t.c2));

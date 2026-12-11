@@ -34,7 +34,7 @@
 - 外觀風格的白板（Artifact，UIC-GITA 2026-12-09 開）：https://claude.ai/artifact/9npFhuDqw7LZf5HstEKQMY 。三個方向套在真的畫面上的截圖：A 霓虹包廂、B 偶像小卡冊、C 專輯封面。
 
 - 2026-12-11：團體專屬風格正式上線（擁有者同意）。集滿一團解鎖那團風格：按「收進口袋」後剛集滿就跳解鎖視窗（`checkNewUnlocks`，「現在換上／之後再說」）；點右上角 👑 數字開「我的風格」（`openThemeModal`：預設風格在最上面、已解鎖可換、未解鎖灰色寫還差幾張）；蒐集冊集滿的團名旁有「換上風格」／「使用中」。以前就集滿的玩家登入後提示一次去哪換（本機 `themeHint`）。
-  - 選的風格只存本機（`lsWrite('theme', 團名)`），不存資料庫：資料庫規則的玩家欄位是白名單、其他欄位 `.validate: false`，加 `theme` 會讓整筆存檔失敗。要跨裝置記得，要擁有者在 Firebase 規則加 `"theme": {".validate": "newData.isString()"}`，再改成存玩家資料。
+  - 選的風格只存本機（`lsWrite('theme', 團名)`），不存資料庫：資料庫規則的玩家欄位是白名單、其他欄位 `.validate: false`，加 `theme` 會讓整筆存檔失敗。要跨裝置記得，要擁有者在 Firebase 規則加 `"theme": {".validate": "newData.isString()"}`，再改成存玩家資料。擁有者決定先只存本機（2026-12-11），不改規則。
   - 遊戲載入 `theme/theme.js`（defer；`theme.css` 第一次換上風格才載）。這兩個檔是 `tools/group-theme/build-theme.py` 產生的（themes.css + pack43 的 CSS、fixes.css；icons、themes-data、logos、ui-icons、theme-engine），會順便把 `index.html` 裡的 `?v=` 換成內容雜湊（GitHub Pages 快取 600 秒）。改了 `tools/group-theme/` 底下的東西要重跑再 commit `theme/`。
   - `GroupTheme.apply(團名)`／`clear()` 換風格不用重新整理（登出是 `location.reload()`）；表情符號圖示可以換回（`UIIcons.on/off`）。預設用團名字樣（有 LOGO SVG 的團）。登入比風格檔快時 `initMyTheme` 會等它載完再套。
   - 結算頁的歌手輸入列、輸入框風格包沒設計，淺色系的團在 fixes.css 改成白底。

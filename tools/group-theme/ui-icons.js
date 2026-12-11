@@ -1,5 +1,6 @@
 // 介面圖示：把表情符號換成自己畫的圖示（剪影，顏色、效果由各版型的 CSS 決定）
-(function(){
+// UIIcons.on() 開始換（換上風格時），UIIcons.off() 換回表情符號（換回預設風格時）
+window.UIIcons = (function(){
   const S = {
     mic: '<rect x="8" y="1.5" width="8" height="13" rx="4"/><path d="M4.5 10.5h2a5.5 5.5 0 0011 0h2a7.5 7.5 0 01-6.5 7.4V21h3.5v2h-9v-2H11v-3.1a7.5 7.5 0 01-6.5-7.4z"/>',
     book: '<path d="M3 3.5C6 2.5 9 2.7 11.2 4.4V21c-2.3-1.5-5.2-1.7-8.2-.8zM12.8 4.4C15 2.7 18 2.5 21 3.5v16.7c-3-.9-5.9-.7-8.2.8z"/>',
@@ -15,19 +16,30 @@
   const css = Object.entries(S).map(([k, p]) => {
     const u = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${p}</svg>`)}")`;
     return `.ti-${k}::before{-webkit-mask-image:${u};mask-image:${u}}`; }).join('\n');
-  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  let st = null, obs = null;
   const re = /(☁️|☁|♻️|♻|🎤|📕|🃏|📊|👑|🎲|✨)/u;
   const swap = node => {
     if (node.nodeType !== 3 || !re.test(node.nodeValue) || node.parentNode?.closest?.('script,style,textarea,input')) return;
     const frag = document.createDocumentFragment();
     node.nodeValue.split(re).forEach(part => {
-      if (EMO[part]) { const s = document.createElement('span'); s.className = 'ti ti-' + EMO[part]; s.setAttribute('aria-hidden', 'true'); frag.appendChild(s); }
+      if (EMO[part]) { const s = document.createElement('span'); s.className = 'ti ti-' + EMO[part]; s.setAttribute('aria-hidden', 'true'); s.dataset.e = part; frag.appendChild(s); }
       else if (part) frag.appendChild(document.createTextNode(part.replace(/^\s+/, ' ')));
     });
     node.parentNode.replaceChild(frag, node);
   };
   const walk = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const list = []; while (w.nextNode()) list.push(w.currentNode); list.forEach(swap); };
-  walk(document.body);
-  new MutationObserver(ms => ms.forEach(m => { if (m.type === 'characterData') swap(m.target); else m.addedNodes.forEach(n => n.nodeType === 3 ? swap(n) : n.nodeType === 1 && walk(n)); }))
-    .observe(document.body, { childList: true, subtree: true, characterData: true });
+  function on() {
+    if (obs) return;
+    if (!st) { st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }
+    walk(document.body);
+    obs = new MutationObserver(ms => ms.forEach(m => { if (m.type === 'characterData') swap(m.target); else m.addedNodes.forEach(n => n.nodeType === 3 ? swap(n) : n.nodeType === 1 && walk(n)); }));
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  function off() {
+    if (!obs) return;
+    obs.disconnect(); obs = null;
+    // 圖示換回原本的表情符號（後面接的空白是換的時候加的，照舊）
+    document.querySelectorAll('span.ti[data-e]').forEach(s => s.replaceWith(document.createTextNode(s.dataset.e)));
+  }
+  return { on, off };
 })();

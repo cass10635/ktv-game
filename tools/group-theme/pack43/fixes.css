@@ -24,3 +24,9 @@ body.b-pack .fan-badge, body.th.b-pack .btn-singer-ex { background: var(--c1s, v
 body.b-pack .dupe-chip { background: color-mix(in srgb, var(--hl, var(--c1)) 12%, transparent) !important; border-color: var(--hl, var(--c1)) !important; }
 /* 字樣比較方的團（被 46px 高度卡住顯得小）：框加高讓字樣等比例放大，下面自動往下移 */
 body.g-4minute.after-mode .sb-name svg, body.g-twice.after-mode .sb-name svg { width: 100%; max-width: 300px; height: 92px; }
+/* 結算頁的歌手輸入列、歌詞答案輸入框：遊戲預設是深色面板，淺色系的團改淡色（風格包沒有設計這一頁） */
+body.b-pack.bg-light .singer-input-row { background: color-mix(in srgb, var(--ink) 5%, #fff) !important; border-color: color-mix(in srgb, var(--ink) 18%, transparent) !important; }
+body.b-pack.bg-light .input-field, body.b-pack.bg-light .history-tags-area { background: #fff !important; color: var(--ink) !important; border-color: color-mix(in srgb, var(--ink) 22%, transparent) !important; }
+body.b-pack.bg-light .input-field::placeholder { color: color-mix(in srgb, var(--ink) 50%, #fff); }
+body.b-pack.bg-light .type-opt:not(.active) { background: #fff !important; color: color-mix(in srgb, var(--ink) 70%, #fff) !important; border-color: color-mix(in srgb, var(--ink) 22%, transparent) !important; }
+body.b-pack.bg-light .btn-add { background: color-mix(in srgb, var(--ink) 10%, #fff) !important; color: var(--ink) !important; }

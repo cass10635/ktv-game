@@ -1,22 +1,8 @@
-// 測試用：自動登入、放假資料、切到指定畫面、套用指定風格
+// 測試用：自動登入、放假資料、換上指定團的風格、切到指定畫面
+// 網址：?view=home|book|card|task|settle|draw|themes|unlock&gt=<團名>（&logo=0 不用團名字樣）
 (async function(){
   const q = new URLSearchParams(location.search);
-  const theme = q.get('theme');
-  if (theme) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'theme-' + theme + '.css?' + Date.now(); document.head.appendChild(l); }
   const view = q.get('view') || 'login';
-  const grp = q.get('group');
-  if (grp) {
-    const c1 = q.get('c1'), c2 = q.get('c2');
-    const ink = h => { const n = parseInt(h.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299*r + 0.587*g + 0.114*b) > 165 ? '#352b33' : '#ffffff'; };
-    const st = document.documentElement.style;
-    st.setProperty('--g1', c1); st.setProperty('--g2', c2); st.setProperty('--g1-ink', ink(c1)); st.setProperty('--g2-ink', ink(c2));
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'theme-group.css?' + Date.now(); document.head.appendChild(l);
-    const b = document.createElement('div'); b.className = 'g-banner';
-    b.innerHTML = '<div class="g-crown">👑</div><div class="g-label">專屬風格</div><div class="g-name"></div><div class="g-faces"></div>';
-    b.querySelector('.g-name').textContent = grp;
-    GIRL_GROUPS[grp].slice(0, 9).forEach(m => { const i = document.createElement('img'); i.src = getCardThumb(grp, m); b.querySelector('.g-faces').appendChild(i); });
-    const home = document.getElementById('page-home'); home.insertBefore(b, home.firstChild);
-  }
   if (view === 'login') return;
   const all = []; for (const g in GIRL_GROUPS) GIRL_GROUPS[g].forEach(m => all.push([g, m]));
   const col = {}; all.forEach(([g, m], i) => { if (i % 3 !== 1) col[getSafeKey(g, m)] = (i % 5 === 0) ? 3 : 1; });
@@ -29,9 +15,38 @@
   await firebase.database().ref('rooms/r1/players/阿哲').update({ collection: { x: 1 }, rev: 1 });
   document.getElementById('inName').value = '小美'; document.getElementById('inRoom').value = 'r1';
   initGame();
-  await new Promise(r => setTimeout(r, 600));
+  // 等雲端資料讀完、風格打包檔載完（theme.js 是 defer）
+  for (let i = 0; i < 100 && !(cloudLoaded && themeReady()); i++) await new Promise(r => setTimeout(r, 100));
+  await new Promise(r => setTimeout(r, 200));
+  // 走遊戲真的流程換上風格（存在本機、applyMyTheme）；logo=0 直接叫引擎、不用字樣
+  if (gt && GIRL_GROUPS[gt] && view !== 'unlock') {
+    if (q.get('logo') === '0') GroupTheme.apply(gt, { logo: false }); else { lsWrite('theme', gt); applyMyTheme(); }
+  }
+  // &check=clear：換上風格後再換回預設，把有沒有清乾淨寫在 body 的 data-check（測試用）
+  if (q.get('check') === 'clear') {
+    const before = { th: document.body.classList.contains('th'), gt: document.querySelectorAll('[data-gt]').length, ti: document.querySelectorAll('span.ti').length };
+    await new Promise(r => setTimeout(r, 800));
+    setMyTheme('');
+    await new Promise(r => setTimeout(r, 800));
+    const left = [...document.body.classList].filter(c => /^(th|b-|fx-|g-|bg-light|bg-dark|after-mode)/.test(c));
+    const after = { cls: left, gt: document.querySelectorAll('[data-gt]').length, ti: document.querySelectorAll('span.ti').length,
+      badge: document.querySelectorAll('.fan-badge').length, vars: ['--c1','--hl','--bgc'].map(v => document.body.style.getPropertyValue(v)).join(''),
+      saved: lsRead('theme'), current: GroupTheme.current };
+    document.body.dataset.check = JSON.stringify({ before, after });
+  }
+  // &check=newunlock：模擬抽卡抽到這團最後一張，按「收進口袋」後應該跳解鎖視窗
+  if (q.get('check') === 'newunlock' && gt) {
+    const k = getSafeKey(gt, GIRL_GROUPS[gt][0]); delete collection[k];
+    themeSeenComplete = new Set(Object.keys(GIRL_GROUPS).filter(isGroupComplete));
+    collection[k] = 1; closeDrawModal();
+    const m = document.getElementById('theme-modal');
+    document.body.dataset.check = JSON.stringify({ shown: m.style.display, title: m.querySelector('.tm-title')?.textContent });
+  }
   if (view === 'book') { showPage('page-book'); renderCollection(); if (gt) toTop(); }
   if (view === 'task') { startTask(true); }
+  if (view === 'settle') { showPage('page-settle'); renderCollectBox(); document.getElementById('singer-input-container').innerHTML = ''; addSingerInputRow(); }
   if (view === 'card') { showPage('page-book'); renderCollection(); if (gt && GIRL_GROUPS[gt]) { toTop(); openCardView(gt, GIRL_GROUPS[gt][0]); } else openCardView('IVE', 'Wonyoung'); }
-  if (view === 'draw') { renderDrawResult([{ g: 'aespa', m: 'Karina', isNew: true }, { g: 'TWICE', m: 'Sana', isNew: false }, { g: 'NewJeans', m: 'Hanni', isNew: true }]); const d = document.getElementById('draw-results'); let m = d; while (m && !/modal/i.test(m.id || m.className)) m = m.parentElement; if (m) m.style.display = 'flex'; }
+  if (view === 'draw') { renderDrawResult([{ g: 'aespa', m: 'Karina', isNew: true }, { g: 'TWICE', m: 'Sana', isNew: false }, { g: 'NewJeans', m: 'Hanni', isNew: true }]); document.getElementById('draw-modal').style.display = 'flex'; }
+  if (view === 'themes') openThemeModal();
+  if (view === 'unlock' && gt) openThemeModal(gt);
 })();

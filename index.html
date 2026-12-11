@@ -7,6 +7,8 @@
     <script src="https://www.gstatic.com/firebasejs/9.16.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.16.0/firebase-database-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.16.0/firebase-auth-compat.js"></script>
+    <!-- 團體專屬風格（tools/group-theme/build-theme.py 產生） -->
+    <script src="theme/theme.js?v=babd1fad" defer></script>
     <style>
         :root { 
             --bg-dark: #121212;
@@ -272,6 +274,26 @@
         }
         .used-tag:hover { background: rgba(255, 215, 0, 0.28); }
         .collect-preview { font-size: 13px; margin-top: 10px; font-weight: bold; }
+        /* 我的風格（集滿一團解鎖那團的專屬風格）：視窗固定用預設的深色，不跟著風格變 */
+        #total-groups-completed { cursor: pointer; }
+        #theme-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; z-index: 800; overflow-y: auto; padding: 20px 14px; box-sizing: border-box; }
+        #theme-modal-box { max-width: 420px; margin: 0 auto; background: #181818; border: 1px solid #333; border-radius: 14px; padding: 16px; color: #eee; text-align: left; font-family: 'Noto Sans TC', sans-serif; }
+        .tm-title { font-size: 19px; font-weight: 900; margin-bottom: 4px; color: #fff; }
+        .tm-sub { font-size: 12px; color: #aaa; margin-bottom: 14px; line-height: 1.6; }
+        .tm-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; background: #222; margin-bottom: 8px; cursor: pointer; border: 1.5px solid transparent; }
+        .tm-item.locked { opacity: 0.45; cursor: default; }
+        .tm-item.cur { border-color: #ffd700; }
+        .tm-sw { width: 34px; height: 34px; border-radius: 50%; flex: none; border: 2px solid rgba(255,255,255,0.7); }
+        .tm-name { font-weight: 800; font-size: 15px; color: #fff; }
+        .tm-meta { font-size: 11px; color: #aaa; margin-top: 2px; }
+        .tm-act { margin-left: auto; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #333; color: #fff; white-space: nowrap; }
+        .tm-item.cur .tm-act { background: #ffd700; color: #222; }
+        .tm-hero { height: 120px; border-radius: 12px; margin: 4px 0 14px; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-weight: 900; font-size: 22px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+        .tm-note { font-size: 12px; color: #888; text-align: center; margin-top: 10px; }
+        /* 蒐集冊集滿的團名旁「換上風格」 */
+        .gt-btn { margin-left: 8px; font: 800 11px 'Noto Sans TC', sans-serif; letter-spacing: 0; text-transform: none; padding: 2px 9px; border-radius: 999px;
+                  border: 1px solid var(--hl, var(--accent)); background: transparent; color: var(--hl, var(--accent)); vertical-align: 3px; cursor: pointer; width: auto; }
+        .gt-btn.on { background: var(--c1s, var(--c1, var(--accent))); border-color: var(--c1s, var(--c1, var(--accent))); color: var(--c1-ink, #fff); cursor: default; }
     </style>
 </head>
 <body>
@@ -285,7 +307,7 @@
         <div id="sync-status" style="font-size:10px; margin-top:2px; cursor:pointer;" onclick="openDiagnostics()">☁️ 檢查中…</div>
     </div>
     <div style="text-align: right;">
-        <div class="score-display" id="total-groups-completed">0 👑</div>
+        <div class="score-display" id="total-groups-completed" onclick="openThemeModal()" title="我的風格">0 👑</div>
         <div id="header-card-count" style="font-size:11px; color:#aaa;">0 張</div>
     </div>
 </div>
@@ -396,6 +418,10 @@
         <button class="btn-sec" onclick="copyDiagnostics()">📋 複製檢測結果</button>
         <button class="btn-main" onclick="document.getElementById('diag-modal').style.display='none'">關閉</button>
     </div>
+</div>
+
+<div id="theme-modal" onclick="if(event.target===this) closeThemeModal()">
+    <div id="theme-modal-box"></div>
 </div>
 
 <div id="card-view-modal" onclick="closeCardView()">
@@ -960,6 +986,7 @@ function initGame() {
             showPage('page-home');
             syncData();
             preloadOwnedFull();   // 背景下載已擁有卡片的原圖，點開時不用等
+            initMyTheme();        // 換上上次選的團體風格（只在這台裝置）
             clearLegacyLocal();   // 舊版備份已搬進「房號+暱稱」的新 key，移除避免跨房汙染
             if (useLocal && localRev > cloudRev) {
                 showToast("已從本機備份還原較新的紀錄，正在補傳到雲端");
@@ -2180,6 +2207,14 @@ function renderCollection() {
         const nameEl = document.createElement('div');
         nameEl.className = "group-name";
         nameEl.textContent = isComp ? `${groupLabel(g)} 👑` : groupLabel(g);
+        if (isComp && hasTheme(g)) {
+            const on = getMyTheme() === g;
+            const tb = document.createElement('button');
+            tb.className = 'gt-btn' + (on ? ' on' : '');
+            tb.textContent = on ? '使用中' : '換上風格';
+            if (!on) tb.onclick = e => { e.stopPropagation(); setMyTheme(g); };
+            nameEl.appendChild(tb);
+        }
 
         const cntEl = document.createElement('div');
         cntEl.style.cssText = "font-size:12px; color:#aaa; text-align:right;";
@@ -2322,6 +2357,103 @@ function renderRanking() {
             row.append(left, right);
             list.appendChild(row);
         });
+}
+
+// ==================== 團體專屬風格 ====================
+// 集滿一團就能換上那團的專屬風格（theme/theme.js 的 GroupTheme；設定由 tools/group-theme/ 產生）。
+// 選的風格只存在這台裝置（本機備份的 'theme'）：資料庫規則只收白名單欄位，加新欄位會讓整筆存檔失敗。
+let themeSeenComplete = null;   // 上次看過的已集滿團體，用來找出「剛集滿」的團
+function themeReady() { return !!(window.GroupTheme && window.GROUP_THEMES); }
+function hasTheme(g) { return themeReady() && !!GROUP_THEMES[g]; }
+function getMyTheme() {
+    const g = lsRead('theme');
+    return (g && GIRL_GROUPS[g] && isGroupComplete(g) && hasTheme(g)) ? g : '';
+}
+function applyMyTheme() {
+    if (!themeReady()) return;
+    const g = getMyTheme();
+    if (g) { if (GroupTheme.current !== g) GroupTheme.apply(g); }
+    else if (GroupTheme.current) GroupTheme.clear();
+}
+function setMyTheme(g) {
+    lsWrite('theme', g || '');
+    applyMyTheme();
+    closeThemeModal();
+    window.scrollTo(0, 0);
+    showToast(g ? `已換上 ${groupLabel(g)} 專屬風格` : '已換回預設風格');
+    if (document.getElementById('page-book').classList.contains('active')) renderCollection();
+}
+function initMyTheme() {
+    // theme/theme.js 是 defer 載入：網路慢、登入比它快時，等它載完再套
+    if (!themeReady()) {
+        let n = 0;
+        const iv = setInterval(() => { if (themeReady() || ++n > 120) { clearInterval(iv); if (themeReady()) initMyTheme(); } }, 500);
+        return;
+    }
+    themeSeenComplete = new Set(Object.keys(GIRL_GROUPS).filter(isGroupComplete));
+    applyMyTheme();
+    // 以前就集滿、還沒換過風格的玩家：提示一次去哪裡換
+    if (themeReady() && themeSeenComplete.size && !getMyTheme() && !lsRead('themeHint')) {
+        lsWrite('themeHint', 1);
+        setTimeout(() => showToast(`集滿的團可以換專屬風格：點右上角的 👑 數字`), 1200);
+    }
+}
+function checkNewUnlocks() {
+    const now = Object.keys(GIRL_GROUPS).filter(isGroupComplete);
+    const fresh = themeSeenComplete ? now.filter(g => !themeSeenComplete.has(g) && hasTheme(g)) : [];
+    themeSeenComplete = new Set(now);
+    if (fresh.length) openThemeModal(fresh[fresh.length - 1]);
+}
+function closeThemeModal() { document.getElementById('theme-modal').style.display = 'none'; }
+// unlocked：剛集滿的團（跳「解鎖」畫面）；沒給就是「我的風格」清單
+function openThemeModal(unlocked) {
+    if (!themeReady()) return showToast('風格還在載入，請稍後再試');
+    const box = document.getElementById('theme-modal-box');
+    box.innerHTML = '';
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const sw = t => `linear-gradient(135deg, ${t.c1} 0 50%, ${t.c2} 50% 100%)`;
+    if (unlocked) {
+        const t = GROUP_THEMES[unlocked];
+        box.append(el('div', 'tm-title', `🎉 集滿 ${groupLabel(unlocked)}！`),
+                   el('div', 'tm-sub', `解鎖 ${groupLabel(unlocked)} 專屬風格${t.tagline ? '：' + t.tagline : ''}`));
+        const hero = el('div', 'tm-hero', t.fan || groupLabel(unlocked));
+        hero.style.background = sw(t);
+        const yes = el('button', 'btn-main', '現在換上'); yes.onclick = () => setMyTheme(unlocked);
+        const no = el('button', 'btn-sec', '之後再說'); no.onclick = closeThemeModal;
+        box.append(hero, yes, no, el('div', 'tm-note', '之後可以點右上角的 👑 數字更換風格'));
+    } else {
+        const cur = getMyTheme();
+        const groups = Object.keys(GIRL_GROUPS).filter(hasTheme);
+        const owned = g => GIRL_GROUPS[g].filter(m => collection[getSafeKey(g, m)]).length;
+        const open = groups.filter(isGroupComplete);
+        box.append(el('div', 'tm-title', '我的風格'),
+                   el('div', 'tm-sub', `集滿一團就能換上那團的專屬風格（已解鎖 ${open.length} / ${groups.length}）。選的風格只存在這台裝置。`));
+        const item = (name, meta, bg, act, cls, onClick) => {
+            const it = el('div', 'tm-item' + (cls ? ' ' + cls : ''));
+            const s = el('div', 'tm-sw'); s.style.background = bg;
+            const txt = el('div'); txt.append(el('div', 'tm-name', name), el('div', 'tm-meta', meta));
+            it.append(s, txt, el('div', 'tm-act', act));
+            if (onClick) it.onclick = onClick;
+            box.appendChild(it);
+        };
+        item('預設風格', '原本的樣子', 'linear-gradient(135deg, #ff4081 0 50%, #121212 50% 100%)',
+             cur ? '換上' : '使用中', cur ? '' : 'cur', cur ? () => setMyTheme('') : null);
+        // 已解鎖的排前面，沒解鎖的照完成度
+        const rest = groups.filter(g => !isGroupComplete(g))
+            .sort((a, b) => owned(b) / GIRL_GROUPS[b].length - owned(a) / GIRL_GROUPS[a].length);
+        open.forEach(g => {
+            const t = GROUP_THEMES[g], on = g === cur;
+            item(groupLabel(g), t.tagline || '', sw(t), on ? '使用中' : '換上', on ? 'cur' : '', on ? null : () => setMyTheme(g));
+        });
+        rest.forEach(g => {
+            const n = GIRL_GROUPS[g].length, k = owned(g);
+            item(groupLabel(g), `還差 ${n - k} 張（${k} / ${n}）`, sw(GROUP_THEMES[g]), '未解鎖', 'locked', null);
+        });
+        const close = el('button', 'btn-sec', '關閉'); close.onclick = closeThemeModal;
+        box.appendChild(close);
+    }
+    document.getElementById('theme-modal').style.display = 'block';
+    document.getElementById('theme-modal').scrollTop = 0;
 }
 
 function showToast(msg) {
@@ -2549,6 +2681,7 @@ function closeDrawModal() {
     document.getElementById('draw-modal').style.display = 'none';
     refreshUI();          // 收進口袋後主畫面統計立刻更新
     showPage('page-home');
+    checkNewUnlocks();    // 剛集滿一團：跳出「解鎖專屬風格」
 }
 </script>
 </body>

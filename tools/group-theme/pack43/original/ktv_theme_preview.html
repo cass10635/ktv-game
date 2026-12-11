@@ -1236,7 +1236,7 @@
     body.g-newjeans .tag-display { border-radius: 999px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
     body.g-newjeans .member-card.owned { border-radius: 16px !important; border: 2px solid var(--c1) !important; background: linear-gradient(145deg, #FFFFFF, #FFEBF1) !important; box-shadow: 3px 3px 0 var(--c2) !important; }
     body.g-newjeans .card-view-content { position: relative !important; background: #FFFFFF !important; color: #1B2848 !important; border: 2.5px solid var(--c1) !important; border-radius: 20px !important; box-shadow: 6px 6px 0 var(--c2) !important; }
-    body.g-newjeans .card-view-content::after { content: "● REC" !important; position: absolute !important; top: 46px !important; right: 16px !important; z-index: 3 !important; font-size: 11px !important; font-weight: 800 !important; color: #E11D48 !important; letter-spacing: 0.08em !important; animation: newjeans-rec 1.6s infinite alternate !important; }
+    body.g-newjeans .card-view-content::after { content: "● REC" !important; position: absolute !important; top: 24px !important; left: 24px !important; right: auto !important; z-index: 5 !important; font-size: 11px !important; font-weight: 800 !important; color: #FF5C7A !important; background: rgba(0,0,0,0.68) !important; padding: 3px 9px !important; border-radius: 999px !important; letter-spacing: 0.08em !important; animation: newjeans-rec 1.6s infinite alternate !important; }
     @keyframes newjeans-rec { 0% { opacity: 0.35; } 100% { opacity: 1; } }
 
     /* 3. IVE (dreamy) */
@@ -1262,7 +1262,7 @@
     body.g-mamamoo .card-view-content { background: #FFF8DC !important; color: #1C1C1C !important; border: 3.5px solid #1C1C1C !important; border-radius: 16px !important; box-shadow: 8px 8px 0 var(--c1) !important; }
 
     /* === Unified Per-Group UI Component Adaptation (Panels, Secondary Buttons, Tags, Cards) === */
-    body.th .panel-box,
+    body.th #card-stat-box, body.th #ranking-box, body.th .home-singer-section,
     body.th .group-section,
     body.th #book-summary {
       background: color-mix(in srgb, var(--c2) 10%, rgba(255,255,255,0.84)) !important;
@@ -1282,24 +1282,24 @@
     }
 
     /* Dark-theme group surfaces for panels, summary, secondary buttons, and draw-card-wrap */
-    body.g-aespa .panel-box, body.g-aespa .group-section, body.g-aespa #book-summary,
-    body.g-blackpink .panel-box, body.g-blackpink .group-section, body.g-blackpink #book-summary,
-    body.g-le-sserafim .panel-box, body.g-le-sserafim .group-section, body.g-le-sserafim #book-summary,
-    body.g-g-i-dle .panel-box, body.g-g-i-dle .group-section, body.g-g-i-dle #book-summary,
-    body.g-babymonster .panel-box, body.g-babymonster .group-section, body.g-babymonster #book-summary,
-    body.g-itzy .panel-box, body.g-itzy .group-section, body.g-itzy #book-summary,
-    body.g-meovv .panel-box, body.g-meovv .group-section, body.g-meovv #book-summary,
-    body.g-exid .panel-box, body.g-exid .group-section, body.g-exid #book-summary,
-    body.g-triples .panel-box, body.g-triples .group-section, body.g-triples #book-summary,
-    body.g-kiss-of-life .panel-box, body.g-kiss-of-life .group-section, body.g-kiss-of-life #book-summary,
-    body.g-clc .panel-box, body.g-clc .group-section, body.g-clc #book-summary,
-    body.g-2ne1 .panel-box, body.g-2ne1 .group-section, body.g-2ne1 #book-summary,
-    body.g-4minute .panel-box, body.g-4minute .group-section, body.g-4minute #book-summary,
-    body.g-after-school .panel-box, body.g-after-school .group-section, body.g-after-school #book-summary,
-    body.g-miss-a .panel-box, body.g-miss-a .group-section, body.g-miss-a #book-summary,
-    body.g-h1-key .panel-box, body.g-h1-key .group-section, body.g-h1-key #book-summary,
-    body.g-a2o-lite .panel-box, body.g-a2o-lite .group-section, body.g-a2o-lite #book-summary,
-    body.g-izna .panel-box, body.g-izna .group-section, body.g-izna #book-summary {
+    body.g-aespa #card-stat-box, body.g-aespa #ranking-box, body.g-aespa .home-singer-section, body.g-aespa .group-section, body.g-aespa #book-summary,
+    body.g-blackpink #card-stat-box, body.g-blackpink #ranking-box, body.g-blackpink .home-singer-section, body.g-blackpink .group-section, body.g-blackpink #book-summary,
+    body.g-le-sserafim #card-stat-box, body.g-le-sserafim #ranking-box, body.g-le-sserafim .home-singer-section, body.g-le-sserafim .group-section, body.g-le-sserafim #book-summary,
+    body.g-g-i-dle #card-stat-box, body.g-g-i-dle #ranking-box, body.g-g-i-dle .home-singer-section, body.g-g-i-dle .group-section, body.g-g-i-dle #book-summary,
+    body.g-babymonster #card-stat-box, body.g-babymonster #ranking-box, body.g-babymonster .home-singer-section, body.g-babymonster .group-section, body.g-babymonster #book-summary,
+    body.g-itzy #card-stat-box, body.g-itzy #ranking-box, body.g-itzy .home-singer-section, body.g-itzy .group-section, body.g-itzy #book-summary,
+    body.g-meovv #card-stat-box, body.g-meovv #ranking-box, body.g-meovv .home-singer-section, body.g-meovv .group-section, body.g-meovv #book-summary,
+    body.g-exid #card-stat-box, body.g-exid #ranking-box, body.g-exid .home-singer-section, body.g-exid .group-section, body.g-exid #book-summary,
+    body.g-triples #card-stat-box, body.g-triples #ranking-box, body.g-triples .home-singer-section, body.g-triples .group-section, body.g-triples #book-summary,
+    body.g-kiss-of-life #card-stat-box, body.g-kiss-of-life #ranking-box, body.g-kiss-of-life .home-singer-section, body.g-kiss-of-life .group-section, body.g-kiss-of-life #book-summary,
+    body.g-clc #card-stat-box, body.g-clc #ranking-box, body.g-clc .home-singer-section, body.g-clc .group-section, body.g-clc #book-summary,
+    body.g-2ne1 #card-stat-box, body.g-2ne1 #ranking-box, body.g-2ne1 .home-singer-section, body.g-2ne1 .group-section, body.g-2ne1 #book-summary,
+    body.g-4minute #card-stat-box, body.g-4minute #ranking-box, body.g-4minute .home-singer-section, body.g-4minute .group-section, body.g-4minute #book-summary,
+    body.g-after-school #card-stat-box, body.g-after-school #ranking-box, body.g-after-school .home-singer-section, body.g-after-school .group-section, body.g-after-school #book-summary,
+    body.g-miss-a #card-stat-box, body.g-miss-a #ranking-box, body.g-miss-a .home-singer-section, body.g-miss-a .group-section, body.g-miss-a #book-summary,
+    body.g-h1-key #card-stat-box, body.g-h1-key #ranking-box, body.g-h1-key .home-singer-section, body.g-h1-key .group-section, body.g-h1-key #book-summary,
+    body.g-a2o-lite #card-stat-box, body.g-a2o-lite #ranking-box, body.g-a2o-lite .home-singer-section, body.g-a2o-lite .group-section, body.g-a2o-lite #book-summary,
+    body.g-izna #card-stat-box, body.g-izna #ranking-box, body.g-izna .home-singer-section, body.g-izna .group-section, body.g-izna #book-summary {
       background: color-mix(in srgb, var(--c1) 12%, #131622) !important;
       border: 1.5px solid color-mix(in srgb, var(--c1) 50%, rgba(255,255,255,0.18)) !important;
       color: var(--ink) !important;
@@ -1316,41 +1316,41 @@
 
     /* Group-specific shape families for .panel-box, #book-summary, .btn-sec, .task-tag */
     /* Sharp / Street / Pixel / Hard-shadow */
-    body.g-blackpink .panel-box, body.g-blackpink .btn-sec, body.g-blackpink .task-tag, body.g-blackpink #book-summary,
-    body.g-meovv .panel-box, body.g-meovv .btn-sec, body.g-meovv .task-tag, body.g-meovv #book-summary,
-    body.g-kiiikiii .panel-box, body.g-kiiikiii .btn-sec, body.g-kiiikiii .task-tag, body.g-kiiikiii #book-summary {
+    body.g-blackpink #card-stat-box, body.g-blackpink #ranking-box, body.g-blackpink .home-singer-section, body.g-blackpink .btn-sec, body.g-blackpink .task-tag, body.g-blackpink #book-summary,
+    body.g-meovv #card-stat-box, body.g-meovv #ranking-box, body.g-meovv .home-singer-section, body.g-meovv .btn-sec, body.g-meovv .task-tag, body.g-meovv #book-summary,
+    body.g-kiiikiii #card-stat-box, body.g-kiiikiii #ranking-box, body.g-kiiikiii .home-singer-section, body.g-kiiikiii .btn-sec, body.g-kiiikiii .task-tag, body.g-kiiikiii #book-summary {
       border-radius: 0 !important;
       box-shadow: 3px 3px 0 var(--c1) !important;
     }
-    body.g-kiiikiii .panel-box, body.g-kiiikiii .btn-sec, body.g-kiiikiii #book-summary {
+    body.g-kiiikiii #card-stat-box, body.g-kiiikiii #ranking-box, body.g-kiiikiii .home-singer-section, body.g-kiiikiii .btn-sec, body.g-kiiikiii #book-summary {
       border: 2px solid #1F2937 !important;
       box-shadow: 4px 4px 0 #2BC4C4 !important;
     }
-    body.g-2ne1 .panel-box, body.g-2ne1 .btn-sec, body.g-2ne1 .task-tag, body.g-2ne1 #book-summary,
-    body.g-itzy .panel-box, body.g-itzy .btn-sec, body.g-itzy .task-tag, body.g-itzy #book-summary,
-    body.g-h1-key .panel-box, body.g-h1-key .btn-sec, body.g-h1-key .task-tag, body.g-h1-key #book-summary {
+    body.g-2ne1 #card-stat-box, body.g-2ne1 #ranking-box, body.g-2ne1 .home-singer-section, body.g-2ne1 .btn-sec, body.g-2ne1 .task-tag, body.g-2ne1 #book-summary,
+    body.g-itzy #card-stat-box, body.g-itzy #ranking-box, body.g-itzy .home-singer-section, body.g-itzy .btn-sec, body.g-itzy .task-tag, body.g-itzy #book-summary,
+    body.g-h1-key #card-stat-box, body.g-h1-key #ranking-box, body.g-h1-key .home-singer-section, body.g-h1-key .btn-sec, body.g-h1-key .task-tag, body.g-h1-key #book-summary {
       border-radius: 4px !important;
       box-shadow: 3px 3px 0 var(--c2) !important;
     }
 
     /* Architectural / Chamfered / Sci-fi */
-    body.g-aespa .panel-box, body.g-aespa #book-summary, body.g-aespa .btn-sec {
+    body.g-aespa #card-stat-box, body.g-aespa #ranking-box, body.g-aespa .home-singer-section, body.g-aespa #book-summary, body.g-aespa .btn-sec {
       border-radius: 4px !important;
       clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px) !important;
     }
-    body.g-le-sserafim .panel-box, body.g-le-sserafim .btn-sec, body.g-le-sserafim .task-tag, body.g-le-sserafim #book-summary,
-    body.g-a2o-lite .panel-box, body.g-a2o-lite .btn-sec, body.g-a2o-lite .task-tag, body.g-a2o-lite #book-summary {
+    body.g-le-sserafim #card-stat-box, body.g-le-sserafim #ranking-box, body.g-le-sserafim .home-singer-section, body.g-le-sserafim .btn-sec, body.g-le-sserafim .task-tag, body.g-le-sserafim #book-summary,
+    body.g-a2o-lite #card-stat-box, body.g-a2o-lite #ranking-box, body.g-a2o-lite .home-singer-section, body.g-a2o-lite .btn-sec, body.g-a2o-lite .task-tag, body.g-a2o-lite #book-summary {
       border-radius: 6px !important;
     }
 
     /* Dashed / Sticker / Cassette */
-    body.g-newjeans .panel-box, body.g-newjeans #book-summary,
-    body.g-bestie .panel-box, body.g-bestie #book-summary {
+    body.g-newjeans #card-stat-box, body.g-newjeans #ranking-box, body.g-newjeans .home-singer-section, body.g-newjeans #book-summary,
+    body.g-bestie #card-stat-box, body.g-bestie #ranking-box, body.g-bestie .home-singer-section, body.g-bestie #book-summary {
       border-style: dashed !important;
       border-width: 2px !important;
       border-radius: 18px !important;
     }
-    body.g-mamamoo .panel-box, body.g-mamamoo .btn-sec, body.g-mamamoo #book-summary {
+    body.g-mamamoo #card-stat-box, body.g-mamamoo #ranking-box, body.g-mamamoo .home-singer-section, body.g-mamamoo .btn-sec, body.g-mamamoo #book-summary {
       border: 2.5px solid #1C1C1C !important;
       box-shadow: 3px 3px 0 #1C1C1C !important;
       border-radius: 12px !important;
@@ -1386,8 +1386,8 @@
     }
 
     /* Subtle group icon watermark in corner of each member card */
-    .member-card.owned { position: relative !important; }
-    .card-corner-ico {
+    body.th .member-card.owned { position: relative !important; }
+    body.th .card-corner-ico {
       position: absolute;
       top: 5px;
       right: 5px;
@@ -1400,8 +1400,8 @@
 
 
     /* === 1-3: Holo Modal Meta, Themed Toast, Themed NEW CARD Badge === */
-    .card-view-content { position: relative !important; overflow: hidden !important; }
-    .card-view-content::before {
+    body.th .card-view-content { position: relative !important; overflow: hidden !important; }
+    body.th .card-view-content::before {
       content: "" !important;
       position: absolute !important;
       inset: -40% !important;
@@ -1414,7 +1414,7 @@
       0% { transform: translateX(-55%); }
       50%, 100% { transform: translateX(55%); }
     }
-    .modal-card-meta {
+    body.th .modal-card-meta {
       position: relative;
       z-index: 2;
       display: flex;
@@ -1426,13 +1426,13 @@
       letter-spacing: 0.08em;
       opacity: 0.9;
     }
-    .modal-card-no {
+    body.th .modal-card-no {
       padding: 3px 9px;
       border-radius: 999px;
       background: color-mix(in srgb, var(--c1) 18%, transparent);
       border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent);
     }
-    .modal-card-ico {
+    body.th .modal-card-ico {
       display: inline-flex;
       width: 22px;
       height: 22px;
@@ -1458,14 +1458,14 @@
 
 
     /* === Clickable Home Member Avatars === */
-    .sb-faces img {
+    body.th .sb-faces img {
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .sb-faces img:hover {
+    body.th .sb-faces img:hover {
       transform: translateY(-2px) scale(1.12);
     }
-    .sb-faces img:active {
+    body.th .sb-faces img:active {
       transform: scale(0.96);
     }
 
@@ -1734,7 +1734,26 @@
     body.g-g-i-dle { --c1-ink: #FFFFFF !important; --c2-ink: #FFFFFF !important; }
     body.g-iz-one .sb { background: linear-gradient(135deg, #BE255C 0%, #9333EA 100%) !important; }
 
-  </style>
+  
+    /* === 2026-12-11 Real-Game Compatibility Fixes === */
+    body.th {
+      background: var(--motif) 0 0 / 96px 96px repeat, var(--bg);
+    }
+    /* IVE Option A: Arched photo frame matching arched card modal */
+    body.g-ive .card-view-content {
+      padding-top: 22px !important;
+    }
+    body.g-ive .card-big-img {
+      border-radius: 118px 118px 14px 14px !important;
+      overflow: hidden !important;
+    }
+    /* MEOVV fan-badge: black fill with crisp crimson #E10600 border */
+    body.g-meovv .fan-badge {
+      background: #0A0A0C !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid #E10600 !important;
+    }
+</style>
 </head>
 <body class="th b-cyber fx-twinkle g-aespa">
   <div class="studio-wrap">
@@ -1752,7 +1771,7 @@
         <button class="studio-btn" data-theme="mamamoo"><span class="swatch-dot" style="background:#58B947"></span>MAMAMOO（貼紙）</button>
         <button class="studio-btn" data-theme="blackpink"><span class="swatch-dot" style="background:#F7A7C0"></span>BLACKPINK（粉黑龐克）</button>
         <button class="studio-btn" data-theme="le-sserafim"><span class="swatch-dot" style="background:#7BA4DB"></span>LE SSERAFIM（建築鋼印）</button>
-        <button class="studio-btn" data-theme="g-i-dle"><span class="swatch-dot" style="background:#FF1F4B"></span>(G)I-DLE（皇后撲克）</button>
+        <button class="studio-btn" data-theme="g-i-dle"><span class="swatch-dot" style="background:#FF1F4B"></span>i-dle（星號重塑）</button>
         <button class="studio-btn" data-theme="twice"><span class="swatch-dot" style="background:#FF5FA2"></span>TWICE（糖果棒）</button>
         <button class="studio-btn" data-theme="nmixx"><span class="swatch-dot" style="background:#4AA8F0"></span>NMIXX（航海貼紙）</button>
         <button class="studio-btn" data-theme="babymonster"><span class="swatch-dot" style="background:#E10600"></span>BabyMonster（暗黑鎖鏈）</button>
@@ -2066,6 +2085,7 @@
         base: 'cyber',
         c1: '#7B42F6',
         c2: '#5CE1E6',
+        hl: '#5CE1E6',
         font: 'Audiowide',
         display: 'æspa',
         fan: 'MY',
@@ -2135,6 +2155,7 @@
         base: 'sticker',
         c1: '#58B947',
         c2: '#E8B23A',
+        hl: '#39782E',
         font: 'Righteous',
         display: 'MAMAMOO',
         fan: 'MOOMOO',
@@ -2181,6 +2202,7 @@
         base: 'album',
         c1: '#7BA4DB',
         c2: '#E2E8F0',
+        hl: '#E2E8F0',
         font: 'Montserrat',
         display: 'LE SSERAFIM',
         fan: 'FEARNOT',
@@ -2204,8 +2226,9 @@
         base: 'street',
         c1: '#FF1F4B',
         c2: '#9B5FDF',
+        c1s: '#D91A40',
         font: 'Poppins',
-        display: '(G)I-DLE',
+        display: 'i-dle*',
         fan: 'Neverland',
         tagline: '我就是女王 Queencard',
         fx: 'qcard',
@@ -2227,6 +2250,7 @@
         base: 'candy',
         c1: '#FF5FA2',
         c2: '#FCC89B',
+        hl: '#B24271',
         font: 'Fredoka',
         display: 'TWICE',
         fan: 'ONCE',
@@ -2250,6 +2274,7 @@
         base: 'sticker',
         c1: '#4AA8F0',
         c2: '#0A2A5E',
+        hl: '#0A2A5E',
         font: 'Oswald',
         display: 'NMIXX',
         fan: 'NSWER',
@@ -2273,6 +2298,7 @@
         base: 'street',
         c1: '#E10600',
         c2: '#39FF88',
+        hl: '#39FF88',
         font: 'Archivo Black',
         display: 'BABYMONSTER',
         fan: 'MONSTIEZ',
@@ -2296,6 +2322,7 @@
         base: 'dreamy',
         c1: '#F27BB0',
         c2: '#B79CFF',
+        hl: '#9D5072',
         font: 'Rokkitt',
         display: 'ILLIT',
         fan: 'GLLIT',
@@ -2342,6 +2369,7 @@
         base: 'street',
         c1: '#FF2D95',
         c2: '#FFE600',
+        hl: '#FFE600',
         font: 'Oswald',
         display: 'itzy',
         fan: 'MIDZY',
@@ -2365,6 +2393,7 @@
         base: 'album',
         c1: '#0A0A0C',
         c2: '#E10600',
+        hl: '#EA514C',
         font: 'Cinzel',
         display: 'MEOVV',
         fan: 'PAWMPAWM',
@@ -2388,6 +2417,7 @@
         base: 'sticker',
         c1: '#FF8FB1',
         c2: '#6EC6FF',
+        hl: '#99566A',
         font: 'Fredoka',
         display: 'QWER',
         fan: 'BAWIGE',
@@ -2411,6 +2441,8 @@
         base: 'dreamy',
         c1: '#E0457B',
         c2: '#A99BD8',
+        hl: '#B33762',
+        c1s: '#CA3E6F',
         font: 'Montserrat',
         display: 'IZ*ONE',
         fan: 'WIZ*ONE',
@@ -2434,6 +2466,7 @@
         base: 'retro',
         c1: '#00ABC0',
         c2: '#5F4B8B',
+        hl: '#5F4B8B',
         font: 'Quicksand',
         display: 'Gfriend',
         fan: 'Buddy',
@@ -2457,6 +2490,7 @@
         base: 'retro',
         c1: '#E88AA3',
         c2: '#D4AF37',
+        hl: '#975A6A',
         font: 'DM Serif Display',
         display: "Girls' Generation",
         fan: 'SONE',
@@ -2480,6 +2514,8 @@
         base: 'retro',
         c1: '#C94C82',
         c2: '#7474C1',
+        hl: '#8282C7',
+        c1s: '#BF487C',
         font: 'Bebas Neue',
         display: 'EXID',
         fan: 'LEGGO',
@@ -2503,6 +2539,7 @@
         base: 'cyber',
         c1: '#1E90FF',
         c2: '#FF5BAC',
+        hl: '#FF5BAC',
         font: 'Space Grotesk',
         display: 'tripleS',
         fan: 'WAV',
@@ -2526,6 +2563,7 @@
         base: 'candy',
         c1: '#4FC39A',
         c2: '#F7C6C7',
+        hl: '#2F755C',
         font: 'Nunito',
         display: 'fromis_9',
         fan: 'flover',
@@ -2549,6 +2587,7 @@
         base: 'dreamy',
         c1: '#EE7FAA',
         c2: '#A88FD6',
+        hl: '#6D5D8B',
         font: 'Fredoka',
         display: 'FIFTY FIFTY',
         fan: 'TWENY',
@@ -2572,6 +2611,7 @@
         base: 'album',
         c1: '#E0115F',
         c2: '#D4AF37',
+        hl: '#D4AF37',
         font: 'Playfair Display',
         display: 'KISS OF LIFE',
         fan: 'KISSY',
@@ -2595,6 +2635,7 @@
         base: 'candy',
         c1: '#FF5CA8',
         c2: '#A98BFF',
+        hl: '#B24076',
         font: 'Fredoka',
         display: 'STAYC',
         fan: 'SWITH',
@@ -2618,6 +2659,7 @@
         base: 'sticker',
         c1: '#FF4F8B',
         c2: '#FFFFFF',
+        hl: '#B23761',
         font: 'Quicksand',
         display: 'Apink',
         fan: 'Pink Panda',
@@ -2641,6 +2683,7 @@
         base: 'album',
         c1: '#800B47',
         c2: '#FFC901',
+        hl: '#FFC901',
         font: 'Cinzel',
         display: 'CLC',
         fan: 'Cheshire',
@@ -2664,6 +2707,7 @@
         base: 'dreamy',
         c1: '#C9A25A',
         c2: '#EE9AAE',
+        hl: '#83693A',
         font: 'Cinzel',
         display: 'AOA',
         fan: 'Elvis',
@@ -2687,6 +2731,7 @@
         base: 'street',
         c1: '#FF1A8C',
         c2: '#F5C400',
+        hl: '#F5C400',
         font: 'Archivo Black',
         display: '2NE1',
         fan: 'Blackjack',
@@ -2710,6 +2755,7 @@
         base: 'cyber',
         c1: '#9B6FC8',
         c2: '#E0E0EA',
+        hl: '#E0E0EA',
         font: 'Oswald',
         display: '4minute',
         fan: '4NIA',
@@ -2733,6 +2779,7 @@
         base: 'retro',
         c1: '#1F2A5A',
         c2: '#C9A44C',
+        hl: '#C9A44C',
         font: 'Oswald',
         display: 'After School',
         fan: 'Play Girlz',
@@ -2756,6 +2803,7 @@
         base: 'y2k',
         c1: '#FF7DB0',
         c2: '#7FD6E8',
+        hl: '#994B6A',
         font: 'Nunito',
         display: 'I.O.I',
         fan: 'ANGDUNGI',
@@ -2779,6 +2827,8 @@
         base: 'y2k',
         c1: '#6E7FBF',
         c2: '#F7A8C4',
+        hl: '#586699',
+        c1s: '#6372AC',
         font: 'Space Grotesk',
         display: 'f(x)',
         fan: 'MeU',
@@ -2802,6 +2852,7 @@
         base: 'y2k',
         c1: '#E9846F',
         c2: '#F7C6A3',
+        hl: '#975648',
         font: 'Cinzel',
         display: 'KARA',
         fan: 'Kamilia',
@@ -2825,6 +2876,7 @@
         base: 'kitsch',
         c1: '#D7263D',
         c2: '#C9A227',
+        hl: '#C9A227',
         font: 'Bebas Neue',
         display: 'MISS A',
         fan: 'Say A',
@@ -2848,6 +2900,8 @@
         base: 'y2k',
         c1: '#E0218A',
         c2: '#2EC4E6',
+        hl: '#CA1E7C',
+        c1s: '#D51F83',
         font: 'Pacifico',
         display: 'SISTAR',
         fan: 'STAR1',
@@ -2871,6 +2925,7 @@
         base: 'luxury',
         c1: '#B8922E',
         c2: '#F6D32D',
+        hl: '#816620',
         font: 'Cinzel',
         display: 'T-ARA',
         fan: "Queen's",
@@ -2894,6 +2949,7 @@
         base: 'dreamy',
         c1: '#D98BA6',
         c2: '#B9A6D9',
+        hl: '#8D5A6C',
         font: 'Italiana',
         display: 'RESCENE',
         fan: 'REMINE',
@@ -2917,6 +2973,8 @@
         base: 'street',
         c1: '#E8304A',
         c2: '#F7A8C4',
+        hl: '#F7A8C4',
+        c1s: '#DC2E46',
         font: 'Oswald',
         display: 'H1-KEY',
         fan: 'M1-KEY',
@@ -2940,6 +2998,7 @@
         base: 'dreamy',
         c1: '#4FAEDD',
         c2: '#FFE45C',
+        hl: '#337190',
         font: 'Quicksand',
         display: 'Hearts2Hearts',
         fan: 'S2U',
@@ -2963,6 +3022,7 @@
         base: 'pixel',
         c1: '#FF8FC7',
         c2: '#2BC4C4',
+        hl: '#1A7676',
         font: 'Silkscreen',
         display: 'KiiiKiii',
         fan: 'TiiiKiii',
@@ -2986,6 +3046,8 @@
         base: 'cyber',
         c1: '#2F6BFF',
         c2: '#00F0FF',
+        hl: '#00F0FF',
+        c1s: '#2D66F2',
         font: 'Orbitron',
         display: 'A2O LITE',
         fan: '粉絲',
@@ -3009,6 +3071,7 @@
         base: 'cute',
         c1: '#FF5A9E',
         c2: '#7FE3C4',
+        hl: '#B23F6F',
         font: 'Fredoka',
         display: 'BESTie',
         fan: 'BESTiny',
@@ -3032,6 +3095,7 @@
         base: 'cyber',
         c1: '#8B7CFF',
         c2: '#5EEAD4',
+        hl: '#5EEAD4',
         font: 'Oswald',
         display: 'izna',
         fan: 'naya',
@@ -3138,16 +3202,29 @@
           <path d="M0 0h4v12h7v3H0zM17 0h11v3h-7v3h6v3h-6v3h7v3H17zM42 3c0-2 2-3.2 5-3.2 2.4 0 4.3.8 5.4 2l-2 2.4c-.8-.8-2-1.2-3.4-1.2-1 0-1.6.4-1.6 1 0 2 8 1.2 8 6.2 0 2.5-2.2 4-5.4 4-2.8 0-5-.9-6.2-2.4l2-2.4c1 1 2.4 1.6 4.1 1.6 1.2 0 1.9-.4 1.9-1.1 0-2-7.8-1.1-7.8-6zM60 3c0-2 2-3.2 5-3.2 2.4 0 4.3.8 5.4 2l-2 2.4c-.8-.8-2-1.2-3.4-1.2-1 0-1.6.4-1.6 1 0 2 8 1.2 8 6.2 0 2.5-2.2 4-5.4 4-2.8 0-5-.9-6.2-2.4l2-2.4c1 1 2.4 1.6 4.1 1.6 1.2 0 1.9-.4 1.9-1.1 0-2-7.8-1.1-7.8-6zM78 0h11v3h-7v3h6v3h-6v3h7v3H78zM96 0h7c3.2 0 5.2 1.7 5.2 4.6 0 2-1 3.4-2.6 4.1l3 6.3h-4.2l-2.6-5.6H100V15h-4zm4 6.6h2.6c1.4 0 2.2-.7 2.2-1.9s-.8-1.8-2.2-1.8H100zM120 0h4.2l5.6 15h-4l-1-3h-5.4l-1 3h-4zm3.8 9l-1.7-5-1.7 5zM136 0h11v3h-7v3.4h6v3h-6V15h-4zM154 0h4v15h-4zM166 0h4.2l4.3 8.2L178.8 0h4.2v15h-3.8V6.2l-4.7 8.4h-.2l-4.7-8.4V15H166z"/>
         </g>
       </svg>`,
-      'g-i-dle': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 68" aria-label="(G)I-DLE">
-        <!-- Official geometric double-line i-dle emblem -->
-        <g fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="miter">
-          <rect x="34" y="12" width="12" height="10"/>
-          <rect x="34" y="28" width="12" height="28"/>
-          <path d="M58 12 H70 V44 H82 V12 H94 V56 H58 Z"/>
-          <path d="M106 12 H118 V56 H106 Z"/>
-          <path d="M130 12 H184 V56 H172 V24 H160 V44 H142 V24 H130 V56 H118" fill="none"/>
+      'g-i-dle': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" aria-label="i-dle">
+        <!-- Official 2025/2026 i-dle* geometric lowercase wordmark + 5-point star asterisk -->
+        <g fill="#FFFFFF" transform="translate(26, 6)">
+          <!-- i -->
+          <circle cx="8" cy="7" r="4.8"/>
+          <rect x="3.5" y="17" width="9" height="31" rx="2"/>
+          <!-- hyphen -->
+          <rect x="20" y="29" width="16" height="7" rx="1.5"/>
+          <!-- d -->
+          <path d="M74 2h9v46h-8.5v-4.2c-2.6 3.2-6.5 5-11.2 5-9.5 0-16.5-7.2-16.5-16.8s7-16.8 16.5-16.8c4.7 0 8.6 1.8 11.2 5V2zm-9.5 38.6c5.4 0 9.5-3.8 9.5-8.6s-4.1-8.6-9.5-8.6-9.4 3.8-9.4 8.6 4 8.6 9.4 8.6z" fill-rule="evenodd"/>
+          <!-- l -->
+          <rect x="92" y="2" width="9" height="46" rx="2"/>
+          <!-- e -->
+          <path d="M109 32c0-9.6 7-16.8 16.6-16.8 9.6 0 16.2 7 16.2 16.8v2.6h-24c.8 4.4 4.2 6.8 8.8 6.8 3.6 0 6.4-1.4 8-3.8l6.6 3.8c-3 4.8-8.2 7.4-14.8 7.4-10.2 0-17.4-7-17.4-16.8zm9-3.4h15.2c-.6-4.2-3.6-6.8-7.6-6.8-4.2 0-7 2.6-7.6 6.8z" fill-rule="evenodd"/>
+          <!-- 5-point star asterisk (5 members) -->
+          <g transform="translate(164, 15)" stroke="#FF1F4B" stroke-width="5.2" stroke-linecap="round">
+            <line x1="0" y1="0" x2="0" y2="-13"/>
+            <line x1="0" y1="0" x2="12.4" y2="-4"/>
+            <line x1="0" y1="0" x2="7.6" y2="10.5"/>
+            <line x1="0" y1="0" x2="-7.6" y2="10.5"/>
+            <line x1="0" y1="0" x2="-12.4" y2="-4"/>
+          </g>
         </g>
-        <path d="M130 12 H184 V56 H172 V24 H160 V44 H142 V24 H130 V56" fill="none" stroke="#FF1F4B" stroke-width="2.6"/>
       </svg>`,
       twice: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 68" aria-label="TWICE">
         <!-- Official swirling Tw ribbon monogram + TWICE -->
@@ -3539,23 +3616,27 @@
           <path d="M142 0h8l8 16 8-16h8l-12 22v16h-8V22z"/>
         </g>
       </svg>`,
-      hearts2hearts: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" aria-label="Hearts2Hearts">
-        <!-- Serif HEARTS flanking S2 clover-heart emblem -->
-        <g fill="#FFFFFF" transform="translate(12, 10)">
+      hearts2hearts: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 52" aria-label="Hearts2Hearts">
+        <!-- Complete HEARTS + Clover Heart 2 + HEARTS -->
+        <g fill="#FFFFFF" transform="translate(6, 8)">
+          <!-- Left HEARTS -->
           <path d="M0 4h4v12h10V4h4v28h-4V20H4v12H0z"/>
-          <path d="M24 4h14v4H28v8h9v4h-9v8h10v4H24z"/>
-          <path d="M42 32l8-28h5l8 28h-4.5l-1.8-7h-8.4l-1.8 7zm7.5-11h6l-3-11z"/>
-          <path d="M68 4h10c4.5 0 7.5 2.5 7.5 6.8 0 3.2-1.8 5.5-4.8 6.4L86 32h-4.5l-4.8-13.5H72V32h-4zm4 3.5v7.5h5.5c2.6 0 4-1.4 4-3.8s-1.4-3.7-4-3.7z"/>
-          <path d="M89 4h18v4h-7v24h-4V8h-7z"/>
-          <!-- Center Clover Heart S2 -->
-          <path d="M126 18c0-6 5-11 11-11 3.5 0 6.5 1.8 8 4.5 1.5-2.7 4.5-4.5 8-4.5 6 0 11 5 11 11 0 8-19 17-19 17s-19-9-19-17z" fill="#FFE45C"/>
-          <path d="M138 14c3-2 7 0 6 4-1 3-6 4-5 7h7" fill="none" stroke="#0F2942" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M22 4h14v4H26v8h9v4h-9v8h10v4H22z"/>
+          <path d="M39 32l8-28h5l8 28h-4.4l-1.8-6.8h-8.6L43.4 32zm7.2-10.8h6.4L49.4 10z"/>
+          <path d="M63 4h10c4.6 0 7.6 2.6 7.6 6.8 0 3.2-1.8 5.6-4.8 6.5L81 32h-4.6l-4.8-13.5H67V32h-4zm4 3.6v7.4h5.6c2.6 0 4-1.4 4-3.7s-1.4-3.7-4-3.7z"/>
+          <path d="M83 4h17v4h-6.5v24h-4V8H83z"/>
+          <path d="M103 26.2l3-2.6c1.4 1.8 3.6 2.8 6 2.8 2.6 0 4.2-1.1 4.2-2.7 0-1.6-1.2-2.4-4.8-3.4-4.4-1.2-7.2-3-7.2-7.2 0-4.4 3.5-7.4 8.5-7.4 3.6 0 6.6 1.2 8.6 3.5l-2.8 2.8c-1.5-1.5-3.4-2.4-5.7-2.4-2.4 0-3.9 1-3.9 2.5 0 1.6 1.2 2.3 4.8 3.3 4.6 1.3 7.3 3.1 7.3 7.4 0 4.6-3.7 7.7-9 7.7-4.2 0-7.5-1.5-9-4.3z"/>
+          <!-- Center Clover Heart 2 -->
+          <path d="M130 16c0-6 4.8-10.5 10.5-10.5 3.4 0 6.2 1.7 7.5 4.3 1.3-2.6 4.1-4.3 7.5-4.3 5.7 0 10.5 4.5 10.5 10.5 0 8-18 17-18 17s-18-9-18-17z" fill="#FFE45C"/>
+          <path d="M142 13c2.8-2.2 7-.4 6 3.6-1 3.2-6 4.4-5 7.4h7.5" fill="none" stroke="#0F2942" stroke-width="2.6" stroke-linecap="round"/>
           <!-- Right HEARTS -->
           <g transform="translate(174, 0)">
             <path d="M0 4h4v12h10V4h4v28h-4V20H4v12H0z"/>
-            <path d="M24 4h14v4H28v8h9v4h-9v8h10v4H24z"/>
-            <path d="M42 32l8-28h5l8 28h-4.5l-1.8-7h-8.4l-1.8 7zm7.5-11h6l-3-11z"/>
-            <path d="M68 4h10c4.5 0 7.5 2.5 7.5 6.8 0 3.2-1.8 5.5-4.8 6.4L86 32h-4.5l-4.8-13.5H72V32h-4z"/>
+            <path d="M22 4h14v4H26v8h9v4h-9v8h10v4H22z"/>
+            <path d="M39 32l8-28h5l8 28h-4.4l-1.8-6.8h-8.6L43.4 32zm7.2-10.8h6.4L49.4 10z"/>
+            <path d="M63 4h10c4.6 0 7.6 2.6 7.6 6.8 0 3.2-1.8 5.6-4.8 6.5L81 32h-4.6l-4.8-13.5H67V32h-4zm4 3.6v7.4h5.6c2.6 0 4-1.4 4-3.7s-1.4-3.7-4-3.7z"/>
+            <path d="M83 4h17v4h-6.5v24h-4V8H83z"/>
+            <path d="M103 26.2l3-2.6c1.4 1.8 3.6 2.8 6 2.8 2.6 0 4.2-1.1 4.2-2.7 0-1.6-1.2-2.4-4.8-3.4-4.4-1.2-7.2-3-7.2-7.2 0-4.4 3.5-7.4 8.5-7.4 3.6 0 6.6 1.2 8.6 3.5l-2.8 2.8c-1.5-1.5-3.4-2.4-5.7-2.4-2.4 0-3.9 1-3.9 2.5 0 1.6 1.2 2.3 4.8 3.3 4.6 1.3 7.3 3.1 7.3 7.4 0 4.6-3.7 7.7-9 7.7-4.2 0-7.5-1.5-9-4.3z"/>
           </g>
         </g>
       </svg>`,
@@ -3835,7 +3916,7 @@
         </div>
       `;
       document.getElementById('btn-copy-json').addEventListener('click', () => {
-        const jsonObj = { group: t.group, base: t.base, c1: t.c1, c2: t.c2, font: t.font, display: t.display === t.group ? '' : t.display, fan: t.fan, tagline: t.tagline, fx: t.fx || '', fxAnim: t.fxAnim, motif: t.motif || '', moOp: t.moOp, why: t.why };
+        const jsonObj = { key: t.key, group: t.group, base: t.base, c1: t.c1, c2: t.c2, ...(t.hl ? { hl: t.hl } : {}), ...(t.c1s ? { c1s: t.c1s } : {}), font: t.font, display: t.display === t.group ? '' : t.display, fan: t.fan, tagline: t.tagline, fx: t.fx || '', fxAnim: t.fxAnim, motif: t.motif || '', moOp: t.moOp, why: t.why };
         copyText(JSON.stringify(jsonObj, null, 2), `${t.group} JSON`);
       });
       document.getElementById('btn-copy-css').addEventListener('click', () => {

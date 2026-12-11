@@ -1,5 +1,4 @@
-/* K-Pop 蒐集戰 43 團完整風格包 CSS */
-@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Bagel+Fat+One&family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Exo+2:ital,wght@1,800&family=Fredoka:wght@600;700&family=Montserrat:wght@700;800&family=Poppins:wght@700;800&family=Oswald:wght@700&family=Archivo+Black&family=Rokkitt:wght@800&family=Cinzel:wght@700&family=Quicksand:wght@700&family=DM+Serif+Display:ital@0;1&family=Bebas+Neue&family=Space+Grotesk:wght@700&family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Righteous&family=Pacifico&family=Orbitron:wght@700;800&family=Silkscreen:wght@700&family=Italiana&display=swap');
+/* K-Pop 蒐集戰 43 團完整風格包 CSS（2026-12-11 實機對齊版） */
 
 /* 1. aespa (cyber) */
     body.g-aespa { --c1: #7B42F6; --c2: #5CE1E6; --c1-ink: #ffffff; --c2-ink: #090B14; --bg: #080A14 !important; --ink: #F2F5FF !important; --nf: 'Audiowide', 'Noto Sans TC', sans-serif; --ti-fill: linear-gradient(135deg, #5CE1E6, #B794F4) !important; }
@@ -566,16 +565,6 @@
     body.g-ive.after-mode .card-big-name { font-style: italic !important; }
     body.after-mode .member-card span { font-size: 13px !important; }
     body.after-mode .card-big-name { font-size: 27px !important; }
-    .compare-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(59,130,246,0.12);
-      border: 1px solid rgba(96,165,250,0.35);
-      display: none;
-    }
-    .compare-box.visible { display: block; }
-    .compare-title { font-size: 12px; font-weight: 700; color: #93c5fd; margin-bottom: 8px; }
 
 
     /* 2. NewJeans (y2k) */
@@ -588,7 +577,7 @@
     body.g-newjeans .tag-display { border-radius: 999px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
     body.g-newjeans .member-card.owned { border-radius: 16px !important; border: 2px solid var(--c1) !important; background: linear-gradient(145deg, #FFFFFF, #FFEBF1) !important; box-shadow: 3px 3px 0 var(--c2) !important; }
     body.g-newjeans .card-view-content { position: relative !important; background: #FFFFFF !important; color: #1B2848 !important; border: 2.5px solid var(--c1) !important; border-radius: 20px !important; box-shadow: 6px 6px 0 var(--c2) !important; }
-    body.g-newjeans .card-view-content::after { content: "● REC" !important; position: absolute !important; top: 46px !important; right: 16px !important; z-index: 3 !important; font-size: 11px !important; font-weight: 800 !important; color: #E11D48 !important; letter-spacing: 0.08em !important; animation: newjeans-rec 1.6s infinite alternate !important; }
+    body.g-newjeans .card-view-content::after { content: "● REC" !important; position: absolute !important; top: 24px !important; left: 24px !important; right: auto !important; z-index: 5 !important; font-size: 11px !important; font-weight: 800 !important; color: #FF5C7A !important; background: rgba(0,0,0,0.68) !important; padding: 3px 9px !important; border-radius: 999px !important; letter-spacing: 0.08em !important; animation: newjeans-rec 1.6s infinite alternate !important; }
     @keyframes newjeans-rec { 0% { opacity: 0.35; } 100% { opacity: 1; } }
 
     /* 3. IVE (dreamy) */
@@ -614,7 +603,7 @@
     body.g-mamamoo .card-view-content { background: #FFF8DC !important; color: #1C1C1C !important; border: 3.5px solid #1C1C1C !important; border-radius: 16px !important; box-shadow: 8px 8px 0 var(--c1) !important; }
 
     /* === Unified Per-Group UI Component Adaptation (Panels, Secondary Buttons, Tags, Cards) === */
-    body.th .panel-box,
+    body.th #card-stat-box, body.th #ranking-box, body.th .home-singer-section,
     body.th .group-section,
     body.th #book-summary {
       background: color-mix(in srgb, var(--c2) 10%, rgba(255,255,255,0.84)) !important;
@@ -634,24 +623,24 @@
     }
 
     /* Dark-theme group surfaces for panels, summary, secondary buttons, and draw-card-wrap */
-    body.g-aespa .panel-box, body.g-aespa .group-section, body.g-aespa #book-summary,
-    body.g-blackpink .panel-box, body.g-blackpink .group-section, body.g-blackpink #book-summary,
-    body.g-le-sserafim .panel-box, body.g-le-sserafim .group-section, body.g-le-sserafim #book-summary,
-    body.g-g-i-dle .panel-box, body.g-g-i-dle .group-section, body.g-g-i-dle #book-summary,
-    body.g-babymonster .panel-box, body.g-babymonster .group-section, body.g-babymonster #book-summary,
-    body.g-itzy .panel-box, body.g-itzy .group-section, body.g-itzy #book-summary,
-    body.g-meovv .panel-box, body.g-meovv .group-section, body.g-meovv #book-summary,
-    body.g-exid .panel-box, body.g-exid .group-section, body.g-exid #book-summary,
-    body.g-triples .panel-box, body.g-triples .group-section, body.g-triples #book-summary,
-    body.g-kiss-of-life .panel-box, body.g-kiss-of-life .group-section, body.g-kiss-of-life #book-summary,
-    body.g-clc .panel-box, body.g-clc .group-section, body.g-clc #book-summary,
-    body.g-2ne1 .panel-box, body.g-2ne1 .group-section, body.g-2ne1 #book-summary,
-    body.g-4minute .panel-box, body.g-4minute .group-section, body.g-4minute #book-summary,
-    body.g-after-school .panel-box, body.g-after-school .group-section, body.g-after-school #book-summary,
-    body.g-miss-a .panel-box, body.g-miss-a .group-section, body.g-miss-a #book-summary,
-    body.g-h1-key .panel-box, body.g-h1-key .group-section, body.g-h1-key #book-summary,
-    body.g-a2o-lite .panel-box, body.g-a2o-lite .group-section, body.g-a2o-lite #book-summary,
-    body.g-izna .panel-box, body.g-izna .group-section, body.g-izna #book-summary {
+    body.g-aespa #card-stat-box, body.g-aespa #ranking-box, body.g-aespa .home-singer-section, body.g-aespa .group-section, body.g-aespa #book-summary,
+    body.g-blackpink #card-stat-box, body.g-blackpink #ranking-box, body.g-blackpink .home-singer-section, body.g-blackpink .group-section, body.g-blackpink #book-summary,
+    body.g-le-sserafim #card-stat-box, body.g-le-sserafim #ranking-box, body.g-le-sserafim .home-singer-section, body.g-le-sserafim .group-section, body.g-le-sserafim #book-summary,
+    body.g-g-i-dle #card-stat-box, body.g-g-i-dle #ranking-box, body.g-g-i-dle .home-singer-section, body.g-g-i-dle .group-section, body.g-g-i-dle #book-summary,
+    body.g-babymonster #card-stat-box, body.g-babymonster #ranking-box, body.g-babymonster .home-singer-section, body.g-babymonster .group-section, body.g-babymonster #book-summary,
+    body.g-itzy #card-stat-box, body.g-itzy #ranking-box, body.g-itzy .home-singer-section, body.g-itzy .group-section, body.g-itzy #book-summary,
+    body.g-meovv #card-stat-box, body.g-meovv #ranking-box, body.g-meovv .home-singer-section, body.g-meovv .group-section, body.g-meovv #book-summary,
+    body.g-exid #card-stat-box, body.g-exid #ranking-box, body.g-exid .home-singer-section, body.g-exid .group-section, body.g-exid #book-summary,
+    body.g-triples #card-stat-box, body.g-triples #ranking-box, body.g-triples .home-singer-section, body.g-triples .group-section, body.g-triples #book-summary,
+    body.g-kiss-of-life #card-stat-box, body.g-kiss-of-life #ranking-box, body.g-kiss-of-life .home-singer-section, body.g-kiss-of-life .group-section, body.g-kiss-of-life #book-summary,
+    body.g-clc #card-stat-box, body.g-clc #ranking-box, body.g-clc .home-singer-section, body.g-clc .group-section, body.g-clc #book-summary,
+    body.g-2ne1 #card-stat-box, body.g-2ne1 #ranking-box, body.g-2ne1 .home-singer-section, body.g-2ne1 .group-section, body.g-2ne1 #book-summary,
+    body.g-4minute #card-stat-box, body.g-4minute #ranking-box, body.g-4minute .home-singer-section, body.g-4minute .group-section, body.g-4minute #book-summary,
+    body.g-after-school #card-stat-box, body.g-after-school #ranking-box, body.g-after-school .home-singer-section, body.g-after-school .group-section, body.g-after-school #book-summary,
+    body.g-miss-a #card-stat-box, body.g-miss-a #ranking-box, body.g-miss-a .home-singer-section, body.g-miss-a .group-section, body.g-miss-a #book-summary,
+    body.g-h1-key #card-stat-box, body.g-h1-key #ranking-box, body.g-h1-key .home-singer-section, body.g-h1-key .group-section, body.g-h1-key #book-summary,
+    body.g-a2o-lite #card-stat-box, body.g-a2o-lite #ranking-box, body.g-a2o-lite .home-singer-section, body.g-a2o-lite .group-section, body.g-a2o-lite #book-summary,
+    body.g-izna #card-stat-box, body.g-izna #ranking-box, body.g-izna .home-singer-section, body.g-izna .group-section, body.g-izna #book-summary {
       background: color-mix(in srgb, var(--c1) 12%, #131622) !important;
       border: 1.5px solid color-mix(in srgb, var(--c1) 50%, rgba(255,255,255,0.18)) !important;
       color: var(--ink) !important;
@@ -666,43 +655,43 @@
       color: #F8FAFC !important;
     }
 
-    /* Group-specific shape families for .panel-box, #book-summary, .btn-sec, .task-tag */
+    /* Group-specific shape families for #card-stat-box, #ranking-box, .home-singer-section, #book-summary, .btn-sec, .task-tag */
     /* Sharp / Street / Pixel / Hard-shadow */
-    body.g-blackpink .panel-box, body.g-blackpink .btn-sec, body.g-blackpink .task-tag, body.g-blackpink #book-summary,
-    body.g-meovv .panel-box, body.g-meovv .btn-sec, body.g-meovv .task-tag, body.g-meovv #book-summary,
-    body.g-kiiikiii .panel-box, body.g-kiiikiii .btn-sec, body.g-kiiikiii .task-tag, body.g-kiiikiii #book-summary {
+    body.g-blackpink #card-stat-box, body.g-blackpink #ranking-box, body.g-blackpink .home-singer-section, body.g-blackpink .btn-sec, body.g-blackpink .task-tag, body.g-blackpink #book-summary,
+    body.g-meovv #card-stat-box, body.g-meovv #ranking-box, body.g-meovv .home-singer-section, body.g-meovv .btn-sec, body.g-meovv .task-tag, body.g-meovv #book-summary,
+    body.g-kiiikiii #card-stat-box, body.g-kiiikiii #ranking-box, body.g-kiiikiii .home-singer-section, body.g-kiiikiii .btn-sec, body.g-kiiikiii .task-tag, body.g-kiiikiii #book-summary {
       border-radius: 0 !important;
       box-shadow: 3px 3px 0 var(--c1) !important;
     }
-    body.g-kiiikiii .panel-box, body.g-kiiikiii .btn-sec, body.g-kiiikiii #book-summary {
+    body.g-kiiikiii #card-stat-box, body.g-kiiikiii #ranking-box, body.g-kiiikiii .home-singer-section, body.g-kiiikiii .btn-sec, body.g-kiiikiii #book-summary {
       border: 2px solid #1F2937 !important;
       box-shadow: 4px 4px 0 #2BC4C4 !important;
     }
-    body.g-2ne1 .panel-box, body.g-2ne1 .btn-sec, body.g-2ne1 .task-tag, body.g-2ne1 #book-summary,
-    body.g-itzy .panel-box, body.g-itzy .btn-sec, body.g-itzy .task-tag, body.g-itzy #book-summary,
-    body.g-h1-key .panel-box, body.g-h1-key .btn-sec, body.g-h1-key .task-tag, body.g-h1-key #book-summary {
+    body.g-2ne1 #card-stat-box, body.g-2ne1 #ranking-box, body.g-2ne1 .home-singer-section, body.g-2ne1 .btn-sec, body.g-2ne1 .task-tag, body.g-2ne1 #book-summary,
+    body.g-itzy #card-stat-box, body.g-itzy #ranking-box, body.g-itzy .home-singer-section, body.g-itzy .btn-sec, body.g-itzy .task-tag, body.g-itzy #book-summary,
+    body.g-h1-key #card-stat-box, body.g-h1-key #ranking-box, body.g-h1-key .home-singer-section, body.g-h1-key .btn-sec, body.g-h1-key .task-tag, body.g-h1-key #book-summary {
       border-radius: 4px !important;
       box-shadow: 3px 3px 0 var(--c2) !important;
     }
 
     /* Architectural / Chamfered / Sci-fi */
-    body.g-aespa .panel-box, body.g-aespa #book-summary, body.g-aespa .btn-sec {
+    body.g-aespa #card-stat-box, body.g-aespa #ranking-box, body.g-aespa .home-singer-section, body.g-aespa #book-summary, body.g-aespa .btn-sec {
       border-radius: 4px !important;
       clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px) !important;
     }
-    body.g-le-sserafim .panel-box, body.g-le-sserafim .btn-sec, body.g-le-sserafim .task-tag, body.g-le-sserafim #book-summary,
-    body.g-a2o-lite .panel-box, body.g-a2o-lite .btn-sec, body.g-a2o-lite .task-tag, body.g-a2o-lite #book-summary {
+    body.g-le-sserafim #card-stat-box, body.g-le-sserafim #ranking-box, body.g-le-sserafim .home-singer-section, body.g-le-sserafim .btn-sec, body.g-le-sserafim .task-tag, body.g-le-sserafim #book-summary,
+    body.g-a2o-lite #card-stat-box, body.g-a2o-lite #ranking-box, body.g-a2o-lite .home-singer-section, body.g-a2o-lite .btn-sec, body.g-a2o-lite .task-tag, body.g-a2o-lite #book-summary {
       border-radius: 6px !important;
     }
 
     /* Dashed / Sticker / Cassette */
-    body.g-newjeans .panel-box, body.g-newjeans #book-summary,
-    body.g-bestie .panel-box, body.g-bestie #book-summary {
+    body.g-newjeans #card-stat-box, body.g-newjeans #ranking-box, body.g-newjeans .home-singer-section, body.g-newjeans #book-summary,
+    body.g-bestie #card-stat-box, body.g-bestie #ranking-box, body.g-bestie .home-singer-section, body.g-bestie #book-summary {
       border-style: dashed !important;
       border-width: 2px !important;
       border-radius: 18px !important;
     }
-    body.g-mamamoo .panel-box, body.g-mamamoo .btn-sec, body.g-mamamoo #book-summary {
+    body.g-mamamoo #card-stat-box, body.g-mamamoo #ranking-box, body.g-mamamoo .home-singer-section, body.g-mamamoo .btn-sec, body.g-mamamoo #book-summary {
       border: 2.5px solid #1C1C1C !important;
       box-shadow: 3px 3px 0 #1C1C1C !important;
       border-radius: 12px !important;
@@ -738,8 +727,8 @@
     }
 
     /* Subtle group icon watermark in corner of each member card */
-    .member-card.owned { position: relative !important; }
-    .card-corner-ico {
+    body.th .member-card.owned { position: relative !important; }
+    body.th .card-corner-ico {
       position: absolute;
       top: 5px;
       right: 5px;
@@ -752,8 +741,8 @@
 
 
     /* === 1-3: Holo Modal Meta, Themed Toast, Themed NEW CARD Badge === */
-    .card-view-content { position: relative !important; overflow: hidden !important; }
-    .card-view-content::before {
+    body.th .card-view-content { position: relative !important; overflow: hidden !important; }
+    body.th .card-view-content::before {
       content: "" !important;
       position: absolute !important;
       inset: -40% !important;
@@ -766,7 +755,7 @@
       0% { transform: translateX(-55%); }
       50%, 100% { transform: translateX(55%); }
     }
-    .modal-card-meta {
+    body.th .modal-card-meta {
       position: relative;
       z-index: 2;
       display: flex;
@@ -778,13 +767,13 @@
       letter-spacing: 0.08em;
       opacity: 0.9;
     }
-    .modal-card-no {
+    body.th .modal-card-no {
       padding: 3px 9px;
       border-radius: 999px;
       background: color-mix(in srgb, var(--c1) 18%, transparent);
       border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent);
     }
-    .modal-card-ico {
+    body.th .modal-card-ico {
       display: inline-flex;
       width: 22px;
       height: 22px;
@@ -810,14 +799,14 @@
 
 
     /* === Clickable Home Member Avatars === */
-    .sb-faces img {
+    body.th .sb-faces img {
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .sb-faces img:hover {
+    body.th .sb-faces img:hover {
       transform: translateY(-2px) scale(1.12);
     }
-    .sb-faces img:active {
+    body.th .sb-faces img:active {
       transform: scale(0.96);
     }
 
@@ -1085,3 +1074,23 @@
     body.g-izna { --c1-ink: #120E29 !important; }
     body.g-g-i-dle { --c1-ink: #FFFFFF !important; --c2-ink: #FFFFFF !important; }
     body.g-iz-one .sb { background: linear-gradient(135deg, #BE255C 0%, #9333EA 100%) !important; }
+
+  
+    /* === 2026-12-11 Real-Game Compatibility Fixes === */
+    body.th {
+      background: var(--motif) 0 0 / 96px 96px repeat, var(--bg);
+    }
+    /* IVE Option A: Arched photo frame matching arched card modal */
+    body.g-ive .card-view-content {
+      padding-top: 22px !important;
+    }
+    body.g-ive .card-big-img {
+      border-radius: 118px 118px 14px 14px !important;
+      overflow: hidden !important;
+    }
+    /* MEOVV fan-badge: black fill with crisp crimson #E10600 border */
+    body.g-meovv .fan-badge {
+      background: #0A0A0C !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid #E10600 !important;
+    }

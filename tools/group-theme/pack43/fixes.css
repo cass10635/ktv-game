@@ -22,5 +22,3 @@ body.b-pack.bg-light #sync-status { filter: brightness(.6); }
 body.b-pack .fan-badge, body.th.b-pack .btn-singer-ex { background: var(--c1s, var(--c1)) !important; }
 /* 重複卡片小標：遊戲預設是金色半透明底，改成跟字同色系 */
 body.b-pack .dupe-chip { background: color-mix(in srgb, var(--hl, var(--c1)) 12%, transparent) !important; border-color: var(--hl, var(--c1)) !important; }
-/* NewJeans 卡片的「● REC」：模擬畫面上方有一條資訊列，遊戲沒有，原本的位置會壓到照片右上角被切掉；改成照片左上角的錄影標記 */
-body.g-newjeans .card-view-content::after { top: 24px !important; left: 24px !important; right: auto !important; padding: 2px 8px !important; border-radius: 999px !important; background: rgba(0,0,0,.55) !important; color: #FF5C7A !important; }

@@ -1,5 +1,5 @@
 /* 由 convert.py 從 original/themes_43_groups.css 產生，不要手改；修正放 fixes.css */
-/* K-Pop 蒐集戰 43 團完整風格包 CSS */
+/* K-Pop 蒐集戰 43 團完整風格包 CSS（2026-12-11 實機對齊版） */
 
 /* 1. aespa (cyber) */
     body.g-aespa { --c1: #7B42F6; --c2: #5CE1E6; --c1-ink: #ffffff; --c2-ink: #090B14; --bg: #080A14 !important; --ink: #F2F5FF !important; --nf: 'Audiowide', 'Noto Sans TC', sans-serif; --ti-fill: linear-gradient(135deg, #5CE1E6, #B794F4) !important; }
@@ -568,7 +568,6 @@
     body.after-mode .card-big-name { font-size: 27px !important; }
 
 
-
     /* 2. NewJeans (y2k) */
     body.g-newjeans { --c1: #3554A6; --c2: #F6B8C8; --c1-ink: #ffffff; --c2-ink: #1B2848; --bg: #F4F7FF !important; --ink: #1B2848 !important; --nf: 'Bagel Fat One', 'Noto Sans TC', sans-serif; --ti-fill: #3554A6 !important; }
     body.g-newjeans .sb { background: linear-gradient(135deg, #3554A6 0%, #5878C9 65%, #F6B8C8 100%) !important; border: 2px dashed #FFFFFF !important; border-radius: 22px !important; box-shadow: 0 4px 0 #1E336E !important; }
@@ -579,7 +578,7 @@
     body.g-newjeans .tag-display { border-radius: 999px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
     body.g-newjeans .member-card.owned { border-radius: 16px !important; border: 2px solid var(--c1) !important; background: linear-gradient(145deg, #FFFFFF, #FFEBF1) !important; box-shadow: 3px 3px 0 var(--c2) !important; }
     body.g-newjeans .card-view-content { position: relative !important; background: #FFFFFF !important; color: #1B2848 !important; border: 2.5px solid var(--c1) !important; border-radius: 20px !important; box-shadow: 6px 6px 0 var(--c2) !important; }
-    body.g-newjeans .card-view-content::after { content: "● REC" !important; position: absolute !important; top: 46px !important; right: 16px !important; z-index: 3 !important; font-size: 11px !important; font-weight: 800 !important; color: #E11D48 !important; letter-spacing: 0.08em !important; animation: newjeans-rec 1.6s infinite alternate !important; }
+    body.g-newjeans .card-view-content::after { content: "● REC" !important; position: absolute !important; top: 24px !important; left: 24px !important; right: auto !important; z-index: 5 !important; font-size: 11px !important; font-weight: 800 !important; color: #FF5C7A !important; background: rgba(0,0,0,0.68) !important; padding: 3px 9px !important; border-radius: 999px !important; letter-spacing: 0.08em !important; animation: newjeans-rec 1.6s infinite alternate !important; }
     @keyframes newjeans-rec { 0% { opacity: 0.35; } 100% { opacity: 1; } }
 
     /* 3. IVE (dreamy) */
@@ -605,7 +604,7 @@
     body.g-mamamoo .card-view-content { background: #FFF8DC !important; color: #1C1C1C !important; border: 3.5px solid #1C1C1C !important; border-radius: 16px !important; box-shadow: 8px 8px 0 var(--c1) !important; }
 
     /* === Unified Per-Group UI Component Adaptation (Panels, Secondary Buttons, Tags, Cards) === */
-    body.th :is(#card-stat-box, #ranking-box, .home-singer-section),
+    body.th #card-stat-box, body.th #ranking-box, body.th .home-singer-section,
     body.th .group-section,
     body.th #book-summary {
       background: color-mix(in srgb, var(--c2) 10%, rgba(255,255,255,0.84)) !important;
@@ -625,24 +624,24 @@
     }
 
     /* Dark-theme group surfaces for panels, summary, secondary buttons, and draw-card-wrap */
-    body.g-aespa :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-aespa .group-section, body.g-aespa #book-summary,
-    body.g-blackpink :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-blackpink .group-section, body.g-blackpink #book-summary,
-    body.g-le-sserafim :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-le-sserafim .group-section, body.g-le-sserafim #book-summary,
-    body.g-g-i-dle :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-g-i-dle .group-section, body.g-g-i-dle #book-summary,
-    body.g-babymonster :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-babymonster .group-section, body.g-babymonster #book-summary,
-    body.g-itzy :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-itzy .group-section, body.g-itzy #book-summary,
-    body.g-meovv :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-meovv .group-section, body.g-meovv #book-summary,
-    body.g-exid :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-exid .group-section, body.g-exid #book-summary,
-    body.g-triples :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-triples .group-section, body.g-triples #book-summary,
-    body.g-kiss-of-life :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-kiss-of-life .group-section, body.g-kiss-of-life #book-summary,
-    body.g-clc :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-clc .group-section, body.g-clc #book-summary,
-    body.g-2ne1 :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-2ne1 .group-section, body.g-2ne1 #book-summary,
-    body.g-4minute :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-4minute .group-section, body.g-4minute #book-summary,
-    body.g-after-school :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-after-school .group-section, body.g-after-school #book-summary,
-    body.g-miss-a :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-miss-a .group-section, body.g-miss-a #book-summary,
-    body.g-h1-key :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-h1-key .group-section, body.g-h1-key #book-summary,
-    body.g-a2o-lite :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-a2o-lite .group-section, body.g-a2o-lite #book-summary,
-    body.g-izna :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-izna .group-section, body.g-izna #book-summary {
+    body.g-aespa #card-stat-box, body.g-aespa #ranking-box, body.g-aespa .home-singer-section, body.g-aespa .group-section, body.g-aespa #book-summary,
+    body.g-blackpink #card-stat-box, body.g-blackpink #ranking-box, body.g-blackpink .home-singer-section, body.g-blackpink .group-section, body.g-blackpink #book-summary,
+    body.g-le-sserafim #card-stat-box, body.g-le-sserafim #ranking-box, body.g-le-sserafim .home-singer-section, body.g-le-sserafim .group-section, body.g-le-sserafim #book-summary,
+    body.g-g-i-dle #card-stat-box, body.g-g-i-dle #ranking-box, body.g-g-i-dle .home-singer-section, body.g-g-i-dle .group-section, body.g-g-i-dle #book-summary,
+    body.g-babymonster #card-stat-box, body.g-babymonster #ranking-box, body.g-babymonster .home-singer-section, body.g-babymonster .group-section, body.g-babymonster #book-summary,
+    body.g-itzy #card-stat-box, body.g-itzy #ranking-box, body.g-itzy .home-singer-section, body.g-itzy .group-section, body.g-itzy #book-summary,
+    body.g-meovv #card-stat-box, body.g-meovv #ranking-box, body.g-meovv .home-singer-section, body.g-meovv .group-section, body.g-meovv #book-summary,
+    body.g-exid #card-stat-box, body.g-exid #ranking-box, body.g-exid .home-singer-section, body.g-exid .group-section, body.g-exid #book-summary,
+    body.g-triples #card-stat-box, body.g-triples #ranking-box, body.g-triples .home-singer-section, body.g-triples .group-section, body.g-triples #book-summary,
+    body.g-kiss-of-life #card-stat-box, body.g-kiss-of-life #ranking-box, body.g-kiss-of-life .home-singer-section, body.g-kiss-of-life .group-section, body.g-kiss-of-life #book-summary,
+    body.g-clc #card-stat-box, body.g-clc #ranking-box, body.g-clc .home-singer-section, body.g-clc .group-section, body.g-clc #book-summary,
+    body.g-2ne1 #card-stat-box, body.g-2ne1 #ranking-box, body.g-2ne1 .home-singer-section, body.g-2ne1 .group-section, body.g-2ne1 #book-summary,
+    body.g-4minute #card-stat-box, body.g-4minute #ranking-box, body.g-4minute .home-singer-section, body.g-4minute .group-section, body.g-4minute #book-summary,
+    body.g-after-school #card-stat-box, body.g-after-school #ranking-box, body.g-after-school .home-singer-section, body.g-after-school .group-section, body.g-after-school #book-summary,
+    body.g-miss-a #card-stat-box, body.g-miss-a #ranking-box, body.g-miss-a .home-singer-section, body.g-miss-a .group-section, body.g-miss-a #book-summary,
+    body.g-h1-key #card-stat-box, body.g-h1-key #ranking-box, body.g-h1-key .home-singer-section, body.g-h1-key .group-section, body.g-h1-key #book-summary,
+    body.g-a2o-lite #card-stat-box, body.g-a2o-lite #ranking-box, body.g-a2o-lite .home-singer-section, body.g-a2o-lite .group-section, body.g-a2o-lite #book-summary,
+    body.g-izna #card-stat-box, body.g-izna #ranking-box, body.g-izna .home-singer-section, body.g-izna .group-section, body.g-izna #book-summary {
       background: color-mix(in srgb, var(--c1) 12%, #131622) !important;
       border: 1.5px solid color-mix(in srgb, var(--c1) 50%, rgba(255,255,255,0.18)) !important;
       color: var(--ink) !important;
@@ -657,43 +656,43 @@
       color: #F8FAFC !important;
     }
 
-    /* Group-specific shape families for :is(#card-stat-box, #ranking-box, .home-singer-section), #book-summary, .btn-sec, .task-tag */
+    /* Group-specific shape families for #card-stat-box, #ranking-box, .home-singer-section, #book-summary, .btn-sec, .task-tag */
     /* Sharp / Street / Pixel / Hard-shadow */
-    body.g-blackpink :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-blackpink .btn-sec, body.g-blackpink .task-tag, body.g-blackpink #book-summary,
-    body.g-meovv :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-meovv .btn-sec, body.g-meovv .task-tag, body.g-meovv #book-summary,
-    body.g-kiiikiii :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-kiiikiii .btn-sec, body.g-kiiikiii .task-tag, body.g-kiiikiii #book-summary {
+    body.g-blackpink #card-stat-box, body.g-blackpink #ranking-box, body.g-blackpink .home-singer-section, body.g-blackpink .btn-sec, body.g-blackpink .task-tag, body.g-blackpink #book-summary,
+    body.g-meovv #card-stat-box, body.g-meovv #ranking-box, body.g-meovv .home-singer-section, body.g-meovv .btn-sec, body.g-meovv .task-tag, body.g-meovv #book-summary,
+    body.g-kiiikiii #card-stat-box, body.g-kiiikiii #ranking-box, body.g-kiiikiii .home-singer-section, body.g-kiiikiii .btn-sec, body.g-kiiikiii .task-tag, body.g-kiiikiii #book-summary {
       border-radius: 0 !important;
       box-shadow: 3px 3px 0 var(--c1) !important;
     }
-    body.g-kiiikiii :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-kiiikiii .btn-sec, body.g-kiiikiii #book-summary {
+    body.g-kiiikiii #card-stat-box, body.g-kiiikiii #ranking-box, body.g-kiiikiii .home-singer-section, body.g-kiiikiii .btn-sec, body.g-kiiikiii #book-summary {
       border: 2px solid #1F2937 !important;
       box-shadow: 4px 4px 0 #2BC4C4 !important;
     }
-    body.g-2ne1 :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-2ne1 .btn-sec, body.g-2ne1 .task-tag, body.g-2ne1 #book-summary,
-    body.g-itzy :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-itzy .btn-sec, body.g-itzy .task-tag, body.g-itzy #book-summary,
-    body.g-h1-key :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-h1-key .btn-sec, body.g-h1-key .task-tag, body.g-h1-key #book-summary {
+    body.g-2ne1 #card-stat-box, body.g-2ne1 #ranking-box, body.g-2ne1 .home-singer-section, body.g-2ne1 .btn-sec, body.g-2ne1 .task-tag, body.g-2ne1 #book-summary,
+    body.g-itzy #card-stat-box, body.g-itzy #ranking-box, body.g-itzy .home-singer-section, body.g-itzy .btn-sec, body.g-itzy .task-tag, body.g-itzy #book-summary,
+    body.g-h1-key #card-stat-box, body.g-h1-key #ranking-box, body.g-h1-key .home-singer-section, body.g-h1-key .btn-sec, body.g-h1-key .task-tag, body.g-h1-key #book-summary {
       border-radius: 4px !important;
       box-shadow: 3px 3px 0 var(--c2) !important;
     }
 
     /* Architectural / Chamfered / Sci-fi */
-    body.g-aespa :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-aespa #book-summary, body.g-aespa .btn-sec {
+    body.g-aespa #card-stat-box, body.g-aespa #ranking-box, body.g-aespa .home-singer-section, body.g-aespa #book-summary, body.g-aespa .btn-sec {
       border-radius: 4px !important;
       clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px) !important;
     }
-    body.g-le-sserafim :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-le-sserafim .btn-sec, body.g-le-sserafim .task-tag, body.g-le-sserafim #book-summary,
-    body.g-a2o-lite :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-a2o-lite .btn-sec, body.g-a2o-lite .task-tag, body.g-a2o-lite #book-summary {
+    body.g-le-sserafim #card-stat-box, body.g-le-sserafim #ranking-box, body.g-le-sserafim .home-singer-section, body.g-le-sserafim .btn-sec, body.g-le-sserafim .task-tag, body.g-le-sserafim #book-summary,
+    body.g-a2o-lite #card-stat-box, body.g-a2o-lite #ranking-box, body.g-a2o-lite .home-singer-section, body.g-a2o-lite .btn-sec, body.g-a2o-lite .task-tag, body.g-a2o-lite #book-summary {
       border-radius: 6px !important;
     }
 
     /* Dashed / Sticker / Cassette */
-    body.g-newjeans :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-newjeans #book-summary,
-    body.g-bestie :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-bestie #book-summary {
+    body.g-newjeans #card-stat-box, body.g-newjeans #ranking-box, body.g-newjeans .home-singer-section, body.g-newjeans #book-summary,
+    body.g-bestie #card-stat-box, body.g-bestie #ranking-box, body.g-bestie .home-singer-section, body.g-bestie #book-summary {
       border-style: dashed !important;
       border-width: 2px !important;
       border-radius: 18px !important;
     }
-    body.g-mamamoo :is(#card-stat-box, #ranking-box, .home-singer-section), body.g-mamamoo .btn-sec, body.g-mamamoo #book-summary {
+    body.g-mamamoo #card-stat-box, body.g-mamamoo #ranking-box, body.g-mamamoo .home-singer-section, body.g-mamamoo .btn-sec, body.g-mamamoo #book-summary {
       border: 2.5px solid #1C1C1C !important;
       box-shadow: 3px 3px 0 #1C1C1C !important;
       border-radius: 12px !important;
@@ -1076,3 +1075,23 @@
     body.g-izna { --c1-ink: #120E29 !important; }
     body.g-g-i-dle { --c1-ink: #FFFFFF !important; --c2-ink: #FFFFFF !important; }
     body.g-iz-one .sb { background: linear-gradient(135deg, #BE255C 0%, #9333EA 100%) !important; }
+
+  
+    /* === 2026-12-11 Real-Game Compatibility Fixes === */
+    body.th {
+      background: var(--motif) 0 0 / 96px 96px repeat, var(--bg);
+    }
+    /* IVE Option A: Arched photo frame matching arched card modal */
+    body.g-ive .card-view-content {
+      padding-top: 22px !important;
+    }
+    body.g-ive .card-big-img {
+      border-radius: 118px 118px 14px 14px !important;
+      overflow: hidden !important;
+    }
+    /* MEOVV fan-badge: black fill with crisp crimson #E10600 border */
+    body.g-meovv .fan-badge {
+      background: #0A0A0C !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid #E10600 !important;
+    }

@@ -46,8 +46,8 @@
   const ban = document.createElement('div'); ban.className = 'sb';
   ban.innerHTML = '<div class="sb-label"></div><div class="sb-name"></div><div class="sb-faces"></div>';
   ban.querySelector('.sb-label').textContent = t.tagline;
-  ban.querySelector('.sb-name').textContent = t.display || name;
-  const nm = t.display || name, wide = /Syncopate|Orbitron|Rubik Mono|Unbounded|Bungee|Major Mono|Audiowide|Dela|Russo/.test(t.font);
+  ban.querySelector('.sb-name').textContent = t.display || (window.groupLabel ? groupLabel(name) : name);
+  const nm = t.display || (window.groupLabel ? groupLabel(name) : name), wide = /Syncopate|Orbitron|Rubik Mono|Unbounded|Bungee|Major Mono|Audiowide|Dela|Russo/.test(t.font);
   const len = nm.length * (wide ? 1.4 : 1); ban.querySelector('.sb-name').style.fontSize = (len > 16 ? 26 : len > 11 ? 32 : len > 7 ? 38 : 46) + 'px';
   if (t.fw) ban.querySelector('.sb-name').style.fontWeight = t.fw;
   // 團名字樣（SVG）：網址加 logo=1 才用，沒有字樣的團照舊顯示文字

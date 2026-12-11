@@ -39,6 +39,11 @@ def accent(c1, c2, bg):
         if ratio(m, b) >= 5: return hexc(m)
     return hexc(target)
 
+# 改名的團：風格包可能用新名字，換回遊戲 GIRL_GROUPS 的 key（遊戲裡 key 不改，只改顯示，見 index.html 的 GROUP_DISPLAY_NAME）
+RENAMED = {'i-dle': '(G)I-DLE', 'idle': '(G)I-DLE'}
+for t in themes.values():
+    t['group'] = RENAMED.get(t['group'].lower(), t['group'])
+
 # 1) 每團設定：以團名當 key（跟 GIRL_GROUPS 一樣）；成員名單、css、key 不用（遊戲用自己的名單，CSS 另外整理）
 out = {}
 for k, t in themes.items():
@@ -93,6 +98,8 @@ code2group = {t['key']: t['group'] for t in themes.values()}
     encoding='utf-8')
 
 # 4) CSS：拿掉預覽器專用的部分、把沒加範圍的規則限制在開了風格時（body.th）、換成遊戲真的有的元素
+# 改名的團：新風格包的 class 可能是 g-i-dle，遊戲依 GIRL_GROUPS 的 key「(G)I-DLE」產生的是 g-g-i-dle
+css = re.sub(r'\.g-i-dle\b', '.g-g-i-dle', css)
 css = re.sub(r"@import url\([^)]*\);\n?", '', css)  # 字型由 theme-engine.js 依團載入，不一次載 25 種
 css = re.sub(r"\s*\.compare-box \{.*?\}\s*\.compare-box\.visible \{[^}]*\}\s*\.compare-title \{[^}]*\}", '\n', css, flags=re.S)
 # 遊戲沒有 .panel-box：主畫面的歌手名冊、卡片統計、排行榜框

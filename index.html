@@ -691,6 +691,9 @@ const FIREBASE_ILLEGAL = /[\.\$#\[\]\/\x00-\x1F\x7F]/;
 function sanitizeFirebaseKey(str) {
     return (str || "").replace(/[\.\$#\[\]\/\x00-\x1F\x7F]/g, '_');
 }
+// 改名的團：畫面上顯示新名字，但 GIRL_GROUPS 的 key 不改（玩家存檔的卡片 key「團名_成員」、圖檔名都用舊名，改了卡片會不見）
+const GROUP_DISPLAY_NAME = { "(G)I-DLE": "i-dle" };
+function groupLabel(g) { return GROUP_DISPLAY_NAME[g] || g; }
 function getSafeKey(g, m) {
     return sanitizeFirebaseKey(g + "_" + m);
 }
@@ -2069,7 +2072,7 @@ function renderDrawResult(cards) {
 
         const groupEl = document.createElement('div');
         groupEl.style.cssText = "font-size:10px; color:#aaa;";
-        groupEl.textContent = p.g;
+        groupEl.textContent = groupLabel(p.g);
 
         wrap.append(img, nameEl, groupEl);
         resDiv.appendChild(wrap);
@@ -2144,7 +2147,7 @@ function renderBookSummary() {
     dupeList.forEach(d => {
         const chip = document.createElement('span');
         chip.className = "dupe-chip";
-        chip.textContent = `${d.m}（${d.g}）+${d.extra}`;
+        chip.textContent = `${d.m}（${groupLabel(d.g)}）+${d.extra}`;
         chip.onclick = () => openCardView(d.g, d.m);
         wrap.appendChild(chip);
     });
@@ -2176,7 +2179,7 @@ function renderCollection() {
 
         const nameEl = document.createElement('div');
         nameEl.className = "group-name";
-        nameEl.textContent = isComp ? `${g} 👑` : g;
+        nameEl.textContent = isComp ? `${groupLabel(g)} 👑` : groupLabel(g);
 
         const cntEl = document.createElement('div');
         cntEl.style.cssText = "font-size:12px; color:#aaa; text-align:right;";
@@ -2238,7 +2241,7 @@ function openCardView(group, member) {
     if (imgEl) setCardImage(imgEl, group, member);
     
     document.getElementById('view-name').textContent = member;
-    document.getElementById('view-group').textContent = group;
+    document.getElementById('view-group').textContent = groupLabel(group);
     document.getElementById('card-view-modal').style.display = 'flex';
 }
 

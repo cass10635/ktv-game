@@ -22,7 +22,7 @@
   const col = {}; all.forEach(([g, m], i) => { if (i % 3 !== 1) col[getSafeKey(g, m)] = (i % 5 === 0) ? 3 : 1; });
   // 預覽的團（gt）全部集滿，蒐集冊把那一團移到最上面，卡片畫面開那團的第一位
   const gt = q.get('gt'); if (gt && GIRL_GROUPS[gt]) GIRL_GROUPS[gt].forEach(m => { col[getSafeKey(gt, m)] = col[getSafeKey(gt, m)] || 1; });
-  const toTop = () => { const sec = [...document.querySelectorAll('.group-section')].find(s => s.querySelector('.group-name')?.textContent.trim().startsWith(gt));
+  const toTop = () => { const sec = [...document.querySelectorAll('.group-section')].find(s => s.querySelector('.group-name')?.textContent.trim().startsWith(window.groupLabel ? groupLabel(gt) : gt));
     if (sec) sec.parentNode.insertBefore(sec, sec.parentNode.querySelector('.group-section')); };
   await firebase.database().ref('rooms/r1/players/小美').update({ collection: col, rev: 9,
     singers: { m: ['周杰倫', '林俊傑'], f: ['蔡依林', '鄧紫棋', '田馥甄'], g: ['五月天', 'BLACKPINK'] } });

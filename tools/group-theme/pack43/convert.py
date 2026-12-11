@@ -51,7 +51,7 @@ for k, t in themes.items():
         g['logoFont'] = logo_font[k]
     if k in bg_of:
         g['bg'] = bg_of[k]
-        g['hl'] = accent(g['c1'], g['c2'], bg_of[k])
+        g['hl'] = t.get('hl') or accent(g['c1'], g['c2'], bg_of[k])  # 風格包有給就照用
         g['light'] = lum(rgb(bg_of[k])) > .5
     # 風格包自己指定的主色、副色上的文字色（引擎原本依亮度自動算，會蓋掉這個）
     for c in ('c1', 'c2'):
@@ -59,7 +59,7 @@ for k, t in themes.items():
     # 主色當底、上面放 c1-ink 字（粉絲稱號、兌換歌手按鈕）對比不到 4.5 時，底色調深或調淺 → c1s
     ik = rgb(g.get('c1ink') or ('#2b2b2b' if lum(rgb(g['c1'])) > .4 else '#ffffff'))
     c = rgb(g['c1']); tgt = [0, 0, 0] if lum(ik) > .5 else [255, 255, 255]
-    for i in range(0, 21):
+    for i in range(0, 21 if not t.get('c1s') else 0):  # 風格包有給 c1s 就照用
         m = [c[j] + (tgt[j] - c[j]) * i / 20 for j in range(3)]
         if ratio(m, ik) >= 4.6:
             if i: g['c1s'] = hexc(m)

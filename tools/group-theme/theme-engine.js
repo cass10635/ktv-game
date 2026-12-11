@@ -52,7 +52,7 @@
   if (t.fw) ban.querySelector('.sb-name').style.fontWeight = t.fw;
   // 團名字樣（SVG）：網址加 logo=1 才用，沒有字樣的團照舊顯示文字
   const logo = new URLSearchParams(location.search).get('logo') === '1' && window.GROUP_LOGOS && GROUP_LOGOS[name];
-  if (logo) { b.classList.add('after-mode'); ban.querySelector('.sb-name').innerHTML = logo; }
+  if (logo) { b.classList.add('after-mode'); ban.querySelector('.sb-name').innerHTML = logo.replace(/\{\{c1\}\}/g, t.c1).replace(/\{\{c2\}\}/g, t.c2); }  // 字樣裡的 {{c1}}／{{c2}} 換成那團的主色、副色
   GIRL_GROUPS[name].slice(0, 12).forEach(m => { const i = document.createElement('img'); i.src = getCardThumb(name, m); ban.querySelector('.sb-faces').appendChild(i); });
   home.insertBefore(ban, home.firstChild);
   // 團名一行放不下就縮小（字型載入後再量一次）

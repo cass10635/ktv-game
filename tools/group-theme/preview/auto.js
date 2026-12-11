@@ -20,14 +20,18 @@
   if (view === 'login') return;
   const all = []; for (const g in GIRL_GROUPS) GIRL_GROUPS[g].forEach(m => all.push([g, m]));
   const col = {}; all.forEach(([g, m], i) => { if (i % 3 !== 1) col[getSafeKey(g, m)] = (i % 5 === 0) ? 3 : 1; });
+  // 預覽的團（gt）全部集滿，蒐集冊把那一團移到最上面，卡片畫面開那團的第一位
+  const gt = q.get('gt'); if (gt && GIRL_GROUPS[gt]) GIRL_GROUPS[gt].forEach(m => { col[getSafeKey(gt, m)] = col[getSafeKey(gt, m)] || 1; });
+  const toTop = () => { const sec = [...document.querySelectorAll('.group-section')].find(s => s.querySelector('.group-name')?.textContent.trim().startsWith(gt));
+    if (sec) sec.parentNode.insertBefore(sec, sec.parentNode.querySelector('.group-section')); };
   await firebase.database().ref('rooms/r1/players/小美').update({ collection: col, rev: 9,
     singers: { m: ['周杰倫', '林俊傑'], f: ['蔡依林', '鄧紫棋', '田馥甄'], g: ['五月天', 'BLACKPINK'] } });
   await firebase.database().ref('rooms/r1/players/阿哲').update({ collection: { x: 1 }, rev: 1 });
   document.getElementById('inName').value = '小美'; document.getElementById('inRoom').value = 'r1';
   initGame();
   await new Promise(r => setTimeout(r, 600));
-  if (view === 'book') { showPage('page-book'); renderCollection(); }
+  if (view === 'book') { showPage('page-book'); renderCollection(); if (gt) toTop(); }
   if (view === 'task') { startTask(true); }
-  if (view === 'card') { showPage('page-book'); renderCollection(); openCardView('IVE', 'Wonyoung'); }
+  if (view === 'card') { showPage('page-book'); renderCollection(); if (gt && GIRL_GROUPS[gt]) { toTop(); openCardView(gt, GIRL_GROUPS[gt][0]); } else openCardView('IVE', 'Wonyoung'); }
   if (view === 'draw') { renderDrawResult([{ g: 'aespa', m: 'Karina', isNew: true }, { g: 'TWICE', m: 'Sana', isNew: false }, { g: 'NewJeans', m: 'Hanni', isNew: true }]); const d = document.getElementById('draw-results'); let m = d; while (m && !/modal/i.test(m.id || m.className)) m = m.parentElement; if (m) m.style.display = 'flex'; }
 })();

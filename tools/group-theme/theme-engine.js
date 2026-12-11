@@ -13,18 +13,23 @@
   const gid = 'g-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   b.classList.add('th', 'b-' + t.base, 'fx-' + (t.fxAnim || 'drift'), gid);
   st.setProperty('--c1', t.c1); st.setProperty('--c2', t.c2);
-  st.setProperty('--c1-ink', ink(t.c1)); st.setProperty('--c2-ink', ink(t.c2));
+  st.setProperty('--c1-ink', t.c1ink || ink(t.c1)); st.setProperty('--c2-ink', t.c2ink || ink(t.c2));
   st.setProperty('--c1-deep', deep(t.c1)); st.setProperty('--c2-deep', deep(t.c2));
   st.setProperty('--nf', `'${t.font}'`);
+  if (t.hl) st.setProperty('--hl', t.hl);  // 跟底色對比夠的強調色（pack43/convert.py 算的）
+  if (t.c1s) st.setProperty('--c1s', t.c1s);  // 放字用的主色（對比不夠時調過）
+  if (t.bg) { st.setProperty('--bgc', t.bg); b.classList.add(t.light ? 'bg-light' : 'bg-dark'); }  // 底色（漸層取第一個顏色）、深淺
   if (t.motif) st.setProperty('--motif', svgUrl(ICONS[t.motif](t, true)));
   // 字型：團名用的 Google Font（加上版型需要的中文字型）
   const fams = [t.font.replace(/ /g, '+') + (t.fw ? ':wght@' + t.fw : ''), 'Noto+Sans+TC:wght@400;700;900'];
+  if (t.logoFont && new URLSearchParams(location.search).get('logo') === '1') fams.push(t.logoFont.replace(/ /g, '+') + ':ital,wght@0,400;0,700;1,700');
   if (t.base === 'sticker') fams.push('LXGW+WenKai+TC:wght@400;700');
   if (t.base === 'retro') fams.push('Noto+Serif+TC:wght@400;700');
   const lf = document.createElement('link'); lf.rel = 'stylesheet';
   lf.href = 'https://fonts.googleapis.com/css2?' + fams.map(f => 'family=' + f).join('&') + '&display=swap';
   document.head.appendChild(lf);
-  const lc = document.createElement('link'); lc.rel = 'stylesheet'; lc.href = 'themes.css?' + Date.now(); document.head.appendChild(lc);
+  // 樣式表：預設只有 themes.css；風格包（pack43）會在 config.js 加上自己的
+  (window.GROUP_THEME_CSS || ['themes.css']).forEach(f => { const lc = document.createElement('link'); lc.rel = 'stylesheet'; lc.href = f + '?' + Date.now(); document.head.appendChild(lc); });
   // 飄動的小圖案（固定亂數）
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const layer = document.createElement('div'); layer.className = 'fx-layer';
@@ -45,10 +50,18 @@
   const nm = t.display || name, wide = /Syncopate|Orbitron|Rubik Mono|Unbounded|Bungee|Major Mono|Audiowide|Dela|Russo/.test(t.font);
   const len = nm.length * (wide ? 1.4 : 1); ban.querySelector('.sb-name').style.fontSize = (len > 16 ? 26 : len > 11 ? 32 : len > 7 ? 38 : 46) + 'px';
   if (t.fw) ban.querySelector('.sb-name').style.fontWeight = t.fw;
+  // 團名字樣（SVG）：網址加 logo=1 才用，沒有字樣的團照舊顯示文字
+  const logo = new URLSearchParams(location.search).get('logo') === '1' && window.GROUP_LOGOS && GROUP_LOGOS[name];
+  if (logo) { b.classList.add('after-mode'); ban.querySelector('.sb-name').innerHTML = logo; }
   GIRL_GROUPS[name].slice(0, 12).forEach(m => { const i = document.createElement('img'); i.src = getCardThumb(name, m); ban.querySelector('.sb-faces').appendChild(i); });
   home.insertBefore(ban, home.firstChild);
   // 團名一行放不下就縮小（字型載入後再量一次）
-  const fit = () => { const el = ban.querySelector('.sb-name'); let fs = parseFloat(el.style.fontSize);
+  // 字樣 SVG 依實際畫出來的範圍重設 viewBox，置中、不留大片空白
+  const fitLogo = () => ban.querySelectorAll('.sb-name svg').forEach(svg => { try { const bb = svg.getBBox(); if (bb.width > 0) {
+    const px = Math.max(4, bb.width * .04), py = Math.max(4, bb.height * .1);
+    svg.setAttribute('viewBox', `${bb.x - px} ${bb.y - py} ${bb.width + px * 2} ${bb.height + py * 2}`); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet'); } } catch (e) {} });
+  if (logo) requestAnimationFrame(fitLogo);
+  const fit = () => { if (logo) return; const el = ban.querySelector('.sb-name'); let fs = parseFloat(el.style.fontSize);
     while (el.scrollWidth > el.clientWidth && fs > 16) el.style.fontSize = (fs -= 2) + 'px'; };
   document.fonts.ready.then(fit); setTimeout(fit, 1500); setTimeout(fit, 4000);
   setInterval(() => { const n = document.getElementById('display-name'); if (n && n.textContent && !n.querySelector('.fan-badge')) { const s = document.createElement('span'); s.className = 'fan-badge'; s.textContent = t.fan; n.appendChild(s); } }, 200);

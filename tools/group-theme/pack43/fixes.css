@@ -1,0 +1,26 @@
+/* 43 團風格包接進遊戲時的修正（convert.py 不會蓋掉這個檔）。不套共用版型，所以背景、底紋在這裡補 */
+body.b-pack { background: var(--motif) 0 0 / 96px 96px repeat, var(--bg) !important; background-attachment: fixed !important; }
+/* 遊戲裡用 --accent/--highlight/--gold 的字（暱稱、統計數字、蒐集冊摘要、重複卡片）改用對比夠的強調色 --hl */
+body.b-pack, body.b-pack * { --accent: var(--hl, var(--c1)); --highlight: var(--hl, var(--c1)); --gold: var(--hl, var(--c1)); }
+body.b-pack #display-name { color: var(--hl, var(--c1)) !important; }
+/* 卡片上的成員名：遊戲預設白字，淺色卡片會看不到；跟著卡片框的文字色 */
+body.b-pack .card-big-name { color: inherit !important; }
+/* 上方資訊列：遊戲預設是深灰底，淺色系的團改成跟底色一樣 */
+body.b-pack .header { background: color-mix(in srgb, var(--bgc) 92%, transparent) !important; border-bottom: 1px solid color-mix(in srgb, var(--c1) 35%, transparent) !important; }
+/* 遊戲寫死的灰字（#888、#aaa）放在淺色底上太淡 */
+body.b-pack.bg-light .header div[style*="#888"], body.b-pack.bg-light #header-card-count,
+body.b-pack.bg-light #unique-singer-count, body.b-pack.bg-light .group-header > :last-child { color: color-mix(in srgb, var(--ink) 80%, var(--bgc)) !important; }
+/* 歌手名冊三色：預設的藍、粉、綠是給深色底的，淺色底換深一階（三色照樣分得出來） */
+body.b-pack.bg-light .tag-display { --tc: #1a5fb4; }
+body.b-pack.bg-light .tag-display.f { --tc: #c2185b; }
+body.b-pack.bg-light .tag-display.g { --tc: #1b7a43; }
+/* 蒐集冊沒拿到的卡：遊戲預設黑底，淺色系的團改成淡色（本來就會半透明顯示） */
+body.b-pack.bg-light .member-card:not(.owned) { background: color-mix(in srgb, var(--ink) 7%, #fff) !important; border-color: color-mix(in srgb, var(--ink) 20%, transparent) !important; color: var(--ink) !important; }
+/* 備份狀態（綠／紅字由程式設定）在淺色底上調暗 */
+body.b-pack.bg-light #sync-status { filter: brightness(.6); }
+/* 主色當底的小元件：主色太淺或太深、字看不清楚時用調過的 --c1s */
+body.b-pack .fan-badge, body.th.b-pack .btn-singer-ex { background: var(--c1s, var(--c1)) !important; }
+/* 重複卡片小標：遊戲預設是金色半透明底，改成跟字同色系 */
+body.b-pack .dupe-chip { background: color-mix(in srgb, var(--hl, var(--c1)) 12%, transparent) !important; border-color: var(--hl, var(--c1)) !important; }
+/* NewJeans 卡片的「● REC」：模擬畫面上方有一條資訊列，遊戲沒有，原本的位置會壓到照片右上角被切掉；改成照片左上角的錄影標記 */
+body.g-newjeans .card-view-content::after { top: 24px !important; left: 24px !important; right: auto !important; padding: 2px 8px !important; border-radius: 999px !important; background: rgba(0,0,0,.55) !important; color: #FF5C7A !important; }

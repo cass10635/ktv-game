@@ -1,0 +1,1087 @@
+/* K-Pop 蒐集戰 43 團完整風格包 CSS */
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Bagel+Fat+One&family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Exo+2:ital,wght@1,800&family=Fredoka:wght@600;700&family=Montserrat:wght@700;800&family=Poppins:wght@700;800&family=Oswald:wght@700&family=Archivo+Black&family=Rokkitt:wght@800&family=Cinzel:wght@700&family=Quicksand:wght@700&family=DM+Serif+Display:ital@0;1&family=Bebas+Neue&family=Space+Grotesk:wght@700&family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Righteous&family=Pacifico&family=Orbitron:wght@700;800&family=Silkscreen:wght@700&family=Italiana&display=swap');
+
+/* 1. aespa (cyber) */
+    body.g-aespa { --c1: #7B42F6; --c2: #5CE1E6; --c1-ink: #ffffff; --c2-ink: #090B14; --bg: #080A14 !important; --ink: #F2F5FF !important; --nf: 'Audiowide', 'Noto Sans TC', sans-serif; --ti-fill: linear-gradient(135deg, #5CE1E6, #B794F4) !important; }
+    body.g-aespa .sb { background: linear-gradient(135deg, #121629 0%, #241445 55%, #0D2B38 100%) !important; border: 1px solid color-mix(in srgb, var(--c2) 60%, transparent) !important; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)) !important; box-shadow: 0 0 18px color-mix(in srgb, var(--c1) 35%, transparent) !important; }
+    body.g-aespa .sb-name { background: linear-gradient(90deg, #FFFFFF, #5CE1E6, #C4B5FD) !important; -webkit-background-clip: text !important; color: transparent !important; letter-spacing: 0.08em !important; }
+    body.g-aespa .sb-faces img { border-radius: 8px !important; border: 1.5px solid var(--c2) !important; box-shadow: 0 0 8px color-mix(in srgb, var(--c2) 55%, transparent) !important; }
+    body.g-aespa .btn-task, body.g-aespa .btn-main { position: relative !important; overflow: hidden !important; background: linear-gradient(95deg, var(--c1), #3B82F6 55%, #06B6D4) !important; color: #FFFFFF !important; border: 1px solid var(--c2) !important; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px) !important; }
+    body.g-aespa .btn-task::after { content: "" !important; position: absolute !important; inset: 0 !important; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.28) 50%, transparent 65%) !important; animation: aespa-scan 3.2s infinite linear !important; pointer-events: none !important; }
+    body.g-aespa .tag-display { border-radius: 4px !important; border: 1px solid var(--tc) !important; background: color-mix(in srgb, var(--tc) 16%, #0D1020) !important; color: var(--tc) !important; }
+    body.g-aespa .member-card.owned { border: 1.5px solid var(--c2) !important; background: linear-gradient(160deg, rgba(123,66,246,0.22), rgba(92,225,230,0.12)) !important; box-shadow: 0 0 12px color-mix(in srgb, var(--c1) 45%, transparent) !important; }
+    body.g-aespa .card-view-content { background: radial-gradient(circle at top, #1F183B, #0A0D1A 75%) !important; color: #F2F5FF !important; border: 2px solid var(--c2) !important; box-shadow: 0 0 28px color-mix(in srgb, var(--c1) 55%, transparent) !important; }
+    @keyframes aespa-scan { 0% { transform: translateX(-100%); opacity: 0.4; } 100% { transform: translateX(100%); opacity: 0.9; } }
+    /* NewJeans & MAMAMOO Refinements (Beyond 8 Presets) */
+    body.g-newjeans.after-mode .member-card.owned {
+      position: relative !important;
+      border-radius: 6px !important;
+      border: 1.5px solid #3554A6 !important;
+      background:
+        linear-gradient(#3554A6, #3554A6) top left / 10px 2px no-repeat,
+        linear-gradient(#3554A6, #3554A6) top left / 2px 10px no-repeat,
+        linear-gradient(#3554A6, #3554A6) top right / 10px 2px no-repeat,
+        linear-gradient(#3554A6, #3554A6) top right / 2px 10px no-repeat,
+        linear-gradient(#E11D48, #E11D48) bottom left / 10px 2px no-repeat,
+        linear-gradient(#E11D48, #E11D48) bottom left / 2px 10px no-repeat,
+        linear-gradient(#E11D48, #E11D48) bottom right / 10px 2px no-repeat,
+        linear-gradient(#E11D48, #E11D48) bottom right / 2px 10px no-repeat,
+        #FFFFFF !important;
+      box-shadow: 0 3px 10px rgba(53,84,166,0.16) !important;
+    }
+    body.g-mamamoo.after-mode .member-card.owned {
+      padding-bottom: 14px !important;
+      background:
+        repeating-linear-gradient(90deg, #1C1C1C 0 5px, #FFFDF3 5px 11px) bottom center / 100% 9px no-repeat,
+        #FFFFFF !important;
+    }
+    body.g-mamamoo.after-mode .card-view-content {
+      padding-bottom: 26px !important;
+      background:
+        repeating-linear-gradient(90deg, #1C1C1C 0 10px, #FFFDF3 10px 22px) bottom center / 100% 14px no-repeat,
+        #FFF8DC !important;
+    }
+
+    /* 5. BLACKPINK (Pink-Black Punk Slash) */
+    body.g-blackpink { --c1: #F7A7C0; --c2: #141218; --c1-ink: #141218; --c2-ink: #F7A7C0; --bg: #0D0B10 !important; --ink: #F9EEF3 !important; --nf: 'Montserrat', 'Noto Sans TC', sans-serif; --ti-fill: #F7A7C0 !important; }
+    body.g-blackpink .sb { background: #141218 !important; color: #F7A7C0 !important; border: 2px solid #F7A7C0 !important; border-radius: 0 !important; box-shadow: 5px 5px 0 #F7A7C0 !important; }
+    body.g-blackpink .sb-label { color: #F9EEF3 !important; }
+    body.g-blackpink .sb-faces img { border-radius: 0 !important; border: 2px solid #F7A7C0 !important; }
+    body.g-blackpink .btn-task, body.g-blackpink .btn-main { background: #F7A7C0 !important; color: #141218 !important; border-radius: 0 !important; border: 2px solid #FFFFFF !important; box-shadow: 4px 4px 0 #FF3B8B !important; }
+    body.g-blackpink .btn-book { background: #1F1B24 !important; color: #F7A7C0 !important; border-radius: 0 !important; border: 2px solid #F7A7C0 !important; }
+    body.g-blackpink .tag-display { border-radius: 0 !important; border: 1.5px solid var(--tc) !important; background: #16131C !important; color: var(--tc) !important; }
+    body.g-blackpink .member-card.owned { border-radius: 0 !important; border: 2px solid #F7A7C0 !important; background: linear-gradient(135deg, #F7A7C0 0 14%, #18141D 14% 100%) !important; color: #FFFFFF !important; }
+    body.g-blackpink .task-box, body.g-blackpink .draw-card-wrap { background: #16131C !important; color: #F9EEF3 !important; border-color: #F7A7C0 !important; border-radius: 0 !important; }
+    body.g-blackpink .card-view-content { border-radius: 0 !important; background: #141218 !important; color: #F9EEF3 !important; border: 3px solid #F7A7C0 !important; box-shadow: 8px 8px 0 #FF3B8B !important; }
+
+    /* 6. LE SSERAFIM (Architectural Fearless Steel) */
+    body.g-le-sserafim { --c1: #7BA4DB; --c2: #E2E8F0; --c1-ink: #0B1220; --c2-ink: #0B1220; --bg: #0F141E !important; --ink: #F1F5F9 !important; --nf: 'Montserrat', 'Noto Sans TC', sans-serif; --ti-fill: #7BA4DB !important; }
+    body.g-le-sserafim .sb { background: linear-gradient(180deg, #172030, #101622) !important; color: #E2E8F0 !important; border: 1px solid #7BA4DB !important; outline: 1px solid rgba(123,164,219,0.35) !important; outline-offset: 4px !important; border-radius: 4px !important; }
+    body.g-le-sserafim .sb-label { color: #93C5FD !important; }
+    body.g-le-sserafim .task-box, body.g-le-sserafim .draw-card-wrap { background: #131B29 !important; color: #F1F5F9 !important; border-color: #7BA4DB !important; border-radius: 4px !important; }
+    body.g-le-sserafim .sb-faces img { border-radius: 4px !important; border: 1.5px solid #E2E8F0 !important; filter: grayscale(25%) contrast(1.08); }
+    body.g-le-sserafim .btn-task, body.g-le-sserafim .btn-main { background: #7BA4DB !important; color: #0B1220 !important; border-radius: 4px !important; letter-spacing: 0.1em !important; border: 1px solid #E2E8F0 !important; }
+    body.g-le-sserafim .btn-book { background: #1E293B !important; color: #E2E8F0 !important; border-radius: 4px !important; border: 1px solid #7BA4DB !important; }
+    body.g-le-sserafim .tag-display { border-radius: 2px !important; border: 1px solid var(--tc) !important; background: rgba(15,23,42,0.85) !important; color: var(--tc) !important; }
+    body.g-le-sserafim .member-card.owned { border-radius: 4px !important; border: 1.5px solid #7BA4DB !important; border-top: 5px solid #7BA4DB !important; background: #161F2E !important; color: #F1F5F9 !important; }
+    body.g-le-sserafim .card-view-content { border-radius: 6px !important; background: #131B29 !important; color: #F1F5F9 !important; border: 2px solid #7BA4DB !important; box-shadow: 0 0 0 4px rgba(123,164,219,0.2) !important; }
+
+    /* 7. (G)I-DLE (Queen Velvet Poker Card) */
+    body.g-g-i-dle { --c1: #FF1F4B; --c2: #9B5FDF; --c1-ink: #ffffff; --c2-ink: #ffffff; --bg: #150919 !important; --ink: #FDF4FF !important; --nf: 'Poppins', 'Noto Sans TC', sans-serif; --ti-fill: #FF1F4B !important; }
+    body.g-g-i-dle .sb { background: radial-gradient(circle at top, #3A1042, #1B0A22) !important; color: #FDF4FF !important; border: 2px solid #FF1F4B !important; border-radius: 14px !important; box-shadow: 0 0 20px rgba(255,31,75,0.3) !important; }
+    body.g-g-i-dle .task-box, body.g-g-i-dle .draw-card-wrap { background: #1E0B26 !important; color: #FDF4FF !important; border-color: #FF1F4B !important; }
+    body.g-g-i-dle .sb-faces img { border-radius: 10px !important; border: 2px solid #9B5FDF !important; }
+    body.g-g-i-dle .btn-task, body.g-g-i-dle .btn-main { background: linear-gradient(135deg, #FF1F4B, #9B5FDF) !important; color: #FFFFFF !important; border-radius: 12px !important; border: 1.5px solid #FBCFE8 !important; }
+    body.g-g-i-dle .btn-book { background: #261133 !important; color: #F5D0FE !important; border: 1.5px solid #9B5FDF !important; }
+    body.g-g-i-dle .tag-display { border-radius: 6px !important; border: 1.5px solid var(--tc) !important; background: #220E2B !important; color: var(--tc) !important; }
+    body.g-g-i-dle .member-card.owned { position: relative !important; border-radius: 12px !important; border: 2px solid #FF1F4B !important; background: linear-gradient(180deg, #2A1033, #19091F) !important; box-shadow: 0 4px 12px rgba(155,95,223,0.28) !important; }
+    body.g-g-i-dle .member-card.owned::before { content: "♛" !important; position: absolute !important; top: 3px !important; left: 5px !important; font-size: 10px !important; color: #FF1F4B !important; }
+    body.g-g-i-dle .card-view-content { border-radius: 18px !important; background: radial-gradient(circle at top, #33113D, #16081C) !important; color: #FDF4FF !important; border: 2.5px solid #FF1F4B !important; box-shadow: 0 0 28px rgba(155,95,223,0.45) !important; }
+
+    /* 8. TWICE (Candy Bong Pop Paradise) */
+    body.g-twice { --c1: #FF5FA2; --c2: #FCC89B; --c1-ink: #ffffff; --c2-ink: #4A192C; --bg: #FFF7FA !important; --ink: #3D1426 !important; --nf: 'Fredoka', 'Noto Sans TC', sans-serif; --ti-fill: #FF5FA2 !important; }
+    body.g-twice .sb { background: linear-gradient(135deg, #FF5FA2 0%, #FF8FB8 50%, #FCC89B 100%) !important; color: #FFFFFF !important; text-shadow: 0 1px 3px rgba(131,24,67,0.55) !important; border: 3px solid #FFFFFF !important; border-radius: 28px !important; box-shadow: 0 6px 0 #E11D74 !important; }
+    body.g-twice .sb-faces img { border: 2.5px solid #FFFFFF !important; border-radius: 50% !important; }
+    body.g-twice .btn-task, body.g-twice .btn-main { background: #FF5FA2 !important; color: #FFFFFF !important; border-radius: 999px !important; border: 2px solid #FFFFFF !important; box-shadow: 0 5px 0 #BE185D !important; }
+    body.g-twice .btn-book { background: #FCC89B !important; color: #4A192C !important; border-radius: 999px !important; border: 2px solid #FFFFFF !important; box-shadow: 0 4px 0 #EA580C !important; }
+    body.g-twice .tag-display { border-radius: 999px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-twice .member-card.owned { border-radius: 22px !important; border: 2.5px solid #FF5FA2 !important; background: linear-gradient(160deg, #FFFFFF, #FFF0F5) !important; box-shadow: 0 4px 0 #FCC89B !important; }
+    body.g-twice .card-view-content { border-radius: 30px !important; background: linear-gradient(180deg, #FFFFFF, #FFE4EF) !important; color: #3D1426 !important; border: 3px solid #FF5FA2 !important; box-shadow: 0 10px 0 #FCC89B !important; }
+
+    /* 9. NMIXX (Nautical Wave Logbook) */
+    body.g-nmixx { --c1: #4AA8F0; --c2: #0A2A5E; --c1-ink: #0A2A5E; --c2-ink: #FFFFFF; --bg: #EFF7FF !important; --ink: #0A2A5E !important; --nf: 'Oswald', 'Noto Sans TC', sans-serif; --ti-fill: #0A2A5E !important; }
+    body.g-nmixx .sb { background: linear-gradient(180deg, #0A2A5E 0%, #164E8E 100%) !important; color: #FFFFFF !important; border: 2px solid #4AA8F0 !important; border-radius: 18px 18px 8px 8px !important; box-shadow: 0 6px 0 #4AA8F0 !important; }
+    body.g-nmixx .sb-label { color: #93C5FD !important; }
+    body.g-nmixx .sb-faces img { border: 2px solid #4AA8F0 !important; border-radius: 50% !important; }
+    body.g-nmixx .btn-task, body.g-nmixx .btn-main { background: #0A2A5E !important; color: #FFFFFF !important; border: 2px solid #4AA8F0 !important; border-radius: 12px !important; box-shadow: 0 4px 0 #4AA8F0 !important; }
+    body.g-nmixx .btn-book { background: #4AA8F0 !important; color: #08204A !important; border: 2px solid #0A2A5E !important; border-radius: 12px !important; }
+    body.g-nmixx .tag-display { border-radius: 10px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-nmixx .member-card.owned { border-radius: 14px !important; border: 2px solid #0A2A5E !important; outline: 2px solid #4AA8F0 !important; outline-offset: -5px !important; background: #FFFFFF !important; color: #0A2A5E !important; }
+    body.g-nmixx .card-view-content { background: #F8FBFF !important; color: #0A2A5E !important; border: 3px solid #0A2A5E !important; box-shadow: 0 8px 0 #4AA8F0 !important; }
+
+    /* 10. BabyMonster (Dark Graffiti Chain) */
+    body.g-babymonster { --c1: #E10600; --c2: #39FF88; --c1-ink: #FFFFFF; --c2-ink: #0B0D0C; --bg: #0C0C0F !important; --ink: #F4F4F5 !important; --nf: 'Archivo Black', 'Noto Sans TC', sans-serif; --ti-fill: #39FF88 !important; }
+    body.g-babymonster .sb { background: #141418 !important; color: #FFFFFF !important; border: 2px solid #E10600 !important; border-radius: 6px !important; box-shadow: 5px 5px 0 #39FF88 !important; }
+    body.g-babymonster .sb-label { color: #39FF88 !important; }
+    body.g-babymonster .sb-faces img { border-radius: 6px !important; border: 2px solid #39FF88 !important; }
+    body.g-babymonster .btn-task, body.g-babymonster .btn-main { background: #E10600 !important; color: #FFFFFF !important; border-radius: 6px !important; border: 2px solid #FFFFFF !important; box-shadow: 4px 4px 0 #39FF88 !important; }
+    body.g-babymonster .btn-book { background: #18181D !important; color: #39FF88 !important; border-radius: 6px !important; border: 2px solid #39FF88 !important; }
+    body.g-babymonster .tag-display { border-radius: 4px !important; border: 1.5px solid var(--tc) !important; background: #16161B !important; color: var(--tc) !important; }
+    body.g-babymonster .member-card.owned { border-radius: 6px !important; border: 2px solid #39FF88 !important; background: linear-gradient(155deg, #2A0808 0 18%, #16161B 18% 100%) !important; color: #FFFFFF !important; box-shadow: 3px 3px 0 #E10600 !important; }
+    body.g-babymonster .task-box, body.g-babymonster .draw-card-wrap { background: #16161B !important; color: #F4F4F5 !important; border-color: #E10600 !important; border-radius: 8px !important; }
+    body.g-babymonster .card-view-content { background: #141418 !important; color: #FFFFFF !important; border: 3px solid #E10600 !important; box-shadow: 8px 8px 0 #39FF88 !important; border-radius: 8px !important; }
+
+    /* 11. ILLIT (Magical Girl Dream Journal) */
+    body.g-illit { --c1: #F27BB0; --c2: #B79CFF; --c1-ink: #3B1230; --c2-ink: #2B124C; --bg: linear-gradient(165deg, #FFF5FA 0%, #F4EEFF 100%) !important; --ink: #3B1230 !important; --nf: 'Rokkitt', 'Noto Sans TC', serif; --ti-fill: #DB2777 !important; }
+    body.g-illit .sb { background: linear-gradient(135deg, #FFE4F2 0%, #EDE9FE 100%) !important; color: #3B1230 !important; border: 2px dotted #F27BB0 !important; outline: 2px solid #B79CFF !important; outline-offset: 3px !important; border-radius: 24px !important; }
+    body.g-illit .sb-label { color: #9D174D !important; }
+    body.g-illit .sb-faces img { border-radius: 50% !important; border: 2px solid #FFFFFF !important; box-shadow: 0 0 0 2px #F27BB0 !important; }
+    body.g-illit .btn-task, body.g-illit .btn-main { background: linear-gradient(135deg, #F27BB0, #B79CFF) !important; color: #FFFFFF !important; text-shadow: 0 1px 2px rgba(88,28,135,0.45) !important; border-radius: 999px !important; border: 2px solid #FFFFFF !important; box-shadow: 0 5px 14px rgba(242,123,176,0.35) !important; }
+    body.g-illit .btn-book { background: #FFFFFF !important; color: #6B21A8 !important; border: 2px solid #B79CFF !important; border-radius: 999px !important; }
+    body.g-illit .tag-display { border-radius: 999px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-illit .member-card.owned { border-radius: 20px !important; border: 2px solid #F27BB0 !important; background: linear-gradient(180deg, #FFFFFF, #FDF2F8) !important; color: #3B1230 !important; box-shadow: 0 4px 10px rgba(183,156,255,0.3) !important; }
+    body.g-illit .card-view-content { background: linear-gradient(180deg, #FFFFFF, #F5F3FF) !important; color: #3B1230 !important; border: 2.5px solid #F27BB0 !important; border-radius: 28px !important; box-shadow: 0 10px 28px rgba(183,156,255,0.38) !important; }
+
+    /* 12. Red Velvet (Velvet Cake Patisserie) */
+    body.g-red-velvet { --c1: #B91C1C; --c2: #F9A8D4; --c1-ink: #FFFFFF; --c2-ink: #450A0A; --bg: #FFF8FA !important; --ink: #450A0A !important; --nf: 'Playfair Display', 'Noto Sans TC', serif; --ti-fill: #B91C1C !important; }
+    body.g-red-velvet .sb { background: linear-gradient(135deg, #991B1B 0%, #DC2626 100%) !important; color: #FFFFFF !important; border: 2.5px solid #FBCFE8 !important; border-radius: 20px !important; box-shadow: 0 6px 0 #F9A8D4 !important; }
+    body.g-red-velvet .sb-label { color: #FDE68A !important; }
+    body.g-red-velvet .sb-faces img { border-radius: 50% !important; border: 2px solid #FDE68A !important; }
+    body.g-red-velvet .btn-task, body.g-red-velvet .btn-main { background: #B91C1C !important; color: #FFFFFF !important; border-radius: 999px !important; border: 2px solid #FBCFE8 !important; box-shadow: 0 4px 0 #7F1D1D !important; }
+    body.g-red-velvet .btn-book { background: #FCE7F3 !important; color: #831843 !important; border-radius: 999px !important; border: 2px solid #B91C1C !important; }
+    body.g-red-velvet .tag-display { border-radius: 10px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-red-velvet .member-card.owned { border-radius: 16px !important; border: 2px solid #B91C1C !important; border-top: 6px solid #F9A8D4 !important; background: #FFFFFF !important; color: #450A0A !important; box-shadow: 0 4px 10px rgba(185,28,28,0.14) !important; }
+    body.g-red-velvet .card-view-content { background: #FFFDFD !important; color: #450A0A !important; border: 3px solid #B91C1C !important; border-radius: 24px !important; box-shadow: 0 10px 0 #F9A8D4 !important; }
+
+    body.g-nmixx.after-mode { --nf: 'Oswald', 'Noto Sans TC', sans-serif !important; }
+    body.g-babymonster.after-mode { --nf: 'Archivo Black', 'Noto Sans TC', sans-serif !important; }
+    body.g-illit.after-mode { --nf: 'Rokkitt', 'Noto Sans TC', serif !important; }
+    body.g-red-velvet.after-mode { --nf: 'Playfair Display', 'Noto Sans TC', serif !important; }
+    body.g-red-velvet.after-mode .member-card span,
+    body.g-red-velvet.after-mode .card-big-name { font-style: italic !important; }
+    body.g-nmixx.after-mode .member-card span,
+    body.g-nmixx.after-mode .card-big-name,
+    body.g-babymonster.after-mode .member-card span,
+    body.g-babymonster.after-mode .card-big-name { text-transform: uppercase !important; }
+
+    /* 13. ITZY (Neon Graffiti Skatepark) */
+    body.g-itzy { --c1: #FF2D95; --c2: #FFE600; --c1-ink: #FFFFFF; --c2-ink: #121216; --bg: #121216 !important; --ink: #F8FAFC !important; --nf: 'Oswald', 'Noto Sans TC', sans-serif; --ti-fill: #FFE600 !important; }
+    body.g-itzy .sb { background: #1A1A22 !important; color: #FFFFFF !important; border: 2px solid #FF2D95 !important; border-radius: 8px !important; box-shadow: 5px 5px 0 #FFE600 !important; transform: skewX(-2deg) !important; }
+    body.g-itzy .sb-label { color: #FFE600 !important; }
+    body.g-itzy .sb-faces img { border-radius: 6px !important; border: 2px solid #FFE600 !important; }
+    body.g-itzy .btn-task, body.g-itzy .btn-main { background: #FF2D95 !important; color: #FFFFFF !important; border-radius: 6px !important; border: 2px solid #FFFFFF !important; box-shadow: 4px 4px 0 #FFE600 !important; }
+    body.g-itzy .btn-book { background: #FFE600 !important; color: #121216 !important; border-radius: 6px !important; border: 2px solid #121216 !important; }
+    body.g-itzy .tag-display { border-radius: 4px !important; border: 1.5px solid var(--tc) !important; background: #1E1E26 !important; color: var(--tc) !important; }
+    body.g-itzy .member-card.owned { border-radius: 6px !important; border: 2px solid #FF2D95 !important; background: #1C1C24 !important; color: #FFFFFF !important; box-shadow: 3px 3px 0 #FFE600 !important; }
+    body.g-itzy .task-box, body.g-itzy .draw-card-wrap { background: #1A1A22 !important; color: #F8FAFC !important; border-color: #FF2D95 !important; }
+    body.g-itzy .card-view-content { background: #16161D !important; color: #FFFFFF !important; border: 3px solid #FF2D95 !important; box-shadow: 8px 8px 0 #FFE600 !important; border-radius: 10px !important; }
+
+    /* 14. MEOVV (Noir Cat-Claw Editorial) */
+    body.g-meovv { --c1: #0A0A0C; --c2: #E10600; --c1-ink: #FFFFFF; --c2-ink: #FFFFFF; --bg: #0D0D10 !important; --ink: #F4F4F5 !important; --nf: 'Cinzel', 'Noto Sans TC', serif; --ti-fill: #E10600 !important; }
+    body.g-meovv .sb { background: #0A0A0C !important; color: #FFFFFF !important; border: 1.5px solid #FFFFFF !important; border-radius: 0 !important; box-shadow: 0 4px 0 #E10600 !important; }
+    body.g-meovv .sb-label { color: #FCA5A5 !important; letter-spacing: 0.12em !important; text-indent: 0.12em !important; }
+    body.g-meovv .sb-faces img { border-radius: 0 !important; border: 1.5px solid #FFFFFF !important; }
+    body.g-meovv .btn-task, body.g-meovv .btn-main { background: #E10600 !important; color: #FFFFFF !important; border-radius: 0 !important; border: 1.5px solid #FFFFFF !important; }
+    body.g-meovv .btn-book { background: #FFFFFF !important; color: #0A0A0C !important; border-radius: 0 !important; border: 1.5px solid #E10600 !important; }
+    body.g-meovv .tag-display { border-radius: 0 !important; border: 1px solid var(--tc) !important; background: #141418 !important; color: var(--tc) !important; }
+    body.g-meovv .member-card.owned { border-radius: 0 !important; border: 1.5px solid #FFFFFF !important; border-bottom: 5px solid #E10600 !important; background: #141418 !important; color: #FFFFFF !important; }
+    body.g-meovv .task-box, body.g-meovv .draw-card-wrap { background: #141418 !important; color: #FFFFFF !important; border-color: #E10600 !important; border-radius: 0 !important; }
+    body.g-meovv .card-view-content { background: #0A0A0C !important; color: #FFFFFF !important; border: 2px solid #FFFFFF !important; box-shadow: 6px 6px 0 #E10600 !important; border-radius: 0 !important; }
+
+    /* 15. QWER (Mechanical Keycap Band) */
+    body.g-qwer { --c1: #FF8FB1; --c2: #6EC6FF; --c1-ink: #1E293B; --c2-ink: #0F172A; --bg: #F8FAFC !important; --ink: #1E293B !important; --nf: 'Fredoka', 'Noto Sans TC', sans-serif; --ti-fill: #EC4899 !important; }
+    body.g-qwer .sb { background: #FFFFFF !important; color: #1E293B !important; border: 2px solid #CBD5E1 !important; border-bottom: 6px solid #FF8FB1 !important; border-radius: 16px !important; }
+    body.g-qwer .sb-label { color: #DB2777 !important; }
+    body.g-qwer .sb-faces img { border-radius: 10px !important; border: 2px solid #6EC6FF !important; }
+    body.g-qwer .btn-task, body.g-qwer .btn-main { background: #FF8FB1 !important; color: #1E293B !important; border-radius: 12px !important; border: 2px solid #1E293B !important; box-shadow: 0 5px 0 #1E293B !important; }
+    body.g-qwer .btn-book { background: #6EC6FF !important; color: #0F172A !important; border-radius: 12px !important; border: 2px solid #1E293B !important; box-shadow: 0 4px 0 #1E293B !important; }
+    body.g-qwer .tag-display { border-radius: 8px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; box-shadow: 0 2px 0 #CBD5E1 !important; }
+    body.g-qwer .member-card.owned { border-radius: 12px !important; border: 2px solid #94A3B8 !important; border-bottom: 6px solid #6EC6FF !important; background: #FFFFFF !important; color: #1E293B !important; }
+    body.g-qwer .card-view-content { background: #FFFFFF !important; color: #1E293B !important; border: 2.5px solid #1E293B !important; border-bottom: 8px solid #FF8FB1 !important; border-radius: 18px !important; }
+
+    /* 16. IZ*ONE (Rose Stained Glass) */
+    body.g-iz-one { --c1: #E0457B; --c2: #A99BD8; --c1-ink: #FFFFFF; --c2-ink: #2E1065; --bg: linear-gradient(160deg, #FFF5F9 0%, #F3F0FF 100%) !important; --ink: #3B122C !important; --nf: 'Montserrat', 'Noto Sans TC', sans-serif; --ti-fill: #E0457B !important; }
+    body.g-iz-one .sb { background: linear-gradient(135deg, #E0457B 0%, #A99BD8 100%) !important; color: #FFFFFF !important; border: 2px solid #FFFFFF !important; border-radius: 24px !important; box-shadow: 0 8px 20px rgba(224,69,123,0.25) !important; }
+    body.g-iz-one .sb-label { color: #FDF2F8 !important; }
+    body.g-iz-one .sb-faces img { border-radius: 50% !important; border: 2px solid #FFFFFF !important; }
+    body.g-iz-one .btn-task, body.g-iz-one .btn-main { background: linear-gradient(135deg, #E0457B, #C026D3) !important; color: #FFFFFF !important; border-radius: 999px !important; }
+    body.g-iz-one .btn-book { background: #EDE9FE !important; color: #4C1D95 !important; border: 1.5px solid #A99BD8 !important; border-radius: 999px !important; }
+    body.g-iz-one .tag-display { border-radius: 999px !important; border: 1px solid var(--tc) !important; background: rgba(255,255,255,0.85) !important; color: var(--tc) !important; }
+    body.g-iz-one .member-card.owned { border-radius: 18px 18px 6px 6px !important; border: 1.5px solid #E0457B !important; outline: 1px solid #A99BD8 !important; outline-offset: -4px !important; background: #FFFFFF !important; color: #3B122C !important; }
+    body.g-iz-one .card-view-content { background: linear-gradient(180deg, #FFFFFF, #FDF2F8) !important; color: #3B122C !important; border: 2px solid #E0457B !important; border-radius: 26px !important; }
+
+    /* 17. Gfriend (Twilight Crystal Bead) */
+    body.g-gfriend { --c1: #00ABC0; --c2: #5F4B8B; --c1-ink: #FFFFFF; --c2-ink: #FFFFFF; --bg: linear-gradient(170deg, #ECFEFF 0%, #F3E8FF 100%) !important; --ink: #1E1B4B !important; --nf: 'Quicksand', 'Noto Sans TC', sans-serif; --ti-fill: #00ABC0 !important; }
+    body.g-gfriend .sb { background: linear-gradient(135deg, #0E4D64 0%, #5F4B8B 100%) !important; color: #FFFFFF !important; border: 1.5px solid #67E8F9 !important; border-radius: 22px !important; }
+    body.g-gfriend .sb-label { color: #A5F3FC !important; }
+    body.g-gfriend .sb-faces img { border-radius: 50% !important; border: 2px solid #A5F3FC !important; }
+    body.g-gfriend .btn-task, body.g-gfriend .btn-main { background: #008394 !important; color: #FFFFFF !important; border-radius: 16px !important; border: 1.5px solid #A5F3FC !important; }
+    body.g-gfriend .btn-book { background: #5F4B8B !important; color: #FFFFFF !important; border-radius: 16px !important; }
+    body.g-gfriend .tag-display { border-radius: 12px !important; border: 1.5px solid var(--tc) !important; background: rgba(255,255,255,0.9) !important; color: var(--tc) !important; }
+    body.g-gfriend .member-card.owned { border-radius: 20px !important; border: 2px solid #00ABC0 !important; background: radial-gradient(circle at 30% 20%, #FFFFFF, #ECFEFF) !important; color: #1E1B4B !important; box-shadow: inset 0 0 10px rgba(0,171,192,0.22) !important; }
+    body.g-gfriend .card-view-content { background: linear-gradient(180deg, #FFFFFF, #ECFEFF) !important; color: #1E1B4B !important; border: 2.5px solid #00ABC0 !important; border-radius: 28px !important; }
+
+    /* 18. Girls' Generation (Pearl Rose Royal Keepsake) */
+    body.g-girls-generation { --c1: #E88AA3; --c2: #D4AF37; --c1-ink: #4A1525; --c2-ink: #3B2F08; --bg: #FFF9FA !important; --ink: #4A1525 !important; --nf: 'DM Serif Display', 'Noto Sans TC', serif; --ti-fill: #BE185D !important; }
+    body.g-girls-generation .sb { background: #FFFFFF !important; color: #4A1525 !important; border: 2px solid #D4AF37 !important; outline: 1.5px solid #E88AA3 !important; outline-offset: -5px !important; border-radius: 16px !important; box-shadow: 0 6px 18px rgba(212,175,55,0.18) !important; }
+    body.g-girls-generation .sb-label { color: #9D174D !important; }
+    body.g-girls-generation .sb-faces img { border-radius: 50% !important; border: 2px solid #D4AF37 !important; }
+    body.g-girls-generation .btn-task, body.g-girls-generation .btn-main { background: linear-gradient(135deg, #BE185D, #E88AA3) !important; color: #FFFFFF !important; border-radius: 14px !important; border: 1.5px solid #D4AF37 !important; }
+    body.g-girls-generation .btn-book { background: #FEF3C7 !important; color: #78350F !important; border: 1.5px solid #D4AF37 !important; border-radius: 14px !important; }
+    body.g-girls-generation .tag-display { border-radius: 10px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-girls-generation .member-card.owned { border-radius: 12px !important; border: 2px solid #D4AF37 !important; outline: 1px solid #E88AA3 !important; outline-offset: -4px !important; background: #FFFFFF !important; color: #4A1525 !important; }
+    body.g-girls-generation .card-view-content { background: #FFFDFB !important; color: #4A1525 !important; border: 3px solid #D4AF37 !important; outline: 1.5px solid #E88AA3 !important; outline-offset: -6px !important; border-radius: 20px !important; }
+
+    body.g-itzy.after-mode { --nf: 'Oswald', 'Noto Sans TC', sans-serif !important; }
+    body.g-meovv.after-mode { --nf: 'Cinzel', 'Noto Sans TC', serif !important; }
+    body.g-qwer.after-mode { --nf: 'Fredoka', 'Noto Sans TC', sans-serif !important; }
+    body.g-iz-one.after-mode { --nf: 'Montserrat', 'Noto Sans TC', sans-serif !important; }
+    body.g-gfriend.after-mode { --nf: 'Quicksand', 'Noto Sans TC', sans-serif !important; }
+    body.g-girls-generation.after-mode { --nf: 'DM Serif Display', 'Noto Sans TC', serif !important; }
+
+    /* 19. EXID (Eclipse Neon Club) */
+    body.g-exid { --c1: #C94C82; --c2: #7474C1; --c1-ink: #FFFFFF; --c2-ink: #FFFFFF; --bg: #120E1D !important; --ink: #F8F5FF !important; --nf: 'Bebas Neue', 'Noto Sans TC', sans-serif; --ti-fill: #F472B6 !important; }
+    body.g-exid .sb { background: radial-gradient(circle at 80% 20%, #3B1D5E, #161026 70%) !important; color: #FFFFFF !important; border: 2px solid #C94C82 !important; border-radius: 18px !important; box-shadow: 0 0 20px rgba(201,76,130,0.35) !important; }
+    body.g-exid .sb-label { color: #F9A8D4 !important; }
+    body.g-exid .sb-faces img { border-radius: 50% !important; border: 2px solid #C94C82 !important; }
+    body.g-exid .btn-task, body.g-exid .btn-main { background: linear-gradient(90deg, #C94C82, #7474C1) !important; color: #FFFFFF !important; border-radius: 10px !important; border: 1.5px solid #F9A8D4 !important; }
+    body.g-exid .btn-book { background: #1E1730 !important; color: #F9A8D4 !important; border: 1.5px solid #7474C1 !important; border-radius: 10px !important; }
+    body.g-exid .tag-display { border-radius: 6px !important; border: 1.5px solid var(--tc) !important; background: #1B142B !important; color: var(--tc) !important; }
+    body.g-exid .member-card.owned { border-radius: 16px !important; border: 2px solid #C94C82 !important; outline: 1.5px solid #7474C1 !important; outline-offset: -5px !important; background: #191329 !important; color: #FFFFFF !important; }
+    body.g-exid .task-box, body.g-exid .draw-card-wrap { background: #191329 !important; color: #F8F5FF !important; border-color: #C94C82 !important; }
+    body.g-exid .card-view-content { background: #161026 !important; color: #FFFFFF !important; border: 2.5px solid #C94C82 !important; box-shadow: 0 0 26px rgba(116,116,193,0.45) !important; }
+
+    /* 20. tripleS (Objekt Digital Blindbox) */
+    body.g-triples { --c1: #1E90FF; --c2: #FF5BAC; --c1-ink: #FFFFFF; --c2-ink: #FFFFFF; --bg: #090D16 !important; --ink: #F1F5F9 !important; --nf: 'Space Grotesk', 'Noto Sans TC', sans-serif; --ti-fill: #38BDF8 !important; }
+    body.g-triples .sb { background: #0F172A !important; color: #FFFFFF !important; border: 1.5px solid #1E90FF !important; border-radius: 10px !important; box-shadow: 4px 4px 0 #FF5BAC !important; }
+    body.g-triples .sb-label { color: #60A5FA !important; }
+    body.g-triples .sb-faces img { border-radius: 8px !important; border: 1.5px solid #38BDF8 !important; }
+    body.g-triples .btn-task, body.g-triples .btn-main { background: #1E90FF !important; color: #FFFFFF !important; border-radius: 8px !important; border: 1.5px solid #93C5FD !important; }
+    body.g-triples .btn-book { background: #1E293B !important; color: #F9A8D4 !important; border: 1.5px solid #FF5BAC !important; border-radius: 8px !important; }
+    body.g-triples .tag-display { border-radius: 4px !important; border: 1px solid var(--tc) !important; background: #0F172A !important; color: var(--tc) !important; }
+    body.g-triples .member-card.owned { border-radius: 8px !important; border: 1.5px solid #38BDF8 !important; border-right: 7px solid #1E90FF !important; background: #0F172A !important; color: #FFFFFF !important; }
+    body.g-triples .task-box, body.g-triples .draw-card-wrap { background: #0F172A !important; color: #F1F5F9 !important; border-color: #1E90FF !important; }
+    body.g-triples .card-view-content { background: #0B1120 !important; color: #FFFFFF !important; border: 2px solid #1E90FF !important; border-right: 12px solid #FF5BAC !important; border-radius: 12px !important; }
+
+    /* 21. fromis_9 (Mint Soda Stamp) */
+    body.g-fromis-9 { --c1: #4FC39A; --c2: #F7C6C7; --c1-ink: #064E3B; --c2-ink: #831843; --bg: #F2FBF8 !important; --ink: #064E3B !important; --nf: 'Nunito', 'Noto Sans TC', sans-serif; --ti-fill: #059669 !important; }
+    body.g-fromis-9 .sb { background: linear-gradient(135deg, #A7F3D0 0%, #FDE2E4 100%) !important; color: #064E3B !important; border: 2px dashed #059669 !important; border-radius: 18px !important; }
+    body.g-fromis-9 .sb-label { color: #065F46 !important; }
+    body.g-fromis-9 .sb-faces img { border-radius: 50% !important; border: 2px solid #FFFFFF !important; }
+    body.g-fromis-9 .btn-task, body.g-fromis-9 .btn-main { background: #059669 !important; color: #FFFFFF !important; border-radius: 999px !important; }
+    body.g-fromis-9 .btn-book { background: #F7C6C7 !important; color: #831843 !important; border-radius: 999px !important; border: 1.5px solid #EC4899 !important; }
+    body.g-fromis-9 .tag-display { border-radius: 999px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-fromis-9 .member-card.owned { border-radius: 10px !important; border: 2px dashed #059669 !important; background: #FFFFFF !important; color: #064E3B !important; box-shadow: 0 3px 0 #A7F3D0 !important; }
+    body.g-fromis-9 .card-view-content { background: #FFFFFF !important; color: #064E3B !important; border: 3px dashed #059669 !important; border-radius: 20px !important; }
+
+    /* 22. FIFTY FIFTY (Starry Love Letter) */
+    body.g-fifty-fifty { --c1: #EE7FAA; --c2: #A88FD6; --c1-ink: #FFFFFF; --c2-ink: #FFFFFF; --bg: #FBF7FF !important; --ink: #3B1D4A !important; --nf: 'Fredoka', 'Noto Sans TC', sans-serif; --ti-fill: #DB2777 !important; }
+    body.g-fifty-fifty .sb { background: linear-gradient(135deg, #DB2777 0%, #8B5CF6 100%) !important; color: #FFFFFF !important; border: 2px solid #FDE047 !important; border-radius: 20px !important; }
+    body.g-fifty-fifty .sb-label { color: #FEF08A !important; }
+    body.g-fifty-fifty .sb-faces img { border-radius: 50% !important; border: 2px solid #FEF08A !important; }
+    body.g-fifty-fifty .btn-task, body.g-fifty-fifty .btn-main { background: #EE7FAA !important; color: #FFFFFF !important; border-radius: 16px !important; border: 1.5px solid #FFFFFF !important; }
+    body.g-fifty-fifty .btn-book { background: #A88FD6 !important; color: #FFFFFF !important; border-radius: 16px !important; }
+    body.g-fifty-fifty .tag-display { border-radius: 10px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-fifty-fifty .member-card.owned { border-radius: 14px !important; border: 2px solid #EE7FAA !important; border-top: 5px solid #A88FD6 !important; background: #FFFFFF !important; color: #3B1D4A !important; }
+    body.g-fifty-fifty .card-view-content { background: linear-gradient(180deg, #FFFFFF, #FDF2F8) !important; color: #3B1D4A !important; border: 2.5px solid #EE7FAA !important; border-radius: 22px !important; }
+
+    /* 23. KISS OF LIFE (Black-Gold Lipstick Case) */
+    body.g-kiss-of-life { --c1: #E0115F; --c2: #D4AF37; --c1-ink: #FFFFFF; --c2-ink: #1A0810; --bg: #12060B !important; --ink: #FDF2F8 !important; --nf: 'Playfair Display', 'Noto Sans TC', serif; --ti-fill: #D4AF37 !important; }
+    body.g-kiss-of-life .sb { background: linear-gradient(145deg, #240914, #12060B) !important; color: #FFFFFF !important; border: 2px solid #D4AF37 !important; border-radius: 14px !important; box-shadow: 0 0 18px rgba(224,17,95,0.35) !important; }
+    body.g-kiss-of-life .sb-label { color: #FDE68A !important; }
+    body.g-kiss-of-life .sb-faces img { border-radius: 50% !important; border: 2px solid #D4AF37 !important; }
+    body.g-kiss-of-life .btn-task, body.g-kiss-of-life .btn-main { background: linear-gradient(135deg, #E0115F, #9D174D) !important; color: #FFFFFF !important; border: 1.5px solid #D4AF37 !important; border-radius: 12px !important; }
+    body.g-kiss-of-life .btn-book { background: #D4AF37 !important; color: #1A0810 !important; border-radius: 12px !important; }
+    body.g-kiss-of-life .tag-display { border-radius: 6px !important; border: 1.5px solid var(--tc) !important; background: #1D0912 !important; color: var(--tc) !important; }
+    body.g-kiss-of-life .member-card.owned { border-radius: 12px !important; border: 2px solid #D4AF37 !important; background: #1E0A13 !important; color: #FDF2F8 !important; box-shadow: 0 4px 12px rgba(224,17,95,0.28) !important; }
+    body.g-kiss-of-life .task-box, body.g-kiss-of-life .draw-card-wrap { background: #1B0911 !important; color: #FDF2F8 !important; border-color: #D4AF37 !important; }
+    body.g-kiss-of-life .card-view-content { background: #18070F !important; color: #FDF2F8 !important; border: 2.5px solid #D4AF37 !important; box-shadow: 0 0 28px rgba(224,17,95,0.45) !important; }
+
+    /* 24. STAYC (Bubblegum Balloon Party) */
+    body.g-stayc { --c1: #FF5CA8; --c2: #A98BFF; --c1-ink: #FFFFFF; --c2-ink: #FFFFFF; --bg: #FFF5FB !important; --ink: #3B1230 !important; --nf: 'Fredoka', 'Noto Sans TC', sans-serif; --ti-fill: #FF5CA8 !important; }
+    body.g-stayc .sb { background: linear-gradient(135deg, #FF5CA8 0%, #A98BFF 100%) !important; color: #FFFFFF !important; border: 3px solid #FFFFFF !important; border-radius: 30px !important; box-shadow: 0 6px 0 #D946EF !important; }
+    body.g-stayc .sb-label { color: #FEF08A !important; }
+    body.g-stayc .sb-faces img { border-radius: 50% !important; border: 2.5px solid #FFFFFF !important; }
+    body.g-stayc .btn-task, body.g-stayc .btn-main { background: #FF5CA8 !important; color: #FFFFFF !important; border-radius: 999px !important; border: 2px solid #FFFFFF !important; box-shadow: 0 5px 0 #DB2777 !important; }
+    body.g-stayc .btn-book { background: #A98BFF !important; color: #FFFFFF !important; border-radius: 999px !important; border: 2px solid #FFFFFF !important; box-shadow: 0 4px 0 #7C3AED !important; }
+    body.g-stayc .tag-display { border-radius: 999px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-stayc .member-card.owned { border-radius: 26px !important; border: 2.5px solid #FF5CA8 !important; background: #FFFFFF !important; color: #3B1230 !important; box-shadow: 0 5px 0 #A98BFF !important; }
+    body.g-stayc .card-view-content { background: linear-gradient(180deg, #FFFFFF, #FDF2F8) !important; color: #3B1230 !important; border: 3px solid #FF5CA8 !important; border-radius: 32px !important; box-shadow: 0 10px 0 #A98BFF !important; }
+
+    body.g-exid.after-mode { --nf: 'Bebas Neue', 'Noto Sans TC', sans-serif !important; }
+    body.g-triples.after-mode { --nf: 'Space Grotesk', 'Noto Sans TC', sans-serif !important; }
+    body.g-fromis-9.after-mode { --nf: 'Nunito', 'Noto Sans TC', sans-serif !important; }
+    body.g-fifty-fifty.after-mode { --nf: 'Fredoka', 'Noto Sans TC', sans-serif !important; }
+    body.g-kiss-of-life.after-mode { --nf: 'Playfair Display', 'Noto Sans TC', serif !important; }
+    body.g-stayc.after-mode { --nf: 'Fredoka', 'Noto Sans TC', sans-serif !important; }
+
+    /* 25. APINK (Strawberry Cream Notebook) */
+    body.g-apink { --c1: #FF4F8B; --c2: #FFFFFF; --c1-ink: #FFFFFF; --c2-ink: #831843; --bg: #FFF5F8 !important; --ink: #6B1336 !important; --nf: 'Quicksand', 'Noto Sans TC', sans-serif; --ti-fill: #FF4F8B !important; }
+    body.g-apink .sb { background: #FF4F8B !important; color: #FFFFFF !important; border: 2.5px dashed #FFFFFF !important; border-radius: 22px !important; box-shadow: 0 5px 0 #BE185D !important; }
+    body.g-apink .sb-label { color: #FFF1F2 !important; }
+    body.g-apink .sb-faces img { border-radius: 50% !important; border: 2px solid #FFFFFF !important; }
+    body.g-apink .btn-task, body.g-apink .btn-main { background: #FF4F8B !important; color: #FFFFFF !important; border-radius: 16px !important; border: 2px solid #FFFFFF !important; box-shadow: 0 4px 0 #BE185D !important; }
+    body.g-apink .btn-book { background: #FFFFFF !important; color: #BE185D !important; border: 2px solid #FF4F8B !important; border-radius: 16px !important; }
+    body.g-apink .tag-display { border-radius: 12px !important; border: 1.5px dashed var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-apink .member-card.owned { border-radius: 16px !important; border: 2px dashed #FF4F8B !important; background: #FFFFFF !important; color: #6B1336 !important; }
+    body.g-apink .card-view-content { background: #FFFDFD !important; color: #6B1336 !important; border: 3px dashed #FF4F8B !important; border-radius: 22px !important; }
+
+    /* 26. CLC (Cheshire Purple-Gold Tarot) */
+    body.g-clc { --c1: #800B47; --c2: #FFC901; --c1-ink: #FFFFFF; --c2-ink: #1C0512; --bg: #160711 !important; --ink: #FDF2F8 !important; --nf: 'Cinzel', 'Noto Sans TC', serif; --ti-fill: #FFC901 !important; }
+    body.g-clc .sb { background: linear-gradient(135deg, #4A0529, #1D0614) !important; color: #FFFFFF !important; border: 2px solid #FFC901 !important; border-radius: 10px !important; box-shadow: 0 0 18px rgba(255,201,1,0.28) !important; }
+    body.g-clc .sb-label { color: #FDE047 !important; }
+    body.g-clc .sb-faces img { border-radius: 8px !important; border: 2px solid #FFC901 !important; }
+    body.g-clc .btn-task, body.g-clc .btn-main { background: #800B47 !important; color: #FFFFFF !important; border: 1.5px solid #FFC901 !important; border-radius: 8px !important; }
+    body.g-clc .btn-book { background: #FFC901 !important; color: #1C0512 !important; border-radius: 8px !important; }
+    body.g-clc .tag-display { border-radius: 6px !important; border: 1.5px solid var(--tc) !important; background: #220817 !important; color: var(--tc) !important; }
+    body.g-clc .member-card.owned { border-radius: 10px !important; border: 2px solid #FFC901 !important; outline: 1px solid #800B47 !important; outline-offset: -5px !important; background: #240919 !important; color: #FDF2F8 !important; }
+    body.g-clc .task-box, body.g-clc .draw-card-wrap { background: #220817 !important; color: #FDF2F8 !important; border-color: #FFC901 !important; }
+    body.g-clc .card-view-content { background: #1A0612 !important; color: #FDF2F8 !important; border: 2.5px solid #FFC901 !important; }
+
+    /* 27. AOA (Angel Wings Champagne) */
+    body.g-aoa { --c1: #C9A25A; --c2: #EE9AAE; --c1-ink: #3B2606; --c2-ink: #4A1525; --bg: #FFFDF8 !important; --ink: #3B2606 !important; --nf: 'Cinzel', 'Noto Sans TC', serif; --ti-fill: #B48A3E !important; }
+    body.g-aoa .sb { background: linear-gradient(135deg, #FFF7E8 0%, #FFEAF0 100%) !important; color: #3B2606 !important; border: 2px solid #C9A25A !important; border-radius: 24px !important; box-shadow: 0 6px 18px rgba(201,162,90,0.22) !important; }
+    body.g-aoa .sb-label { color: #9D174D !important; }
+    body.g-aoa .sb-faces img { border-radius: 50% !important; border: 2px solid #C9A25A !important; }
+    body.g-aoa .btn-task, body.g-aoa .btn-main { background: linear-gradient(135deg, #C9A25A, #B48A3E) !important; color: #FFFFFF !important; border-radius: 999px !important; border: 1.5px solid #FFFFFF !important; }
+    body.g-aoa .btn-book { background: #FCE7F3 !important; color: #831843 !important; border: 1.5px solid #EE9AAE !important; border-radius: 999px !important; }
+    body.g-aoa .tag-display { border-radius: 999px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-aoa .member-card.owned { border-radius: 20px !important; border: 2px solid #C9A25A !important; background: linear-gradient(180deg, #FFFFFF, #FFF7E8) !important; color: #3B2606 !important; }
+    body.g-aoa .card-view-content { background: #FFFDF8 !important; color: #3B2606 !important; border: 2.5px solid #C9A25A !important; border-radius: 26px !important; }
+
+    /* 28. 2NE1 (Street Poker Ace) */
+    body.g-2ne1 { --c1: #FF1A8C; --c2: #F5C400; --c1-ink: #FFFFFF; --c2-ink: #111115; --bg: #111115 !important; --ink: #FAFAFA !important; --nf: 'Archivo Black', 'Noto Sans TC', sans-serif; --ti-fill: #F5C400 !important; }
+    body.g-2ne1 .sb { background: #18181F !important; color: #FFFFFF !important; border: 2.5px solid #FF1A8C !important; border-radius: 6px !important; box-shadow: 5px 5px 0 #F5C400 !important; }
+    body.g-2ne1 .sb-label { color: #F5C400 !important; }
+    body.g-2ne1 .sb-faces img { border-radius: 6px !important; border: 2px solid #FF1A8C !important; }
+    body.g-2ne1 .btn-task, body.g-2ne1 .btn-main { background: #FF1A8C !important; color: #FFFFFF !important; border-radius: 6px !important; box-shadow: 4px 4px 0 #F5C400 !important; }
+    body.g-2ne1 .btn-book { background: #F5C400 !important; color: #111115 !important; border-radius: 6px !important; }
+    body.g-2ne1 .tag-display { border-radius: 4px !important; border: 1.5px solid var(--tc) !important; background: #1C1C24 !important; color: var(--tc) !important; }
+    body.g-2ne1 .member-card.owned { border-radius: 8px !important; border: 2px solid #F5C400 !important; background: #1A1A22 !important; color: #FFFFFF !important; box-shadow: 3px 3px 0 #FF1A8C !important; }
+    body.g-2ne1 .task-box, body.g-2ne1 .draw-card-wrap { background: #1A1A22 !important; color: #FAFAFA !important; border-color: #FF1A8C !important; }
+    body.g-2ne1 .card-view-content { background: #18181F !important; color: #FFFFFF !important; border: 3px solid #FF1A8C !important; box-shadow: 8px 8px 0 #F5C400 !important; }
+
+    /* 29. 4minute (Stopwatch Equalizer) */
+    body.g-4minute { --c1: #9B6FC8; --c2: #E0E0EA; --c1-ink: #FFFFFF; --c2-ink: #141020; --bg: #141020 !important; --ink: #F3F0FA !important; --nf: 'Oswald', 'Noto Sans TC', sans-serif; --ti-fill: #C084FC !important; }
+    body.g-4minute .sb { background: #1E1730 !important; color: #FFFFFF !important; border: 2px solid #9B6FC8 !important; border-left: 8px solid #C084FC !important; border-radius: 8px !important; }
+    body.g-4minute .sb-label { color: #D8B4FE !important; }
+    body.g-4minute .sb-faces img { border-radius: 4px !important; border: 1.5px solid #E0E0EA !important; }
+    body.g-4minute .btn-task, body.g-4minute .btn-main { background: #9B6FC8 !important; color: #FFFFFF !important; border-radius: 6px !important; border: 1.5px solid #E0E0EA !important; }
+    body.g-4minute .btn-book { background: #E0E0EA !important; color: #141020 !important; border-radius: 6px !important; }
+    body.g-4minute .tag-display { border-radius: 4px !important; border: 1.5px solid var(--tc) !important; background: #1E1730 !important; color: var(--tc) !important; }
+    body.g-4minute .member-card.owned { border-radius: 6px !important; border: 1.5px solid #9B6FC8 !important; border-bottom: 5px solid #E0E0EA !important; background: #1D162E !important; color: #F3F0FA !important; }
+    body.g-4minute .task-box, body.g-4minute .draw-card-wrap { background: #1E1730 !important; color: #F3F0FA !important; border-color: #9B6FC8 !important; }
+    body.g-4minute .card-view-content { background: #191326 !important; color: #F3F0FA !important; border: 2.5px solid #9B6FC8 !important; }
+
+    /* 30. After School (Varsity Crest Navy-Gold) */
+    body.g-after-school { --c1: #1F2A5A; --c2: #C9A44C; --c1-ink: #FFFFFF; --c2-ink: #1F2A5A; --bg: #0F172A !important; --ink: #F8FAFC !important; --nf: 'Oswald', 'Noto Sans TC', sans-serif; --ti-fill: #FBBF24 !important; }
+    body.g-after-school .sb { background: #1F2A5A !important; color: #FFFFFF !important; border: 2px solid #C9A44C !important; outline: 1px solid #C9A44C !important; outline-offset: -6px !important; border-radius: 12px !important; }
+    body.g-after-school .sb-label { color: #FDE68A !important; }
+    body.g-after-school .sb-faces img { border-radius: 50% !important; border: 2px solid #C9A44C !important; }
+    body.g-after-school .btn-task, body.g-after-school .btn-main { background: #C9A44C !important; color: #111827 !important; border-radius: 10px !important; border: 2px solid #FFFFFF !important; }
+    body.g-after-school .btn-book { background: #1E293B !important; color: #FDE68A !important; border: 1.5px solid #C9A44C !important; border-radius: 10px !important; }
+    body.g-after-school .tag-display { border-radius: 6px !important; border: 1.5px solid var(--tc) !important; background: #172038 !important; color: var(--tc) !important; }
+    body.g-after-school .member-card.owned { border-radius: 10px !important; border: 2px solid #C9A44C !important; background: #1A244A !important; color: #FFFFFF !important; }
+    body.g-after-school .task-box, body.g-after-school .draw-card-wrap { background: #172038 !important; color: #F8FAFC !important; border-color: #C9A44C !important; }
+    body.g-after-school .card-view-content { background: #1F2A5A !important; color: #FFFFFF !important; border: 3px solid #C9A44C !important; }
+
+    /* 31. I.O.I (Rainbow Crystal Drop) */
+    body.g-i-o-i { --c1: #FF7DB0; --c2: #7FD6E8; --c1-ink: #FFFFFF; --c2-ink: #0F172A; --bg: linear-gradient(165deg, #FFF5FA 0%, #ECFEFF 100%) !important; --ink: #3B1230 !important; --nf: 'Nunito', 'Noto Sans TC', sans-serif; --ti-fill: #EC4899 !important; }
+    body.g-i-o-i .sb { background: linear-gradient(135deg, #FF7DB0 0%, #7FD6E8 100%) !important; color: #FFFFFF !important; border: 2.5px solid #FFFFFF !important; border-radius: 26px !important; box-shadow: 0 6px 18px rgba(127,214,232,0.35) !important; }
+    body.g-i-o-i .sb-label { color: #FFFFFF !important; text-shadow: 0 1px 2px rgba(131,24,67,0.4) !important; }
+    body.g-i-o-i .sb-faces img { border-radius: 50% !important; border: 2px solid #FFFFFF !important; }
+    body.g-i-o-i .btn-task, body.g-i-o-i .btn-main { background: #EC4899 !important; color: #FFFFFF !important; border-radius: 999px !important; }
+    body.g-i-o-i .btn-book { background: #7FD6E8 !important; color: #0F172A !important; border-radius: 999px !important; }
+    body.g-i-o-i .tag-display { border-radius: 999px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-i-o-i .member-card.owned { border-radius: 22px !important; border: 2px solid #7FD6E8 !important; background: #FFFFFF !important; color: #3B1230 !important; box-shadow: 0 4px 12px rgba(255,125,176,0.22) !important; }
+    body.g-i-o-i .card-view-content { background: #FFFFFF !important; color: #3B1230 !important; border: 2.5px solid #FF7DB0 !important; border-radius: 28px !important; }
+
+    /* 32. f(x) (Pink Tape Cassette) */
+    body.g-f-x { --c1: #6E7FBF; --c2: #F7A8C4; --c1-ink: #FFFFFF; --c2-ink: #1E293B; --bg: #F3F4FA !important; --ink: #1E2440 !important; --nf: 'Space Grotesk', 'Noto Sans TC', sans-serif; --ti-fill: #4F5D99 !important; }
+    body.g-f-x .sb { background: #6E7FBF !important; color: #FFFFFF !important; border: 2px solid #1E2440 !important; border-radius: 10px !important; box-shadow: 5px 5px 0 #F7A8C4 !important; }
+    body.g-f-x .sb-label { color: #FCE7F3 !important; }
+    body.g-f-x .sb-faces img { border-radius: 6px !important; border: 2px solid #F7A8C4 !important; }
+    body.g-f-x .btn-task, body.g-f-x .btn-main { background: #1E2440 !important; color: #FFFFFF !important; border-radius: 6px !important; box-shadow: 4px 4px 0 #F7A8C4 !important; }
+    body.g-f-x .btn-book { background: #F7A8C4 !important; color: #1E2440 !important; border: 2px solid #1E2440 !important; border-radius: 6px !important; }
+    body.g-f-x .tag-display { border-radius: 4px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-f-x .member-card.owned { border-radius: 8px !important; border: 2px solid #1E2440 !important; border-top: 8px solid #F7A8C4 !important; background: #FFFFFF !important; color: #1E2440 !important; }
+    body.g-f-x .card-view-content { background: #FFFFFF !important; color: #1E2440 !important; border: 3px solid #1E2440 !important; border-top: 12px solid #F7A8C4 !important; border-radius: 12px !important; }
+
+    /* 33. KARA (Pearl Peach Magazine) */
+    body.g-kara { --c1: #E9846F; --c2: #F7C6A3; --c1-ink: #FFFFFF; --c2-ink: #431407; --bg: #FFF9F5 !important; --ink: #431407 !important; --nf: 'Cinzel', 'Noto Sans TC', serif; --ti-fill: #C2410C !important; }
+    body.g-kara .sb { background: linear-gradient(135deg, #E9846F 0%, #F7C6A3 100%) !important; color: #FFFFFF !important; border: 2px solid #FFFFFF !important; border-radius: 18px !important; box-shadow: 0 5px 15px rgba(233,132,111,0.28) !important; }
+    body.g-kara .sb-label { color: #FFF7ED !important; text-shadow: 0 1px 2px rgba(124,45,18,0.4) !important; }
+    body.g-kara .sb-faces img { border-radius: 50% !important; border: 2px solid #FFFFFF !important; }
+    body.g-kara .btn-task, body.g-kara .btn-main { background: #C2410C !important; color: #FFFFFF !important; border-radius: 14px !important; }
+    body.g-kara .btn-book { background: #FFEDD5 !important; color: #7C2D12 !important; border: 1.5px solid #E9846F !important; border-radius: 14px !important; }
+    body.g-kara .tag-display { border-radius: 8px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-kara .member-card.owned { border-radius: 12px !important; border: 2px solid #E9846F !important; background: #FFFFFF !important; color: #431407 !important; box-shadow: 4px 4px 0 #F7C6A3 !important; }
+    body.g-kara .card-view-content { background: #FFFDFB !important; color: #431407 !important; border: 2.5px solid #E9846F !important; box-shadow: 8px 8px 0 #F7C6A3 !important; }
+
+
+    /* 34. Miss A (Broadway Red-Gold Stage) */
+    body.g-miss-a { --c1: #D7263D; --c2: #C9A227; --c1-ink: #FFFFFF; --c2-ink: #141013; --bg: #141013 !important; --ink: #FDF8F8 !important; --nf: 'Bebas Neue', 'Noto Sans TC', sans-serif; --ti-fill: #D7263D !important; }
+    body.g-miss-a .sb { background: linear-gradient(155deg, #241118 0%, #141013 100%) !important; color: #FFFFFF !important; border: 2px solid #C9A227 !important; outline: 1px solid #D7263D !important; outline-offset: -6px !important; border-radius: 10px !important; box-shadow: 0 6px 20px rgba(215,38,61,0.28) !important; }
+    body.g-miss-a .sb-label { color: #F5D77F !important; }
+    body.g-miss-a .sb-faces img { border-radius: 50% !important; border: 2px solid #C9A227 !important; }
+    body.g-miss-a .btn-task, body.g-miss-a .btn-main { background: #D7263D !important; color: #FFFFFF !important; border: 1.5px solid #C9A227 !important; border-radius: 8px !important; box-shadow: 0 4px 12px rgba(215,38,61,0.35) !important; }
+    body.g-miss-a .btn-book { background: #26161C !important; color: #F5D77F !important; border: 1.5px solid #C9A227 !important; border-radius: 8px !important; }
+    body.g-miss-a .tag-display { border-radius: 6px !important; border: 1.5px solid var(--tc) !important; background: #1E1418 !important; color: var(--tc) !important; }
+    body.g-miss-a .member-card.owned { border-radius: 10px !important; border: 2px solid #C9A227 !important; border-bottom: 5px solid #D7263D !important; background: #1E1418 !important; color: #FFFFFF !important; }
+    body.g-miss-a .task-box, body.g-miss-a .draw-card-wrap { background: #1C1317 !important; color: #FDF8F8 !important; border-color: #C9A227 !important; }
+    body.g-miss-a .card-view-content { background: #1A1115 !important; color: #FFFFFF !important; border: 2.5px solid #C9A227 !important; box-shadow: 0 10px 28px rgba(215,38,61,0.35) !important; }
+
+    /* 35. SISTAR (Tropical Surfboard) */
+    body.g-sistar { --c1: #E0218A; --c2: #2EC4E6; --c1-ink: #FFFFFF; --c2-ink: #083344; --bg: linear-gradient(165deg, #FFF8FC 0%, #ECFEFF 100%) !important; --ink: #2A1224 !important; --nf: 'Pacifico', 'Noto Sans TC', cursive; --ti-fill: #E0218A !important; }
+    body.g-sistar .sb { background: linear-gradient(120deg, #E0218A 0%, #2EC4E6 100%) !important; color: #FFFFFF !important; border: 2.5px solid #FFFFFF !important; border-radius: 36px !important; box-shadow: 0 6px 18px rgba(46,196,230,0.32) !important; }
+    body.g-sistar .sb-label { color: #FFFFFF !important; text-shadow: 0 1px 2px rgba(42,18,36,0.45) !important; }
+    body.g-sistar .sb-faces img { border-radius: 50% !important; border: 2px solid #FFFFFF !important; }
+    body.g-sistar .btn-task, body.g-sistar .btn-main { background: #E0218A !important; color: #FFFFFF !important; border-radius: 999px !important; border: 2px solid #FFFFFF !important; box-shadow: 0 4px 12px rgba(224,33,138,0.28) !important; }
+    body.g-sistar .btn-book { background: #2EC4E6 !important; color: #083344 !important; border-radius: 999px !important; }
+    body.g-sistar .tag-display { border-radius: 999px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-sistar .member-card.owned { border-radius: 26px !important; border: 2px solid #2EC4E6 !important; border-left: 6px solid #E0218A !important; background: #FFFFFF !important; color: #2A1224 !important; }
+    body.g-sistar .card-view-content { background: #FFFFFF !important; color: #2A1224 !important; border: 3px solid #E0218A !important; border-radius: 32px !important; box-shadow: 0 8px 24px rgba(46,196,230,0.3) !important; }
+
+    /* 36. T-ara (Disco Crown Ballroom) */
+    body.g-t-ara { --c1: #B8922E; --c2: #F6D32D; --c1-ink: #FFFFFF; --c2-ink: #2B2005; --bg: #FFFDF5 !important; --ink: #2B2005 !important; --nf: 'Cinzel', 'Noto Sans TC', serif; --ti-fill: #B8922E !important; }
+    body.g-t-ara .sb { background: linear-gradient(135deg, #2B2005 0%, #4A370A 100%) !important; color: #FFFDF5 !important; border: 2.5px solid #F6D32D !important; border-radius: 8px !important; box-shadow: 0 6px 18px rgba(184,146,46,0.28) !important; }
+    body.g-t-ara .sb-label { color: #FDE68A !important; }
+    body.g-t-ara .sb-faces img { border-radius: 50% !important; border: 2px solid #F6D32D !important; }
+    body.g-t-ara .btn-task, body.g-t-ara .btn-main { background: #B8922E !important; color: #FFFFFF !important; border: 1.5px solid #F6D32D !important; border-radius: 6px !important; }
+    body.g-t-ara .btn-book { background: #FEF3C7 !important; color: #4A370A !important; border: 1.5px solid #B8922E !important; border-radius: 6px !important; }
+    body.g-t-ara .tag-display { border-radius: 4px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-t-ara .member-card.owned { border-radius: 4px !important; border: 2px solid #B8922E !important; outline: 1px solid #F6D32D !important; outline-offset: -4px !important; background: #FFFFFF !important; color: #2B2005 !important; }
+    body.g-t-ara .card-view-content { background: #FFFDF5 !important; color: #2B2005 !important; border: 3px solid #B8922E !important; box-shadow: 6px 6px 0 #F6D32D !important; }
+
+    /* 37. RESCENE (Perfume Atelier Bottle) */
+    body.g-rescene { --c1: #D98BA6; --c2: #B9A6D9; --c1-ink: #FFFFFF; --c2-ink: #2C1D28; --bg: linear-gradient(170deg, #FDF8FA 0%, #F5F0FC 100%) !important; --ink: #341E2B !important; --nf: 'Italiana', 'Noto Sans TC', serif; --ti-fill: #B85D7E !important; }
+    body.g-rescene .sb { background: linear-gradient(135deg, #D98BA6 0%, #B9A6D9 100%) !important; color: #FFFFFF !important; border: 2px solid #FFFFFF !important; border-radius: 28px 28px 12px 12px !important; box-shadow: 0 8px 20px rgba(185,166,217,0.3) !important; }
+    body.g-rescene .sb-label { color: #FFF5F8 !important; }
+    body.g-rescene .sb-faces img { border-radius: 50% !important; border: 2px solid #FFFFFF !important; }
+    body.g-rescene .btn-task, body.g-rescene .btn-main { background: #B85D7E !important; color: #FFFFFF !important; border-radius: 20px 20px 8px 8px !important; }
+    body.g-rescene .btn-book { background: #EFE8FA !important; color: #341E2B !important; border: 1.5px solid #B9A6D9 !important; border-radius: 20px 20px 8px 8px !important; }
+    body.g-rescene .tag-display { border-radius: 10px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-rescene .member-card.owned { border-radius: 22px 22px 8px 8px !important; border: 1.5px solid #D98BA6 !important; background: #FFFFFF !important; color: #341E2B !important; box-shadow: 0 4px 12px rgba(217,139,166,0.2) !important; }
+    body.g-rescene .card-view-content { background: #FFFBFD !important; color: #341E2B !important; border: 2.5px solid #D98BA6 !important; border-radius: 40px 40px 14px 14px !important; }
+
+    /* 38. H1-KEY (Concrete Rose Athletics) */
+    body.g-h1-key { --c1: #E8304A; --c2: #F7A8C4; --c1-ink: #FFFFFF; --c2-ink: #1C1F24; --bg: #1C1F24 !important; --ink: #F3F4F6 !important; --nf: 'Oswald', 'Noto Sans TC', sans-serif; --ti-fill: #E8304A !important; }
+    body.g-h1-key .sb { background: #262A31 !important; color: #FFFFFF !important; border: 2.5px solid #E8304A !important; border-left: 10px solid #E8304A !important; border-radius: 4px !important; }
+    body.g-h1-key .sb-label { color: #F7A8C4 !important; }
+    body.g-h1-key .sb-faces img { border-radius: 4px !important; border: 2px solid #E8304A !important; }
+    body.g-h1-key .btn-task, body.g-h1-key .btn-main { background: #E8304A !important; color: #FFFFFF !important; border-radius: 4px !important; box-shadow: 4px 4px 0 #F7A8C4 !important; }
+    body.g-h1-key .btn-book { background: #323741 !important; color: #F7A8C4 !important; border: 1.5px solid #F7A8C4 !important; border-radius: 4px !important; }
+    body.g-h1-key .tag-display { border-radius: 4px !important; border: 1.5px solid var(--tc) !important; background: #262A31 !important; color: var(--tc) !important; }
+    body.g-h1-key .member-card.owned { border-radius: 4px !important; border: 2px solid #4B5563 !important; border-top: 5px solid #E8304A !important; background: #262A31 !important; color: #FFFFFF !important; }
+    body.g-h1-key .task-box, body.g-h1-key .draw-card-wrap { background: #262A31 !important; color: #F3F4F6 !important; border-color: #E8304A !important; }
+    body.g-h1-key .card-view-content { background: #22262C !important; color: #FFFFFF !important; border: 3px solid #E8304A !important; box-shadow: 6px 6px 0 #F7A8C4 !important; }
+
+    /* 39. Hearts2Hearts (Sky Clover Diary) */
+    body.g-hearts2hearts { --c1: #4FAEDD; --c2: #FFE45C; --c1-ink: #FFFFFF; --c2-ink: #0F2942; --bg: #F2FAFF !important; --ink: #0F2942 !important; --nf: 'Quicksand', 'Noto Sans TC', sans-serif; --ti-fill: #0284C7 !important; }
+    body.g-hearts2hearts .sb { background: #4FAEDD !important; color: #FFFFFF !important; border: 2.5px solid #FFFFFF !important; border-radius: 24px !important; box-shadow: 0 5px 0 #FFE45C !important; }
+    body.g-hearts2hearts .sb-label { color: #FEF9C3 !important; }
+    body.g-hearts2hearts .sb-faces img { border-radius: 50% !important; border: 2px solid #FFE45C !important; }
+    body.g-hearts2hearts .btn-task, body.g-hearts2hearts .btn-main { background: #0284C7 !important; color: #FFFFFF !important; border-radius: 16px !important; box-shadow: 0 4px 0 #FFE45C !important; }
+    body.g-hearts2hearts .btn-book { background: #FFE45C !important; color: #0F2942 !important; border-radius: 16px !important; }
+    body.g-hearts2hearts .tag-display { border-radius: 12px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-hearts2hearts .member-card.owned { border-radius: 18px !important; border: 2px solid #4FAEDD !important; background: #FFFFFF !important; color: #0F2942 !important; box-shadow: 3px 3px 0 #FFE45C !important; }
+    body.g-hearts2hearts .card-view-content { background: #FFFFFF !important; color: #0F2942 !important; border: 3px solid #4FAEDD !important; border-radius: 24px !important; box-shadow: 0 8px 0 #FFE45C !important; }
+
+    /* 40. KiiiKiii (8-bit Uncut Gem) */
+    body.g-kiiikiii { --c1: #FF8FC7; --c2: #2BC4C4; --c1-ink: #1F2937; --c2-ink: #042F2E; --bg: #FFF7FB !important; --ink: #1F2937 !important; --nf: 'Silkscreen', 'Noto Sans TC', monospace; --ti-fill: #DB2777 !important; }
+    body.g-kiiikiii .sb { background: #FF8FC7 !important; color: #1F2937 !important; border: 3px solid #1F2937 !important; border-radius: 0 !important; box-shadow: 5px 5px 0 #2BC4C4 !important; }
+    body.g-kiiikiii .sb-label { color: #1F2937 !important; font-weight: 800 !important; }
+    body.g-kiiikiii .sb-faces img { border-radius: 0 !important; border: 2px solid #1F2937 !important; }
+    body.g-kiiikiii .btn-task, body.g-kiiikiii .btn-main { background: #2BC4C4 !important; color: #042F2E !important; border: 2.5px solid #1F2937 !important; border-radius: 0 !important; box-shadow: 4px 4px 0 #1F2937 !important; }
+    body.g-kiiikiii .btn-book { background: #FFFFFF !important; color: #1F2937 !important; border: 2.5px solid #1F2937 !important; border-radius: 0 !important; box-shadow: 4px 4px 0 #FF8FC7 !important; }
+    body.g-kiiikiii .tag-display { border-radius: 0 !important; border: 2px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-kiiikiii .member-card.owned { border-radius: 0 !important; border: 2.5px solid #1F2937 !important; background: #FFFFFF !important; color: #1F2937 !important; box-shadow: 4px 4px 0 #2BC4C4 !important; }
+    body.g-kiiikiii .card-view-content { background: #FFFFFF !important; color: #1F2937 !important; border: 3px solid #1F2937 !important; border-radius: 0 !important; box-shadow: 8px 8px 0 #FF8FC7 !important; }
+
+    /* 41. A2O LITE (Space Radar HUD) */
+    body.g-a2o-lite { --c1: #2F6BFF; --c2: #00F0FF; --c1-ink: #FFFFFF; --c2-ink: #070B19; --bg: #070B19 !important; --ink: #E0F2FE !important; --nf: 'Orbitron', 'Noto Sans TC', sans-serif; --ti-fill: #00F0FF !important; }
+    body.g-a2o-lite .sb { background: linear-gradient(145deg, #0D1633 0%, #070B19 100%) !important; color: #FFFFFF !important; border: 1.5px solid #00F0FF !important; border-radius: 14px !important; box-shadow: 0 0 18px rgba(0,240,255,0.28) !important; }
+    body.g-a2o-lite .sb-label { color: #7DD3FC !important; }
+    body.g-a2o-lite .sb-faces img { border-radius: 50% !important; border: 2px solid #00F0FF !important; }
+    body.g-a2o-lite .btn-task, body.g-a2o-lite .btn-main { background: #2F6BFF !important; color: #FFFFFF !important; border: 1.5px solid #00F0FF !important; border-radius: 10px !important; box-shadow: 0 0 12px rgba(47,107,255,0.45) !important; }
+    body.g-a2o-lite .btn-book { background: #0E1938 !important; color: #00F0FF !important; border: 1.5px solid #2F6BFF !important; border-radius: 10px !important; }
+    body.g-a2o-lite .tag-display { border-radius: 8px !important; border: 1.5px solid var(--tc) !important; background: #0D1633 !important; color: var(--tc) !important; }
+    body.g-a2o-lite .member-card.owned { border-radius: 14px !important; border: 1.5px solid #00F0FF !important; background: #0D1633 !important; color: #E0F2FE !important; box-shadow: inset 0 0 10px rgba(47,107,255,0.35) !important; }
+    body.g-a2o-lite .task-box, body.g-a2o-lite .draw-card-wrap, body.g-izna .draw-card-wrap { background: #0D1633 !important; color: #E0F2FE !important; border-color: #00F0FF !important; }
+    body.g-a2o-lite .card-view-content { background: #0A1128 !important; color: #E0F2FE !important; border: 2px solid #00F0FF !important; box-shadow: 0 0 24px rgba(0,240,255,0.35) !important; }
+
+    /* 42. BESTie (Love Letter Envelope) */
+    body.g-bestie { --c1: #FF5A9E; --c2: #7FE3C4; --c1-ink: #FFFFFF; --c2-ink: #064E3B; --bg: #FFF6FA !important; --ink: #3D1429 !important; --nf: 'Fredoka', 'Noto Sans TC', sans-serif; --ti-fill: #E11D74 !important; }
+    body.g-bestie .sb { background: #FF5A9E !important; color: #FFFFFF !important; border: 2.5px dashed #FFFFFF !important; border-radius: 16px !important; box-shadow: 0 5px 0 #7FE3C4 !important; }
+    body.g-bestie .sb-label { color: #FFF1F7 !important; }
+    body.g-bestie .sb-faces img { border-radius: 50% !important; border: 2px solid #7FE3C4 !important; }
+    body.g-bestie .btn-task, body.g-bestie .btn-main { background: #FF5A9E !important; color: #FFFFFF !important; border-radius: 14px !important; box-shadow: 0 4px 0 #7FE3C4 !important; }
+    body.g-bestie .btn-book { background: #7FE3C4 !important; color: #064E3B !important; border-radius: 14px !important; }
+    body.g-bestie .tag-display { border-radius: 10px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-bestie .member-card.owned { border-radius: 14px !important; border: 2px solid #FF5A9E !important; border-top: 6px solid #7FE3C4 !important; background: #FFFFFF !important; color: #3D1429 !important; }
+    body.g-bestie .card-view-content { background: #FFFDFD !important; color: #3D1429 !important; border: 3px solid #FF5A9E !important; border-radius: 20px !important; box-shadow: 6px 6px 0 #7FE3C4 !important; }
+
+
+    /* 43. izna (N/a Infinite Obsidian-Periwinkle) */
+    body.g-izna { --c1: #8B7CFF; --c2: #5EEAD4; --c1-ink: #FFFFFF; --c2-ink: #0B1320; --bg: #121118 !important; --ink: #F5F3FF !important; --nf: 'Oswald', 'Noto Sans TC', sans-serif; --ti-fill: #5EEAD4 !important; }
+    body.g-izna .sb { background: linear-gradient(140deg, #1E1B2E 0%, #121118 100%) !important; color: #FFFFFF !important; border: 1.5px solid #8B7CFF !important; border-radius: 12px !important; box-shadow: 0 0 18px rgba(139,124,255,0.28) !important; }
+    body.g-izna .sb-label { color: #99F6E4 !important; }
+    body.g-izna .sb-faces img { border-radius: 50% !important; border: 2px solid #5EEAD4 !important; }
+    body.g-izna .btn-task, body.g-izna .btn-main { background: linear-gradient(135deg, #8B7CFF 0%, #6366F1 100%) !important; color: #FFFFFF !important; border: 1.5px solid #5EEAD4 !important; border-radius: 10px !important; box-shadow: 0 4px 14px rgba(139,124,255,0.38) !important; }
+    body.g-izna .btn-book { background: #5EEAD4 !important; color: #0B1320 !important; border-radius: 10px !important; }
+    body.g-izna .tag-display { border-radius: 6px !important; border: 1.5px solid var(--tc) !important; background: #1A1826 !important; color: var(--tc) !important; }
+    body.g-izna .member-card.owned { border-radius: 10px !important; border: 1.5px solid #8B7CFF !important; border-bottom: 4px solid #5EEAD4 !important; background: #1A1826 !important; color: #FFFFFF !important; }
+    body.g-izna .task-box, body.g-izna .draw-card-wrap { background: #181624 !important; color: #F5F3FF !important; border-color: #8B7CFF !important; }
+    body.g-izna .card-view-content { background: #151320 !important; color: #FFFFFF !important; border: 2px solid #5EEAD4 !important; box-shadow: 0 0 24px rgba(139,124,255,0.35) !important; }
+    body.g-izna.after-mode { --nf: 'Oswald', 'Noto Sans TC', sans-serif !important; }
+
+    body.g-miss-a.after-mode { --nf: 'Bebas Neue', 'Noto Sans TC', sans-serif !important; }
+    body.g-sistar.after-mode { --nf: 'Pacifico', 'Noto Sans TC', cursive !important; }
+    body.g-t-ara.after-mode { --nf: 'Cinzel', 'Noto Sans TC', serif !important; }
+    body.g-rescene.after-mode { --nf: 'Italiana', 'Noto Sans TC', serif !important; }
+    body.g-h1-key.after-mode { --nf: 'Oswald', 'Noto Sans TC', sans-serif !important; }
+    body.g-hearts2hearts.after-mode { --nf: 'Quicksand', 'Noto Sans TC', sans-serif !important; }
+    body.g-kiiikiii.after-mode { --nf: 'Silkscreen', 'Noto Sans TC', monospace !important; }
+    body.g-a2o-lite.after-mode { --nf: 'Orbitron', 'Noto Sans TC', sans-serif !important; }
+    body.g-bestie.after-mode { --nf: 'Fredoka', 'Noto Sans TC', sans-serif !important; }
+
+    body.g-apink.after-mode { --nf: 'Quicksand', 'Noto Sans TC', sans-serif !important; }
+    body.g-clc.after-mode { --nf: 'Cinzel', 'Noto Sans TC', serif !important; }
+    body.g-aoa.after-mode { --nf: 'Cinzel', 'Noto Sans TC', serif !important; }
+    body.g-2ne1.after-mode { --nf: 'Archivo Black', 'Noto Sans TC', sans-serif !important; }
+    body.g-4minute.after-mode { --nf: 'Oswald', 'Noto Sans TC', sans-serif !important; }
+    body.g-after-school.after-mode { --nf: 'Oswald', 'Noto Sans TC', sans-serif !important; }
+    body.g-i-o-i.after-mode { --nf: 'Nunito', 'Noto Sans TC', sans-serif !important; }
+    body.g-f-x.after-mode { --nf: 'Space Grotesk', 'Noto Sans TC', sans-serif !important; }
+    body.g-kara.after-mode { --nf: 'Cinzel', 'Noto Sans TC', serif !important; }
+
+    body.g-blackpink.after-mode .member-card span,
+    body.g-blackpink.after-mode .card-big-name { letter-spacing: 0.08em !important; text-transform: uppercase !important; }
+    body.g-le-sserafim.after-mode .member-card span,
+    body.g-le-sserafim.after-mode .card-big-name { letter-spacing: 0.14em !important; text-transform: uppercase !important; }
+
+    body.g-g-i-dle.after-mode { --nf: 'Poppins', 'Noto Sans TC', sans-serif !important; }
+    body.g-twice.after-mode { --nf: 'Fredoka', 'Noto Sans TC', sans-serif !important; }
+    body.g-aespa.after-mode { --nf: 'Cormorant Garamond', 'Noto Sans TC', serif !important; }
+    body.g-newjeans.after-mode { --nf: 'Exo 2', 'Noto Sans TC', sans-serif !important; }
+    body.g-ive.after-mode { --nf: 'Playfair Display', 'Noto Sans TC', serif !important; }
+    body.g-mamamoo.after-mode { --nf: 'Fredoka', 'Noto Sans TC', sans-serif !important; }
+
+    body.after-mode .sb-name { background: none !important; -webkit-background-clip: initial !important; display: flex !important; justify-content: center !important; align-items: center !important; }
+    body.after-mode .sb-name svg { width: 230px; height: 46px; }
+    body.g-aespa.after-mode .sb-name svg { filter: drop-shadow(0 0 10px rgba(92,225,230,0.55)); }
+    body.g-newjeans.after-mode .sb-name svg { filter: drop-shadow(2px 2px 0 #1E336E); }
+    body.g-mamamoo.after-mode .sb-name svg { filter: drop-shadow(2px 2px 0 rgba(28,28,28,0.22)); }
+
+    body.after-mode .group-name svg { width: 112px; height: 28px; vertical-align: middle; margin-right: 4px; }
+    body.after-mode .card-big-group svg { width: 100px; height: 26px; vertical-align: middle; }
+    body.after-mode .member-card,
+    body.after-mode .member-card span,
+    body.after-mode .card-big-name,
+    body.after-mode .card-big-group,
+    body.after-mode .draw-card-wrap { font-family: var(--nf) !important; font-weight: 700 !important; letter-spacing: 0.05em !important; }
+    body.g-newjeans.after-mode .member-card span,
+    body.g-newjeans.after-mode .card-big-name { font-style: italic !important; font-weight: 800 !important; }
+    body.g-ive.after-mode .member-card span,
+    body.g-ive.after-mode .card-big-name { font-style: italic !important; }
+    body.after-mode .member-card span { font-size: 13px !important; }
+    body.after-mode .card-big-name { font-size: 27px !important; }
+    .compare-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(96,165,250,0.35);
+      display: none;
+    }
+    .compare-box.visible { display: block; }
+    .compare-title { font-size: 12px; font-weight: 700; color: #93c5fd; margin-bottom: 8px; }
+
+
+    /* 2. NewJeans (y2k) */
+    body.g-newjeans { --c1: #3554A6; --c2: #F6B8C8; --c1-ink: #ffffff; --c2-ink: #1B2848; --bg: #F4F7FF !important; --ink: #1B2848 !important; --nf: 'Bagel Fat One', 'Noto Sans TC', sans-serif; --ti-fill: #3554A6 !important; }
+    body.g-newjeans .sb { background: linear-gradient(135deg, #3554A6 0%, #5878C9 65%, #F6B8C8 100%) !important; border: 2px dashed #FFFFFF !important; border-radius: 22px !important; box-shadow: 0 4px 0 #1E336E !important; }
+    body.g-newjeans .sb-name { color: #FFFFFF !important; text-shadow: 2px 2px 0 #1E336E !important; }
+    body.g-newjeans .sb-faces img { border: 2px solid #FFFFFF !important; border-radius: 50% !important; box-shadow: 0 2px 0 #1E336E !important; }
+    body.g-newjeans .btn-task, body.g-newjeans .btn-main { border-radius: 999px !important; background: linear-gradient(180deg, #6284DC 0%, #3554A6 100%) !important; color: #FFFFFF !important; border: 2px solid #1B2848 !important; box-shadow: inset 0 3px 0 rgba(255,255,255,0.45), 0 5px 0 #1B2848 !important; }
+    body.g-newjeans .btn-book { border-radius: 999px !important; background: #F6B8C8 !important; color: #1B2848 !important; border: 2px solid #1B2848 !important; box-shadow: 0 4px 0 #1B2848 !important; }
+    body.g-newjeans .tag-display { border-radius: 999px !important; border: 1.5px solid var(--tc) !important; background: #FFFFFF !important; color: var(--tc) !important; }
+    body.g-newjeans .member-card.owned { border-radius: 16px !important; border: 2px solid var(--c1) !important; background: linear-gradient(145deg, #FFFFFF, #FFEBF1) !important; box-shadow: 3px 3px 0 var(--c2) !important; }
+    body.g-newjeans .card-view-content { position: relative !important; background: #FFFFFF !important; color: #1B2848 !important; border: 2.5px solid var(--c1) !important; border-radius: 20px !important; box-shadow: 6px 6px 0 var(--c2) !important; }
+    body.g-newjeans .card-view-content::after { content: "● REC" !important; position: absolute !important; top: 46px !important; right: 16px !important; z-index: 3 !important; font-size: 11px !important; font-weight: 800 !important; color: #E11D48 !important; letter-spacing: 0.08em !important; animation: newjeans-rec 1.6s infinite alternate !important; }
+    @keyframes newjeans-rec { 0% { opacity: 0.35; } 100% { opacity: 1; } }
+
+    /* 3. IVE (dreamy) */
+    body.g-ive { --c1: #C2185B; --c2: #D8B4F8; --c1-ink: #ffffff; --c2-ink: #2B1222; --bg: linear-gradient(160deg, #FFF5F8 0%, #F5EEFF 100%) !important; --ink: #2B1222 !important; --nf: 'Playfair Display', 'Noto Sans TC', serif; --ti-fill: #C2185B !important; }
+    body.g-ive .sb { background: rgba(255, 255, 255, 0.78) !important; backdrop-filter: blur(8px) !important; border: 1.5px solid color-mix(in srgb, var(--c1) 45%, #E9D5FF) !important; border-radius: 26px !important; box-shadow: 0 8px 24px rgba(194, 24, 91, 0.14) !important; color: #2B1222 !important; }
+    body.g-ive .sb-name { color: var(--c1) !important; font-style: italic !important; letter-spacing: 0.06em !important; }
+    body.g-ive .sb-faces img { border: 2px solid #FFFFFF !important; outline: 1.5px solid var(--c1) !important; border-radius: 50% !important; }
+    body.g-ive .btn-task, body.g-ive .btn-main { background: linear-gradient(135deg, #C2185B 0%, #881337 100%) !important; color: #FFFFFF !important; border: 1.5px solid #FBCFE8 !important; border-radius: 18px !important; box-shadow: 0 6px 16px rgba(194, 24, 91, 0.28) !important; }
+    body.g-ive .tag-display { border-radius: 12px !important; border: 1px solid var(--tc) !important; background: color-mix(in srgb, var(--tc) 12%, #FFFFFF) !important; color: var(--tc) !important; }
+    body.g-ive .member-card.owned { border-radius: 999px 999px 14px 14px !important; border: 1.5px solid var(--c1) !important; background: linear-gradient(180deg, #FFFFFF, #FDF2F8) !important; box-shadow: 0 4px 12px rgba(194, 24, 91, 0.15) !important; }
+    body.g-ive .card-view-content { border-radius: 140px 140px 24px 24px !important; background: linear-gradient(180deg, #FFFFFF 0%, #FCE7F3 100%) !important; color: #2B1222 !important; border: 2px solid var(--c1) !important; box-shadow: 0 12px 32px rgba(136, 19, 55, 0.22) !important; }
+
+    /* 4. MAMAMOO (sticker) */
+    body.g-mamamoo { --c1: #58B947; --c2: #E8B23A; --c1-ink: #1C1C1C; --c2-ink: #1C1C1C; --bg: #FFFDF3 !important; --ink: #1C1C1C !important; --nf: 'Righteous', 'Noto Sans TC', sans-serif; --ti-fill: #2E7D32 !important; }
+    body.g-mamamoo .sb { background: #58B947 !important; color: #1C1C1C !important; border: 3px solid #1C1C1C !important; border-radius: 14px !important; box-shadow: 5px 5px 0 #1C1C1C !important; transform: rotate(-0.6deg) !important; }
+    body.g-mamamoo .sb-name { color: #FFFDF3 !important; -webkit-text-stroke: 1.5px #1C1C1C !important; text-shadow: 3px 3px 0 #1C1C1C !important; }
+    body.g-mamamoo .sb-faces img { border: 2.5px solid #1C1C1C !important; border-radius: 10px !important; }
+    body.g-mamamoo .btn-task, body.g-mamamoo .btn-main { background: #E8B23A !important; color: #1C1C1C !important; font-weight: 800 !important; border: 3px solid #1C1C1C !important; border-radius: 14px !important; box-shadow: 0 5px 0 #1C1C1C !important; }
+    body.g-mamamoo .btn-book { background: #FFFFFF !important; color: #1C1C1C !important; border: 2.5px solid #1C1C1C !important; border-radius: 14px !important; box-shadow: 0 4px 0 #58B947 !important; }
+    body.g-mamamoo .tag-display { border-radius: 8px !important; border: 2px solid #1C1C1C !important; background: color-mix(in srgb, var(--tc) 20%, #FFFFFF) !important; color: #1C1C1C !important; box-shadow: 2px 2px 0 var(--tc) !important; }
+    body.g-mamamoo .member-card.owned { border: 2.5px solid #1C1C1C !important; background: #FFFFFF !important; box-shadow: 4px 4px 0 var(--c1) !important; transform: rotate(-1.2deg) !important; }
+    body.g-mamamoo .member-card.owned:nth-child(even) { transform: rotate(1.2deg) !important; }
+    body.g-mamamoo .card-view-content { background: #FFF8DC !important; color: #1C1C1C !important; border: 3.5px solid #1C1C1C !important; border-radius: 16px !important; box-shadow: 8px 8px 0 var(--c1) !important; }
+
+    /* === Unified Per-Group UI Component Adaptation (Panels, Secondary Buttons, Tags, Cards) === */
+    body.th .panel-box,
+    body.th .group-section,
+    body.th #book-summary {
+      background: color-mix(in srgb, var(--c2) 10%, rgba(255,255,255,0.84)) !important;
+      border: 1.5px solid color-mix(in srgb, var(--c1) 35%, rgba(15,23,42,0.12)) !important;
+      color: var(--ink) !important;
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--c1) 12%, transparent) !important;
+    }
+    body.th .btn-sec {
+      background: color-mix(in srgb, var(--c1) 12%, rgba(255,255,255,0.75)) !important;
+      border: 1.5px solid color-mix(in srgb, var(--c1) 42%, transparent) !important;
+      color: var(--ink) !important;
+    }
+    body.th .btn-singer-ex {
+      background: var(--c1) !important;
+      color: var(--c1-ink) !important;
+      border: 1px solid var(--c2) !important;
+    }
+
+    /* Dark-theme group surfaces for panels, summary, secondary buttons, and draw-card-wrap */
+    body.g-aespa .panel-box, body.g-aespa .group-section, body.g-aespa #book-summary,
+    body.g-blackpink .panel-box, body.g-blackpink .group-section, body.g-blackpink #book-summary,
+    body.g-le-sserafim .panel-box, body.g-le-sserafim .group-section, body.g-le-sserafim #book-summary,
+    body.g-g-i-dle .panel-box, body.g-g-i-dle .group-section, body.g-g-i-dle #book-summary,
+    body.g-babymonster .panel-box, body.g-babymonster .group-section, body.g-babymonster #book-summary,
+    body.g-itzy .panel-box, body.g-itzy .group-section, body.g-itzy #book-summary,
+    body.g-meovv .panel-box, body.g-meovv .group-section, body.g-meovv #book-summary,
+    body.g-exid .panel-box, body.g-exid .group-section, body.g-exid #book-summary,
+    body.g-triples .panel-box, body.g-triples .group-section, body.g-triples #book-summary,
+    body.g-kiss-of-life .panel-box, body.g-kiss-of-life .group-section, body.g-kiss-of-life #book-summary,
+    body.g-clc .panel-box, body.g-clc .group-section, body.g-clc #book-summary,
+    body.g-2ne1 .panel-box, body.g-2ne1 .group-section, body.g-2ne1 #book-summary,
+    body.g-4minute .panel-box, body.g-4minute .group-section, body.g-4minute #book-summary,
+    body.g-after-school .panel-box, body.g-after-school .group-section, body.g-after-school #book-summary,
+    body.g-miss-a .panel-box, body.g-miss-a .group-section, body.g-miss-a #book-summary,
+    body.g-h1-key .panel-box, body.g-h1-key .group-section, body.g-h1-key #book-summary,
+    body.g-a2o-lite .panel-box, body.g-a2o-lite .group-section, body.g-a2o-lite #book-summary,
+    body.g-izna .panel-box, body.g-izna .group-section, body.g-izna #book-summary {
+      background: color-mix(in srgb, var(--c1) 12%, #131622) !important;
+      border: 1.5px solid color-mix(in srgb, var(--c1) 50%, rgba(255,255,255,0.18)) !important;
+      color: var(--ink) !important;
+    }
+
+    body.g-aespa .btn-sec, body.g-blackpink .btn-sec, body.g-le-sserafim .btn-sec, body.g-g-i-dle .btn-sec,
+    body.g-babymonster .btn-sec, body.g-itzy .btn-sec, body.g-meovv .btn-sec, body.g-exid .btn-sec, body.g-triples .btn-sec,
+    body.g-kiss-of-life .btn-sec, body.g-clc .btn-sec, body.g-2ne1 .btn-sec, body.g-4minute .btn-sec,
+    body.g-after-school .btn-sec, body.g-miss-a .btn-sec, body.g-h1-key .btn-sec, body.g-a2o-lite .btn-sec, body.g-izna .btn-sec {
+      background: color-mix(in srgb, var(--c1) 18%, #161926) !important;
+      border: 1.5px solid color-mix(in srgb, var(--c2) 55%, rgba(255,255,255,0.2)) !important;
+      color: #F8FAFC !important;
+    }
+
+    /* Group-specific shape families for .panel-box, #book-summary, .btn-sec, .task-tag */
+    /* Sharp / Street / Pixel / Hard-shadow */
+    body.g-blackpink .panel-box, body.g-blackpink .btn-sec, body.g-blackpink .task-tag, body.g-blackpink #book-summary,
+    body.g-meovv .panel-box, body.g-meovv .btn-sec, body.g-meovv .task-tag, body.g-meovv #book-summary,
+    body.g-kiiikiii .panel-box, body.g-kiiikiii .btn-sec, body.g-kiiikiii .task-tag, body.g-kiiikiii #book-summary {
+      border-radius: 0 !important;
+      box-shadow: 3px 3px 0 var(--c1) !important;
+    }
+    body.g-kiiikiii .panel-box, body.g-kiiikiii .btn-sec, body.g-kiiikiii #book-summary {
+      border: 2px solid #1F2937 !important;
+      box-shadow: 4px 4px 0 #2BC4C4 !important;
+    }
+    body.g-2ne1 .panel-box, body.g-2ne1 .btn-sec, body.g-2ne1 .task-tag, body.g-2ne1 #book-summary,
+    body.g-itzy .panel-box, body.g-itzy .btn-sec, body.g-itzy .task-tag, body.g-itzy #book-summary,
+    body.g-h1-key .panel-box, body.g-h1-key .btn-sec, body.g-h1-key .task-tag, body.g-h1-key #book-summary {
+      border-radius: 4px !important;
+      box-shadow: 3px 3px 0 var(--c2) !important;
+    }
+
+    /* Architectural / Chamfered / Sci-fi */
+    body.g-aespa .panel-box, body.g-aespa #book-summary, body.g-aespa .btn-sec {
+      border-radius: 4px !important;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px) !important;
+    }
+    body.g-le-sserafim .panel-box, body.g-le-sserafim .btn-sec, body.g-le-sserafim .task-tag, body.g-le-sserafim #book-summary,
+    body.g-a2o-lite .panel-box, body.g-a2o-lite .btn-sec, body.g-a2o-lite .task-tag, body.g-a2o-lite #book-summary {
+      border-radius: 6px !important;
+    }
+
+    /* Dashed / Sticker / Cassette */
+    body.g-newjeans .panel-box, body.g-newjeans #book-summary,
+    body.g-bestie .panel-box, body.g-bestie #book-summary {
+      border-style: dashed !important;
+      border-width: 2px !important;
+      border-radius: 18px !important;
+    }
+    body.g-mamamoo .panel-box, body.g-mamamoo .btn-sec, body.g-mamamoo #book-summary {
+      border: 2.5px solid #1C1C1C !important;
+      box-shadow: 3px 3px 0 #1C1C1C !important;
+      border-radius: 12px !important;
+    }
+
+    /* Pill / Bubbly / Dreamy */
+    body.g-twice .btn-sec, body.g-twice .task-tag,
+    body.g-illit .btn-sec, body.g-illit .task-tag,
+    body.g-stayc .btn-sec, body.g-stayc .task-tag,
+    body.g-sistar .btn-sec, body.g-sistar .task-tag,
+    body.g-i-o-i .btn-sec, body.g-i-o-i .task-tag,
+    body.g-fromis-9 .btn-sec, body.g-fromis-9 .task-tag {
+      border-radius: 999px !important;
+    }
+
+    /* Draw-card-wrap unified dark/light theming for all 42 groups */
+    body.th .draw-card-wrap {
+      position: relative !important;
+      background: color-mix(in srgb, var(--c2) 14%, #FFFFFF) !important;
+      border: 2.5px solid var(--c1) !important;
+      color: var(--ink) !important;
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--c1) 22%, transparent) !important;
+    }
+    body.g-aespa .draw-card-wrap, body.g-blackpink .draw-card-wrap, body.g-le-sserafim .draw-card-wrap,
+    body.g-g-i-dle .draw-card-wrap, body.g-babymonster .draw-card-wrap, body.g-itzy .draw-card-wrap, body.g-meovv .draw-card-wrap,
+    body.g-exid .draw-card-wrap, body.g-triples .draw-card-wrap, body.g-kiss-of-life .draw-card-wrap,
+    body.g-clc .draw-card-wrap, body.g-2ne1 .draw-card-wrap, body.g-4minute .draw-card-wrap,
+    body.g-after-school .draw-card-wrap, body.g-miss-a .draw-card-wrap, body.g-h1-key .draw-card-wrap,
+    body.g-a2o-lite .draw-card-wrap {
+      background: color-mix(in srgb, var(--c1) 14%, #131622) !important;
+      border: 2.5px solid var(--c2) !important;
+      color: #F8FAFC !important;
+    }
+
+    /* Subtle group icon watermark in corner of each member card */
+    .member-card.owned { position: relative !important; }
+    .card-corner-ico {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 13px;
+      height: 13px;
+      opacity: 0.72;
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+
+    /* === 1-3: Holo Modal Meta, Themed Toast, Themed NEW CARD Badge === */
+    .card-view-content { position: relative !important; overflow: hidden !important; }
+    .card-view-content::before {
+      content: "" !important;
+      position: absolute !important;
+      inset: -40% !important;
+      background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.22) 50%, transparent 58%) !important;
+      animation: card-holo-sweep 4.2s infinite ease-in-out !important;
+      pointer-events: none !important;
+      z-index: 1 !important;
+    }
+    @keyframes card-holo-sweep {
+      0% { transform: translateX(-55%); }
+      50%, 100% { transform: translateX(55%); }
+    }
+    .modal-card-meta {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+    .modal-card-no {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--c1) 18%, transparent);
+      border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent);
+    }
+    .modal-card-ico {
+      display: inline-flex;
+      width: 22px;
+      height: 22px;
+    }
+    body.th .toast {
+      background: var(--c1) !important;
+      color: var(--c1-ink) !important;
+      border: 2px solid var(--c2) !important;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35) !important;
+    }
+    body.th .draw-card-wrap.is-new::before {
+      background: var(--c2) !important;
+      color: var(--c2-ink) !important;
+      border: 1.5px solid var(--c1) !important;
+    }
+    body.g-kiiikiii .toast, body.g-kiiikiii .draw-card-wrap.is-new::before,
+    body.g-blackpink .toast, body.g-blackpink .draw-card-wrap.is-new::before,
+    body.g-meovv .toast, body.g-meovv .draw-card-wrap.is-new::before,
+    body.g-2ne1 .toast, body.g-2ne1 .draw-card-wrap.is-new::before,
+    body.g-h1-key .toast, body.g-h1-key .draw-card-wrap.is-new::before {
+      border-radius: 0 !important;
+    }
+
+
+    /* === Clickable Home Member Avatars === */
+    .sb-faces img {
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .sb-faces img:hover {
+      transform: translateY(-2px) scale(1.12);
+    }
+    .sb-faces img:active {
+      transform: scale(0.96);
+    }
+
+    /* === Bespoke Singer Roster Outer Frame per Group === */
+    body.th .home-singer-section {
+      position: relative !important;
+      border-top: 4px solid var(--c1) !important;
+    }
+    body.th .home-singer-section h4 {
+      padding-bottom: 7px;
+      border-bottom: 1px dashed color-mix(in srgb, var(--c1) 38%, transparent);
+    }
+    /* Sci-fi / HUD / Neon Glass */
+    body.g-aespa .home-singer-section, body.g-a2o-lite .home-singer-section,
+    body.g-izna .home-singer-section, body.g-triples .home-singer-section {
+      border: 1.5px solid var(--c2) !important;
+      border-top: 4px solid var(--c2) !important;
+      box-shadow: inset 0 0 14px color-mix(in srgb, var(--c1) 22%, transparent), 0 0 14px color-mix(in srgb, var(--c2) 20%, transparent) !important;
+    }
+    /* Punk / Street / Hard Offset Shadow */
+    body.g-blackpink .home-singer-section, body.g-meovv .home-singer-section,
+    body.g-2ne1 .home-singer-section, body.g-itzy .home-singer-section,
+    body.g-h1-key .home-singer-section, body.g-babymonster .home-singer-section {
+      border-radius: 2px !important;
+      border: 2px solid var(--c1) !important;
+      box-shadow: 4px 4px 0 var(--c2) !important;
+    }
+    /* 8-bit Pixel Double-Step Frame */
+    body.g-kiiikiii .home-singer-section {
+      border-radius: 0 !important;
+      border: 3px solid #1F2937 !important;
+      box-shadow: 4px 4px 0 #FF8FC7, 8px 8px 0 #2BC4C4 !important;
+    }
+    /* Stitched Dashed Diary / Envelope */
+    body.g-newjeans .home-singer-section, body.g-bestie .home-singer-section,
+    body.g-apink .home-singer-section {
+      border: 2px dashed var(--c1) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 4px 0 var(--c2) !important;
+    }
+    /* Comic / Sticker / Keycap Bold Ink */
+    body.g-mamamoo .home-singer-section, body.g-qwer .home-singer-section,
+    body.g-nmixx .home-singer-section {
+      border: 2.5px solid #1C1C1C !important;
+      border-top: 6px solid var(--c1) !important;
+      border-radius: 14px !important;
+      box-shadow: 4px 4px 0 var(--c2) !important;
+    }
+    /* Luxury / Royal / Velvet Double-Line Frame */
+    body.g-ive .home-singer-section, body.g-girls-generation .home-singer-section,
+    body.g-t-ara .home-singer-section, body.g-aoa .home-singer-section,
+    body.g-miss-a .home-singer-section, body.g-clc .home-singer-section,
+    body.g-kiss-of-life .home-singer-section, body.g-after-school .home-singer-section,
+    body.g-red-velvet .home-singer-section {
+      border: 2px solid var(--c1) !important;
+      outline: 1.5px solid var(--c2) !important;
+      outline-offset: -5px !important;
+      border-radius: 14px !important;
+    }
+    /* Architectural / Cassette / Equalizer Thick Left Rail */
+    body.g-le-sserafim .home-singer-section, body.g-4minute .home-singer-section,
+    body.g-f-x .home-singer-section, body.g-exid .home-singer-section {
+      border-top: 1.5px solid var(--c2) !important;
+      border-left: 7px solid var(--c1) !important;
+      border-radius: 6px !important;
+    }
+    /* Dreamy / Bubbly / Pastel Glow */
+    body.g-twice .home-singer-section, body.g-illit .home-singer-section,
+    body.g-stayc .home-singer-section, body.g-sistar .home-singer-section,
+    body.g-i-o-i .home-singer-section, body.g-fromis-9 .home-singer-section,
+    body.g-fifty-fifty .home-singer-section, body.g-hearts2hearts .home-singer-section,
+    body.g-iz-one .home-singer-section, body.g-gfriend .home-singer-section,
+    body.g-rescene .home-singer-section, body.g-kara .home-singer-section,
+    body.g-g-i-dle .home-singer-section {
+      border: 2px solid var(--c1) !important;
+      border-radius: 22px !important;
+      box-shadow: 0 5px 16px color-mix(in srgb, var(--c1) 20%, transparent) !important;
+    }
+
+
+    /* === Bespoke Individual Singer Tag (.tag-display) Frames per Group (3-color var(--tc) preserved) === */
+    /* Sci-fi / HUD Chamfered Chip */
+    body.g-aespa .tag-display, body.g-a2o-lite .tag-display,
+    body.g-izna .tag-display, body.g-triples .tag-display {
+      border-radius: 2px !important;
+      clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px) !important;
+      box-shadow: inset 0 0 8px color-mix(in srgb, var(--tc) 24%, transparent) !important;
+      padding: 4px 10px !important;
+    }
+    /* Punk / Street Sharp Hard-Shadow Tag */
+    body.g-blackpink .tag-display, body.g-meovv .tag-display,
+    body.g-2ne1 .tag-display, body.g-itzy .tag-display,
+    body.g-h1-key .tag-display, body.g-babymonster .tag-display {
+      border-radius: 0 !important;
+      border-width: 1.5px !important;
+      box-shadow: 2px 2px 0 var(--tc) !important;
+    }
+    /* 8-bit Pixel Tag */
+    body.g-kiiikiii .tag-display {
+      border-radius: 0 !important;
+      border: 2px solid var(--tc) !important;
+      box-shadow: 2px 2px 0 #1F2937 !important;
+    }
+    /* Stitched Dashed Pill Tag */
+    body.g-newjeans .tag-display, body.g-bestie .tag-display, body.g-apink .tag-display {
+      border-style: dashed !important;
+      border-width: 1.8px !important;
+      border-radius: 999px !important;
+    }
+    /* Comic / Sticker Bold Ink Tag */
+    body.g-mamamoo .tag-display, body.g-qwer .tag-display, body.g-nmixx .tag-display {
+      border: 2px solid #1C1C1C !important;
+      box-shadow: 2px 2px 0 var(--tc) !important;
+      border-radius: 8px !important;
+    }
+    /* Luxury / Royal Double-Line Tag */
+    body.g-ive .tag-display, body.g-girls-generation .tag-display,
+    body.g-t-ara .tag-display, body.g-aoa .tag-display,
+    body.g-miss-a .tag-display, body.g-clc .tag-display,
+    body.g-kiss-of-life .tag-display, body.g-after-school .tag-display,
+    body.g-red-velvet .tag-display {
+      border-radius: 10px !important;
+      outline: 1px solid color-mix(in srgb, var(--tc) 48%, transparent) !important;
+      outline-offset: -3px !important;
+      padding: 5px 11px !important;
+    }
+    /* Architectural / Cassette Left-Bar Index Tag */
+    body.g-le-sserafim .tag-display, body.g-4minute .tag-display,
+    body.g-f-x .tag-display, body.g-exid .tag-display {
+      border-radius: 4px !important;
+      border-left-width: 5px !important;
+    }
+    /* Dreamy / Bubbly Glossy Pill Tag */
+    body.g-twice .tag-display, body.g-illit .tag-display,
+    body.g-stayc .tag-display, body.g-sistar .tag-display,
+    body.g-i-o-i .tag-display, body.g-fromis-9 .tag-display,
+    body.g-fifty-fifty .tag-display, body.g-hearts2hearts .tag-display,
+    body.g-iz-one .tag-display, body.g-gfriend .tag-display,
+    body.g-rescene .tag-display, body.g-kara .tag-display,
+    body.g-g-i-dle .tag-display {
+      border-radius: 999px !important;
+      box-shadow: 0 2px 6px color-mix(in srgb, var(--tc) 22%, transparent) !important;
+      padding: 4px 11px !important;
+    }
+
+    /* === Fix IVE & RESCENE Arch Modal Top Clipping === */
+    body.g-ive .card-view-content {
+      padding-top: 32px !important;
+    }
+    body.g-ive .modal-card-meta {
+      justify-content: center !important;
+      gap: 10px !important;
+      margin-bottom: 12px !important;
+    }
+    body.g-rescene .modal-card-meta {
+      padding: 0 14px !important;
+    }
+
+    /* === tripleS Compact 24-Member Home Avatar Grid === */
+    body.g-triples .sb-faces {
+      gap: 4px !important;
+    }
+    body.g-triples .sb-faces img {
+      width: 28px !important;
+      height: 28px !important;
+    }
+
+
+    /* === Deep Audit Fixes: Arch/Corner Clipping & WCAG Contrast === */
+    /* IVE arched member-card: center the corner icon cleanly at the top of the arch */
+    body.g-ive .member-card.owned { padding-top: 22px !important; }
+    body.g-ive .member-card.owned .card-corner-ico {
+      top: 6px !important;
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) !important;
+    }
+    /* Rounded member cards: inset corner icon slightly so it never touches the curved border */
+    body.g-stayc .member-card.owned .card-corner-ico,
+    body.g-sistar .member-card.owned .card-corner-ico,
+    body.g-twice .member-card.owned .card-corner-ico,
+    body.g-i-o-i .member-card.owned .card-corner-ico,
+    body.g-rescene .member-card.owned .card-corner-ico {
+      top: 8px !important;
+      right: 10px !important;
+    }
+    /* Rounded card modals: extra horizontal breathing room for meta bar */
+    body.g-stayc .modal-card-meta, body.g-sistar .modal-card-meta,
+    body.g-twice .modal-card-meta, body.g-i-o-i .modal-card-meta,
+    body.g-illit .modal-card-meta, body.g-gfriend .modal-card-meta {
+      padding: 0 8px !important;
+    }
+
+    /* High-contrast WCAG >= 4.5:1 refinements for pastel buttons, banners & badges */
+    body.g-twice { --c1-ink: #1F0814 !important; }
+    body.g-twice .btn-task, body.g-twice .btn-main { background: #C2185B !important; color: #FFFFFF !important; }
+
+    body.g-itzy { --c1-ink: #14050D !important; }
+    body.g-itzy .btn-task, body.g-itzy .btn-main { background: #C81068 !important; color: #FFFFFF !important; }
+
+    body.g-triples { --c1-ink: #071A33 !important; --c2-ink: #240716 !important; }
+    body.g-triples .btn-task, body.g-triples .btn-main { background: #0E63C9 !important; color: #FFFFFF !important; }
+
+    body.g-fromis-9 { --c1-ink: #042F21 !important; }
+    body.g-fromis-9 .btn-task, body.g-fromis-9 .btn-main { background: #047857 !important; color: #FFFFFF !important; }
+
+    body.g-fifty-fifty { --c1-ink: #2B0818 !important; --c2-ink: #1C1033 !important; }
+    body.g-fifty-fifty .btn-task, body.g-fifty-fifty .btn-main { background: #BE2E68 !important; color: #FFFFFF !important; }
+    body.g-fifty-fifty .btn-book { background: #6A46A8 !important; color: #FFFFFF !important; }
+    body.g-fifty-fifty .sb-label { color: #FFFFFF !important; }
+
+    body.g-stayc { --c1-ink: #2B0818 !important; --c2-ink: #1A0F3B !important; }
+    body.g-stayc .sb { background: linear-gradient(135deg, #C91D70 0%, #6D46C9 100%) !important; }
+    body.g-stayc .sb-label { color: #FFFFFF !important; }
+    body.g-stayc .btn-task, body.g-stayc .btn-main { background: #C91D70 !important; color: #FFFFFF !important; }
+    body.g-stayc .btn-book { background: #5B35C9 !important; color: #FFFFFF !important; }
+
+    body.g-apink { --c1-ink: #2B0614 !important; }
+    body.g-apink .sb { background: #C91E63 !important; color: #FFFFFF !important; }
+    body.g-apink .sb-label { color: #FFFFFF !important; }
+    body.g-apink .btn-task, body.g-apink .btn-main { background: #C91E63 !important; color: #FFFFFF !important; }
+
+    body.g-2ne1 { --c1-ink: #1C0310 !important; }
+    body.g-2ne1 .btn-task, body.g-2ne1 .btn-main { background: #C80D68 !important; color: #FFFFFF !important; }
+
+    body.g-4minute { --c1-ink: #190B29 !important; }
+    body.g-4minute .btn-task, body.g-4minute .btn-main { background: #6D3EA3 !important; color: #FFFFFF !important; }
+
+    body.g-i-o-i { --c1-ink: #2E0819 !important; }
+    body.g-i-o-i .sb { background: linear-gradient(135deg, #C72B6F 0%, #0E7490 100%) !important; }
+    body.g-i-o-i .sb-label { color: #FFFFFF !important; }
+    body.g-i-o-i .btn-task, body.g-i-o-i .btn-main { background: #C72B6F !important; color: #FFFFFF !important; }
+
+    body.g-f-x { --c1-ink: #FFFFFF !important; }
+    body.g-f-x .sb { background: #4B5B99 !important; color: #FFFFFF !important; }
+    body.g-f-x .sb-label { color: #FFFFFF !important; }
+
+    body.g-kara { --c1-ink: #2D0E04 !important; }
+    body.g-kara .sb { background: linear-gradient(135deg, #BD452C 0%, #C25E35 100%) !important; }
+    body.g-kara .sb-label { color: #FFFFFF !important; }
+
+    body.g-t-ara { --c1-ink: #1C1402 !important; }
+    body.g-t-ara .btn-task, body.g-t-ara .btn-main { background: #8A6810 !important; color: #FFFFFF !important; }
+
+    body.g-rescene { --c1-ink: #2B0F1A !important; }
+    body.g-rescene .sb { background: linear-gradient(135deg, #A84A6D 0%, #735A9E 100%) !important; }
+    body.g-rescene .sb-label { color: #FFFFFF !important; }
+    body.g-rescene .btn-task, body.g-rescene .btn-main { background: #A43E63 !important; color: #FFFFFF !important; }
+
+    body.g-h1-key .btn-task, body.g-h1-key .btn-main { background: #C81E38 !important; color: #FFFFFF !important; }
+
+    body.g-hearts2hearts { --c1-ink: #072238 !important; }
+    body.g-hearts2hearts .sb { background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%) !important; color: #FFFFFF !important; }
+    body.g-hearts2hearts .sb-label { color: #FEF08A !important; }
+    body.g-hearts2hearts .btn-task, body.g-hearts2hearts .btn-main { background: #0369A1 !important; color: #FFFFFF !important; }
+
+    body.g-bestie { --c1-ink: #2E0819 !important; }
+    body.g-bestie .sb { background: #C9226E !important; color: #FFFFFF !important; }
+    body.g-bestie .sb-label { color: #FFFFFF !important; }
+    body.g-bestie .btn-task, body.g-bestie .btn-main { background: #C9226E !important; color: #FFFFFF !important; }
+
+    body.g-gfriend { --c1-ink: #04252B !important; }
+    body.g-gfriend .btn-task, body.g-gfriend .btn-main { background: #007382 !important; color: #FFFFFF !important; }
+
+    body.g-izna { --c1-ink: #120E29 !important; }
+    body.g-g-i-dle { --c1-ink: #FFFFFF !important; --c2-ink: #FFFFFF !important; }
+    body.g-iz-one .sb { background: linear-gradient(135deg, #BE255C 0%, #9333EA 100%) !important; }

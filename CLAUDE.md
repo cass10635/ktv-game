@@ -51,6 +51,12 @@
   - 2026-12-10：擁有者要請別的 AI 設計各團風格，寫了給 AI 的設計說明 `tools/group-theme/DESIGN-BRIEF.md`（遊戲背景、可改的選擇器、8 種版型、限制、交回格式、42 團現況表）。交回的「風格包」= JSON 設定（同 `themes-data.js` 欄位）＋選填的新圖示 SVG、團名字樣 SVG、專屬 CSS（以 `body.g-<代號>` 開頭）。`theme-engine.js` 已會加 `g-<代號>` class；SVG 裡的 `{c1}`／`{c2}` 色彩代換、團名字樣 SVG 還沒接，收到第一份風格包時再做。改了版型、選擇器或欄位，要同步改這份說明。擁有者要求說明裡不提版權、授權（2026-12-10），之後改這份說明不要加回去；LOGO、字型的風險擁有者已經知道。
   - 2026-12-11：別的 AI 交回 43 團風格包（共用資料夾 `kpop_ktv_43_themes_pack.zip`，含 izna），原檔放 `tools/group-theme/pack43/original/`。它沒照 DESIGN-BRIEF 的 8 種版型，是每團一整套 CSS，所以接法是：`pack43/convert.py` 轉成 `themes-data.js`（base 一律 `pack`＝不套共用版型）、`themes-43.css`（沒加範圍的選擇器補 `body.th`、`.panel-box` 換成遊戲的區塊）、`icons.js`、`logos.js`；接進遊戲才出現的問題修在 `pack43/fixes.css`（convert.py 不會蓋掉）。convert.py 也替每團算對比夠的強調色 `hl`、按鈕底色 `c1s`、淺／深底（`bg-light`／`bg-dark`），`theme-engine.js` 會套。預覽見上面「本機預覽」，網址加 `&audit=1` 跑文字對比檢查（結果寫在 body 的 `data-audit`）。43 團截圖在外觀風格白板 e197～e291，字樣模式在最下面。字樣品質落差大（4minute、FIFTY FIFTY、Girls' Generation、MAMAMOO、Hearts2Hearts、(G)I-DLE 等約 10 團看不出或畫錯），建議預設用文字、好的再開。風格包裡的成員名單是舊的，沒用到。2026-12-11 已做進 `index.html`（見「決定與待辦」2026-12-11 正式上線那條）。擁有者要請那個 AI 修改：問題和我們的修正寫成 `pack43/FEEDBACK-20261211.md`（同一份放共用資料夾 `K-Pop蒐集戰_風格包修改清單_20261211.md`），請它保持檔案格式、JSON 可選填 `hl`、`c1s`（convert.py 有給就照用）、字樣可用 `{{c1}}`／`{{c2}}`（theme-engine.js 會換）。新版交回後：放進 `original/`、跑 convert.py、重拍截圖，對照清單檢查。2026-12-11 15:00 第二版交回、已換上：CSS 格式、`hl`／`c1s`、IVE 拱門照片、MEOVV 稱號外框、NewJeans REC 都改好（fixes.css 拿掉 NewJeans 那條）；字樣只重畫 Hearts2Hearts、i-dle（README 說 4minute、TWICE 也改了，但檔案沒變），其他 7 團沒動；i-dle 的 `display` 是 `i-dle*`，擁有者決定遊戲裡全部用 `i-dle*`。4minute、TWICE 字樣模式在 fixes.css 把字樣框加高到 92px（頭貼不縮小）。其他 7 團字樣（FIFTY FIFTY、Girls' Generation、MAMAMOO、NMIXX、LE SSERAFIM、KISS OF LIFE、NewJeans）擁有者覺得有特色、看得懂，不改（2026-12-11）。截圖在外觀風格白板 e292～e300。
 
+- 團體風格上線後還沒做（2026-12-11，擁有者說下次再做）：
+  - 用手機實際玩一次：換上風格會不會卡、耗電（飄動小圖案、每 0.3 秒檢查字樣大小），字型會不會先閃成別的字，集滿時解鎖視窗有沒有跳出來。
+  - i-dle* 等另一個 AI 重新設計，交回後放進 `pack43/original/`、跑 convert.py、build-theme.py、重拍截圖。
+  - 診斷視窗（`diag-modal`）在風格底下沒截圖檢查。
+  - `DESIGN-BRIEF.md` 還寫 42 團、沒有 izna，要再請 AI 做新團前先更新。
+  - 早期草稿（`group-colors.json`、`theme-group-draft.css`、`samples-4groups.*`、8 種版型的 `themes.css`／`themes-data.js` 舊版）遊戲沒用到，刪不刪等擁有者決定。（注意 `themes.css` 還被 build-theme.py 打包進去，刪前先確認。）
 - 抽題權重試用中：擁有者玩過之後看哪種題目太多或太少再調（`LYRIC_WEIGHT`、`taskWeight` 的 10／20 門檻、`RECENT_TASK_COUNT`）。
 - 歌詞核對：擁有者用共用資料夾的清單問 Gemini，結果放共用資料夾，Claude 照著改。清單裡 10 句（Gemini 修正過的）是舊的，要新版再產生。
 - 先放著（擁有者 2026-12-08 決定）：身分只靠暱稱＋房號，資料庫規則讓任何匿名登入者都能寫任何玩家。要改 Firebase 規則和登入方式。

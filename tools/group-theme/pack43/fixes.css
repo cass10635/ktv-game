@@ -22,3 +22,6 @@ body.b-pack.bg-light #sync-status { filter: brightness(.6); }
 body.b-pack .fan-badge, body.th.b-pack .btn-singer-ex { background: var(--c1s, var(--c1)) !important; }
 /* 重複卡片小標：遊戲預設是金色半透明底，改成跟字同色系 */
 body.b-pack .dupe-chip { background: color-mix(in srgb, var(--hl, var(--c1)) 12%, transparent) !important; border-color: var(--hl, var(--c1)) !important; }
+/* 字樣比較方的團（被 46px 高度卡住顯得小）：框加高讓字樣等比例放大，頭貼縮小，下面自動往下移 */
+body.g-4minute.after-mode .sb-name svg, body.g-twice.after-mode .sb-name svg { width: 100%; max-width: 300px; height: 92px; }
+body.g-4minute.after-mode .sb-faces img, body.g-twice.after-mode .sb-faces img { width: 30px; height: 30px; }

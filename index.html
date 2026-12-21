@@ -8,7 +8,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.16.0/firebase-database-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.16.0/firebase-auth-compat.js"></script>
     <!-- 團體專屬風格（tools/group-theme/build-theme.py 產生） -->
-    <script src="theme/theme.js?v=babd1fad" defer></script>
+    <script src="theme/theme.js?v=ca49eb52" defer></script>
     <style>
         :root { 
             --bg-dark: #121212;
@@ -274,6 +274,9 @@
         }
         .used-tag:hover { background: rgba(255, 215, 0, 0.28); }
         .collect-preview { font-size: 13px; margin-top: 10px; font-weight: bold; }
+        .collect-rule { color: #ccc; line-height: 1.7; }
+        .collect-empty { font-size: 12px; color: #666; }
+        .collect-preview.empty { color: #888; }
         /* 我的風格（集滿一團解鎖那團的專屬風格）：視窗固定用預設的深色，不跟著風格變 */
         #total-groups-completed { cursor: pointer; }
         #theme-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; z-index: 800; overflow-y: auto; padding: 20px 14px; box-sizing: border-box; }
@@ -290,6 +293,9 @@
         .tm-item.cur .tm-act { background: #ffd700; color: #222; }
         .tm-hero { height: 120px; border-radius: 12px; margin: 4px 0 14px; display: flex; align-items: flex-end; padding: 12px; box-sizing: border-box; font-weight: 900; font-size: 22px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.5); }
         .tm-note { font-size: 12px; color: #888; text-align: center; margin-top: 10px; }
+        .tm-top { position: sticky; top: -20px; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #181818; margin: -16px -16px 4px; padding: 12px 16px; border-radius: 14px 14px 0 0; border-bottom: 1px solid #2a2a2a; }
+        .tm-top .tm-title { margin: 0; }
+        .tm-back { width: auto; margin: 0; padding: 7px 14px; font-size: 13px; white-space: nowrap; }
         /* 蒐集冊集滿的團名旁「換上風格」 */
         .gt-btn { margin-left: 8px; font: 800 11px 'Noto Sans TC', sans-serif; letter-spacing: 0; text-transform: none; padding: 2px 9px; border-radius: 999px;
                   border: 1px solid var(--hl, var(--accent)); background: transparent; color: var(--hl, var(--accent)); vertical-align: 3px; cursor: pointer; width: auto; }
@@ -374,6 +380,7 @@
         </div>
     </div>
     <button id="btn-task-success" class="btn-main" onclick="goToSettlement()">✅ 挑戰成功 (前往登錄)</button>
+    <button id="btn-reroll-part" class="btn-sec" style="display:none;" onclick="rerollPart()"></button>
     <button class="btn-sec" onclick="rerollTask()">🎲 消耗1位隨機歌手重抽</button>
     <button class="btn-sec" style="border-color:var(--highlight); color:var(--highlight);" onclick="keepAndHome()">🏠 回主畫面（保留題目）</button>
     <button class="btn-sec" onclick="abandonTask()">🚫 放棄返回（題目作廢）</button>
@@ -1501,7 +1508,7 @@ function renderTaskPage() {
         info.innerHTML = "";
 
         const rule = document.createElement('div');
-        rule.style.cssText = "color:#ccc; line-height:1.7;";
+        rule.className = "collect-rule";
         rule.textContent = `規則：由你自己決定要用哪一個${meta.label}。累積不同的${meta.label}每 ${step} 個，就多給 1 張卡片；如果用的是以前用過的${meta.label}，這次只給 1 張。`;
         info.appendChild(rule);
 
@@ -1514,7 +1521,7 @@ function renderTaskPage() {
         wrap.className = "collect-used";
         if(used.length === 0) {
             const empty = document.createElement('span');
-            empty.style.cssText = "font-size:12px; color:#666;";
+            empty.className = "collect-empty";
             empty.textContent = `還沒有使用過任何${meta.label}，這次不管用哪個都算新的`;
             wrap.appendChild(empty);
         } else {
@@ -1532,6 +1539,53 @@ function renderTaskPage() {
         info.innerHTML = "";
     }
     renderLyricAnswer();
+    renderRerollPart();
+}
+
+// ===== 小重骰：題目不變，只換注音或歌詞（跟整題重抽一樣消耗 1 位隨機歌手） =====
+// 累積型（數字／動物／姓氏／顏色／植物）沒有隨機的部分，不提供（擁有者 2026-12-21 決定）
+function rerollPartKind() {
+    if(!currentTask) return null;
+    if(currentTask.type === "zy") return "zy";
+    if(currentTask.type === "lyric") return "lyric";
+    return null;
+}
+
+function renderRerollPart() {
+    const btn = document.getElementById('btn-reroll-part');
+    const kind = rerollPartKind();
+    btn.style.display = kind ? 'block' : 'none';
+    if(kind === "zy") btn.textContent = "🔤 消耗1位隨機歌手，只換注音";
+    if(kind === "lyric") btn.textContent = "📝 消耗1位隨機歌手，只換一句歌詞";
+}
+
+// 消耗 1 位隨機歌手；沒有歌手就回傳 false
+function spendRandomSinger() {
+    const all = [...(singers.m||[]), ...(singers.f||[]), ...(singers.g||[])];
+    if(all.length < 1) { alert("沒有歌手可以消耗"); return false; }
+    const target = all[Math.floor(Math.random() * all.length)];
+    removeSingerOnce(target);
+    return target;
+}
+
+function rerollPart() {
+    const kind = rerollPartKind();
+    if(!kind) return;
+    const target = spendRandomSinger();
+    if(!target) return;
+    if(kind === "zy") {
+        const pool = VALID_ZHUYIN.filter(z => z !== currentTask.extra);
+        currentTask.extra = pool[Math.floor(Math.random() * pool.length)];
+    } else {
+        const pick = pickLyric();
+        currentTask.extra = `\n"${pick.line}"`;
+        currentTask.ans = pick.song;
+        currentTask.ok = null;
+    }
+    persistTask();
+    syncData();   // 歌手少了 1 位、抽過的歌詞句子，存到本機和雲端
+    showToast(`消耗了 1 次 ${target}`);
+    renderTaskPage();
 }
 
 // ===== 歌詞猜謎：要先輸入正確歌名，才能按「挑戰成功」 =====
@@ -1641,11 +1695,8 @@ function persistTask() {
 }
 
 function rerollTask() {
-    const all = [...(singers.m||[]), ...(singers.f||[]), ...(singers.g||[])];
-    if(all.length < 1) return alert("沒有歌手可以消耗");
-
-    const target = all[Math.floor(Math.random() * all.length)];
-    removeSingerOnce(target);
+    const target = spendRandomSinger();
+    if(!target) return;
 
     syncData();
     showToast(`消耗了 1 次 ${target}`);
@@ -1763,7 +1814,7 @@ function renderCollectBox() {
     wrap.className = "collect-used";
     if(used.length === 0) {
         const empty = document.createElement('span');
-        empty.style.cssText = "font-size:12px; color:#666;";
+        empty.className = "collect-empty";
         empty.textContent = `尚無紀錄`;
         wrap.appendChild(empty);
     } else {
@@ -1796,10 +1847,12 @@ function updateCollectPreview() {
     const val = input.value;
 
     if(!normCollect(val)) {
-        preview.style.color = "#888";
+        preview.style.color = "";
+        preview.classList.add('empty');
         preview.textContent = `尚未輸入${meta.label}`;
         return;
     }
+    preview.classList.remove('empty');
     const reward = calcCollectReward(ck, val);
     if(collectHasValue(ck, val)) {
         preview.style.color = "var(--gold)";
@@ -2405,6 +2458,16 @@ function checkNewUnlocks() {
     if (fresh.length) openThemeModal(fresh[fresh.length - 1]);
 }
 function closeThemeModal() { document.getElementById('theme-modal').style.display = 'none'; }
+// 「返回主畫面」：在挑戰、結算頁打開的就回原本那頁（不打斷作答），其他頁回主畫面
+function themeModalBack() {
+    closeThemeModal();
+    const onTask = ['page-challenge', 'page-settle'].some(id => document.getElementById(id).classList.contains('active'));
+    if (!onTask) showPage('page-home');
+}
+function themeBackLabel() {
+    const onTask = ['page-challenge', 'page-settle'].some(id => document.getElementById(id).classList.contains('active'));
+    return onTask ? '← 返回題目' : '← 返回主畫面';
+}
 // unlocked：剛集滿的團（跳「解鎖」畫面）；沒給就是「我的風格」清單
 function openThemeModal(unlocked) {
     if (!themeReady()) return showToast('風格還在載入，請稍後再試');
@@ -2426,7 +2489,10 @@ function openThemeModal(unlocked) {
         const groups = Object.keys(GIRL_GROUPS).filter(hasTheme);
         const owned = g => GIRL_GROUPS[g].filter(m => collection[getSafeKey(g, m)]).length;
         const open = groups.filter(isGroupComplete);
-        box.append(el('div', 'tm-title', '我的風格'),
+        const top = el('div', 'tm-top');
+        const back = el('button', 'btn-sec tm-back', themeBackLabel()); back.onclick = themeModalBack;
+        top.append(el('div', 'tm-title', '我的風格'), back);
+        box.append(top,
                    el('div', 'tm-sub', `集滿一團就能換上那團的專屬風格（已解鎖 ${open.length} / ${groups.length}）。選的風格只存在這台裝置。`));
         const item = (name, meta, bg, act, cls, onClick) => {
             const it = el('div', 'tm-item' + (cls ? ' ' + cls : ''));
@@ -2449,7 +2515,7 @@ function openThemeModal(unlocked) {
             const n = GIRL_GROUPS[g].length, k = owned(g);
             item(groupLabel(g), `還差 ${n - k} 張（${k} / ${n}）`, sw(GROUP_THEMES[g]), '未解鎖', 'locked', null);
         });
-        const close = el('button', 'btn-sec', '關閉'); close.onclick = closeThemeModal;
+        const close = el('button', 'btn-sec', themeBackLabel()); close.onclick = themeModalBack;
         box.appendChild(close);
     }
     document.getElementById('theme-modal').style.display = 'block';

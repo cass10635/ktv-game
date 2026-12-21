@@ -43,7 +43,9 @@
     document.body.dataset.check = JSON.stringify({ shown: m.style.display, title: m.querySelector('.tm-title')?.textContent });
   }
   if (view === 'book') { showPage('page-book'); renderCollection(); if (gt) toTop(); }
-  if (view === 'task') { startTask(true); }
+  // &task=<題目文字的一部分>：指定要抽哪一題（例 task=植物、task=歌詞、task=1-2）
+  if (view === 'task') { const want = q.get('task'); if (want) { const t = TASKS.find(x => x.t.includes(want)); if (t) pickTask = () => t; } startTask(true); }
+  if (view === 'settle' && q.get('task')) { const t = TASKS.find(x => x.t.includes(q.get('task'))); if (t) currentTask = { t: t.t, n: t.n, type: t.type || null, extra: '', st: t.st || null, ck: t.ck || null, ans: null, ok: null }; }
   if (view === 'settle') { showPage('page-settle'); renderCollectBox(); document.getElementById('singer-input-container').innerHTML = ''; addSingerInputRow(); }
   if (view === 'card') { showPage('page-book'); renderCollection(); if (gt && GIRL_GROUPS[gt]) { toTop(); openCardView(gt, GIRL_GROUPS[gt][0]); } else openCardView('IVE', 'Wonyoung'); }
   if (view === 'draw') { renderDrawResult([{ g: 'aespa', m: 'Karina', isNew: true }, { g: 'TWICE', m: 'Sana', isNew: false }, { g: 'NewJeans', m: 'Hanni', isNew: true }]); document.getElementById('draw-modal').style.display = 'flex'; }

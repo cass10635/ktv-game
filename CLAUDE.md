@@ -24,6 +24,7 @@
 - 2026-12-09：擁有者從 GitHub 網頁上傳了 A2O LITE（9 人）、BESTie（4 人）的圖，檔名有空白，名單裡也還沒有。檔名改成 `A2O_LITE_<成員>.jpg`、`BESTie_U ji.jpg` 改成 `BESTie_U-ji.jpg`，加進 `GIRL_GROUPS`（A2O LITE 的成員名照上傳的大寫），補了小圖。擁有者都從網頁上傳、不會跑 `make-thumbs.sh`：以後看到新上傳的圖，要檢查檔名、名單、小圖這三樣。
 - 2026-12-11：擁有者從網頁上傳了 izna 6 人的圖（檔名有空白、兩張是 `.jpeg`），改成 `izna_<成員>.jpg`（空白換 `_`），加進 `GIRL_GROUPS`（成員名照上傳的大寫），縮圖、補小圖。現在共 43 團；團體專屬風格的草稿（`tools/group-theme/`、`DESIGN-BRIEF.md` 的現況表）還是 42 團，沒有 izna，正式做風格時要補。副檔名也要檢查：遊戲只認 `.jpg`。
 - 2026-12-11：(G)I-DLE 改名，顯示成 `i-dle*`（先用 i-dle；風格包第二版的團名有星號，擁有者要全部統一加星號）。只改畫面上的名字：`GROUP_DISPLAY_NAME` + `groupLabel()`（抽卡結果、重複卡小標、蒐集冊團名、點開卡片）；`GIRL_GROUPS` 的 key、圖檔 `GIDLE_*.jpg` 不改，因為玩家存檔的卡片 key 是「團名_成員」，改了卡片會不見。以後有團改名照這個做。這團新上傳的照片檔名一樣要用 `GIDLE_<成員>.jpg`（遊戲用舊名找圖）。風格包那邊 convert.py 會把 `i-dle`／`g-i-dle` 對回 `(G)I-DLE`／`g-g-i-dle`。擁有者已請做風格包的 AI 重新設計這團。
+- 2026-12-21：淺色系風格的累積型題目（數字／動物／姓氏／顏色／植物）挑戰頁、結算頁原本還是深色面板，在 `fixes.css` 改淡色（寫死的灰字改成 class：`collect-rule`、`collect-empty`、`collect-preview.empty`）。「我的風格」視窗上面加固定的「返回主畫面」（在挑戰、結算頁打開的是「返回題目」，只關視窗）。挑戰頁加小重骰 `rerollPart`：注音題只換注音、歌詞題只換一句歌詞（答對紀錄清掉），一樣消耗 1 位隨機歌手；累積型不提供（擁有者決定）。預覽網址可加 `&task=<題目文字的一部分>` 指定題目（`view=task`、`view=settle`）。
 - 給使用者看圖的白板（Artifact，UIC-GITA 2026-12-09 開）：https://claude.ai/artifact/J2EeTqmd32qsUzrxgbtQxM 。放原圖縮小的畫質對照（原圖／750×1000／600×800）。
 
 - 2026-12-09：手機實測點開卡片會明顯先模糊一段才出現原圖。擁有者選了把原圖縮到 750×1000 以內（對照圖在上面的白板）：216 張縮小，36 MB → 23 MB；Display P3、Adobe RGB 的先轉成 sRGB 再拿掉設定檔。`make-thumbs.sh` 也會縮新上傳的原圖。

@@ -1,5 +1,5 @@
 // 由 tools/group-theme/build-theme.py 產生，不要手改
-window.GROUP_THEME_CSS = ['theme/theme.css?v=0bd80f86'];
+window.GROUP_THEME_CSS = ['theme/theme.css?v=6cf4decb'];
 
 // ==== tools/group-theme/pack43/icons.js ====
 // 由 convert.py 從 original/group_icons_all.json 產生，不要手改

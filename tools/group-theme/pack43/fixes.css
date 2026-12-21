@@ -30,3 +30,11 @@ body.b-pack.bg-light .input-field, body.b-pack.bg-light .history-tags-area { bac
 body.b-pack.bg-light .input-field::placeholder { color: color-mix(in srgb, var(--ink) 50%, #fff); }
 body.b-pack.bg-light .type-opt:not(.active) { background: #fff !important; color: color-mix(in srgb, var(--ink) 70%, #fff) !important; border-color: color-mix(in srgb, var(--ink) 22%, transparent) !important; }
 body.b-pack.bg-light .btn-add { background: color-mix(in srgb, var(--ink) 10%, #fff) !important; color: var(--ink) !important; }
+/* 累積型題目（數字／動物／姓氏／顏色／植物）的挑戰頁說明、結算頁輸入區：遊戲預設是深色面板和灰字，淺色系的團改淡色 */
+body.b-pack.bg-light .collect-box { background: color-mix(in srgb, var(--ink) 5%, #fff) !important; border-color: color-mix(in srgb, var(--hl, var(--c1)) 45%, transparent) !important; }
+body.b-pack.bg-light .collect-used { background: color-mix(in srgb, var(--ink) 6%, #fff) !important; border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+body.b-pack.bg-light .collect-rule, body.b-pack.bg-light .collect-hint { color: color-mix(in srgb, var(--ink) 80%, var(--bgc)) !important; }
+body.b-pack.bg-light .collect-empty, body.b-pack.bg-light .collect-preview.empty,
+body.b-pack.bg-light #task-reward { color: color-mix(in srgb, var(--ink) 62%, var(--bgc)) !important; }
+body.b-pack.bg-light .used-tag { background: color-mix(in srgb, var(--hl, var(--c1)) 10%, #fff) !important; }
+body.b-pack.bg-light #task-collect-info, body.b-pack.bg-light #task-answer-box { border-top-color: color-mix(in srgb, var(--ink) 25%, transparent) !important; }

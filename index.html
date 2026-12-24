@@ -300,6 +300,13 @@
         .gt-btn { margin-left: 8px; font: 800 11px 'Noto Sans TC', sans-serif; letter-spacing: 0; text-transform: none; padding: 2px 9px; border-radius: 999px;
                   border: 1px solid var(--hl, var(--accent)); background: transparent; color: var(--hl, var(--accent)); vertical-align: 3px; cursor: pointer; width: auto; }
         .gt-btn.on { background: var(--c1s, var(--c1, var(--accent))); border-color: var(--c1s, var(--c1, var(--accent))); color: var(--c1-ink, #fff); cursor: default; }
+        /* 蒐集冊排序：顏色跟「換上風格」一樣用風格的變數，沒套風格時用遊戲的 --accent */
+        #book-sort { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -8px 0 16px; }
+        #book-sort .bs-label { font-size: 12px; font-weight: 700; opacity: .75; margin-right: 2px; }
+        .sort-chip { font: 700 12px 'Noto Sans TC', sans-serif; letter-spacing: 0; text-transform: none; padding: 5px 11px; border-radius: 999px; width: auto; margin: 0;
+                     border: 1px solid var(--hl, var(--accent)); background: transparent; color: var(--hl, var(--accent)); cursor: pointer; }
+        .sort-chip.on { background: var(--c1s, var(--c1, var(--accent))); border-color: var(--c1s, var(--c1, var(--accent))); color: var(--c1-ink, #fff); }
+        .sort-chip.sort-dir { border-style: dashed; }
     </style>
 </head>
 <body>
@@ -406,6 +413,7 @@
         <button class="btn-sec" style="width:auto; margin:0;" onclick="showPage('page-home')">返回</button>
     </div>
     <div id="book-summary"></div>
+    <div id="book-sort"></div>
     <div id="collection-container"></div>
 </div>
 
@@ -2234,15 +2242,85 @@ function renderBookSummary() {
     box.appendChild(wrap);
 }
 
+// ==================== 蒐集冊排序 ====================
+// 排的是團的順序，團裡的成員照名單順序不動。選了哪一種只存本機（lsWrite），不存資料庫
+const BOOK_SORTS = {
+    def:  { label: '預設',       dirs: ['正序', '倒序'] },
+    own:  { label: '收集張數',   dirs: ['多→少', '少→多'] },
+    miss: { label: '差幾張集滿', dirs: ['少→多', '多→少'] },   // 已集滿的團不管哪個方向都排最後
+    name: { label: '團名',       dirs: ['A→Z', 'Z→A'] },
+};
+let bookSort = null;
+function getBookSort() {
+    if (!bookSort) {
+        const v = lsRead('bookSort');
+        bookSort = (v && BOOK_SORTS[v.k]) ? { k: v.k, rev: !!v.rev } : { k: 'def', rev: false };
+    }
+    return bookSort;
+}
+function setBookSort(k) {
+    const cur = getBookSort();
+    // 按目前這一種就換方向，按別種就從那一種的第一個方向開始
+    bookSort = (cur.k === k) ? { k, rev: !cur.rev } : { k, rev: false };
+    lsWrite('bookSort', bookSort);
+    renderCollection();
+}
+function sortedGroups() {
+    const { k, rev } = getBookSort();
+    const gs = Object.keys(GIRL_GROUPS);
+    const idx = new Map(gs.map((g, i) => [g, i]));
+    const size = g => GIRL_GROUPS[g].length;
+    const owned = g => GIRL_GROUPS[g].filter(m => collection[getSafeKey(g, m)]).length;
+    const nm = g => groupLabel(g).toLowerCase().replace(/[^a-z0-9]/g, '');
+    const sgn = rev ? -1 : 1;
+    const byIdx = (a, b) => idx.get(a) - idx.get(b);
+    let cmp;
+    if (k === 'own') cmp = (a, b) => sgn * (owned(b) - owned(a)) || size(a) - size(b) || byIdx(a, b);   // 同張數：人少的（比較快集滿）在前
+    else if (k === 'miss') cmp = (a, b) => {
+        const ca = isGroupComplete(a), cb = isGroupComplete(b);
+        if (ca !== cb) return ca ? 1 : -1;
+        return sgn * ((size(a) - owned(a)) - (size(b) - owned(b))) || byIdx(a, b);
+    };
+    else if (k === 'name') cmp = (a, b) => sgn * nm(a).localeCompare(nm(b)) || byIdx(a, b);
+    else cmp = (a, b) => sgn * byIdx(a, b);
+    return gs.sort(cmp);
+}
+function renderBookSort() {
+    const box = document.getElementById('book-sort');
+    if (!box) return;
+    const { k, rev } = getBookSort();
+    box.innerHTML = '';
+    const label = document.createElement('span');
+    label.className = 'bs-label';
+    label.textContent = '排序';
+    box.appendChild(label);
+    for (const key in BOOK_SORTS) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sort-chip' + (key === k ? ' on' : '');
+        b.textContent = BOOK_SORTS[key].label;
+        b.onclick = () => setBookSort(key);
+        box.appendChild(b);
+    }
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'sort-chip sort-dir';
+    d.textContent = '⇅ ' + BOOK_SORTS[k].dirs[rev ? 1 : 0];
+    d.title = '換方向';
+    d.onclick = () => setBookSort(k);
+    box.appendChild(d);
+}
+
 function renderCollection() {
     renderBookSummary();
+    renderBookSort();
 
     const container = document.getElementById('collection-container');
     if(!container) return;
     
     container.innerHTML = "";
     
-    for(let g in GIRL_GROUPS) {
+    for(const g of sortedGroups()) {
         const isComp = isGroupComplete(g);
         const ownedCount = GIRL_GROUPS[g].filter(m => collection[getSafeKey(g, m)]).length;
         const groupDupes = GIRL_GROUPS[g].reduce((s, m) => {

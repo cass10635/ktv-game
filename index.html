@@ -230,20 +230,6 @@
         }
         .draw-card-wrap.is-new { border-color: #ffc107 !important; box-shadow: 0 0 12px rgba(255,193,7,0.6); }
 
-        /* 蒐集冊：重複卡片區 */
-        #book-summary {
-            background: #1a1a1a; border: 1px solid #333; border-radius: 12px;
-            padding: 12px; margin-bottom: 20px; text-align: left;
-        }
-        .dupe-wrap {
-            display: flex; flex-wrap: wrap; gap: 6px;
-            max-height: 160px; overflow-y: auto; margin-top: 8px;
-        }
-        .dupe-chip {
-            font-size: 11px; padding: 4px 8px; border-radius: 12px; cursor: pointer;
-            background: rgba(255, 215, 0, 0.12); color: var(--gold); border: 1px solid var(--gold);
-        }
-        .dupe-chip:hover { background: rgba(255, 215, 0, 0.25); }
         .member-card.has-dupe { border-color: var(--gold); }
 
         /* 抽卡結果的圖片樣式 */
@@ -307,6 +293,9 @@
                      border: 1px solid var(--hl, var(--accent)); background: transparent; color: var(--hl, var(--accent)); cursor: pointer; }
         .sort-chip.on { background: var(--c1s, var(--c1, var(--accent))); border-color: var(--c1s, var(--c1, var(--accent))); color: var(--c1-ink, #fff); }
         .sort-chip.sort-dir { border-style: dashed; }
+        #book-top { position: fixed; right: 16px; bottom: 24px; z-index: 150; width: 46px; height: 46px; margin: 0; padding: 0; border-radius: 50%; display: none; align-items: center; justify-content: center;
+                    font: 900 20px sans-serif; border: none; cursor: pointer; background: var(--c1s, var(--c1, var(--accent))); color: var(--c1-ink, #fff); box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+        #book-top.show { display: flex; }
     </style>
 </head>
 <body>
@@ -412,9 +401,9 @@
         <h2 style="margin:0;">成員蒐集冊</h2>
         <button class="btn-sec" style="width:auto; margin:0;" onclick="showPage('page-home')">返回</button>
     </div>
-    <div id="book-summary"></div>
     <div id="book-sort"></div>
     <div id="collection-container"></div>
+    <button type="button" id="book-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="回到頂端">↑</button>
 </div>
 
 <div id="draw-modal">
@@ -2195,53 +2184,6 @@ function drawCards(count) {
 }
 
 // 蒐集冊上方：不重複張數 + 重複卡片清單
-function renderBookSummary() {
-    const box = document.getElementById('book-summary');
-    if(!box) return;
-    box.innerHTML = "";
-
-    const uniq = countUniqueOwned(collection);
-    const dupes = countDupes(collection);
-
-    const title = document.createElement('div');
-    title.style.cssText = "font-weight:bold; color:var(--highlight); font-size:14px;";
-    title.textContent = `📊 不重複卡片 ${uniq} / ${getTotalMemberCount()} 張`;
-    box.appendChild(title);
-
-    const sub = document.createElement('div');
-    sub.style.cssText = "font-size:13px; color:var(--gold); margin-top:6px;";
-    sub.textContent = `♻️ 重複卡片 ${dupes} 張`;
-    box.appendChild(sub);
-
-    const dupeList = [];
-    for(let g in GIRL_GROUPS) {
-        GIRL_GROUPS[g].forEach(m => {
-            const num = collection[getSafeKey(g, m)] || 0;
-            if(num > 1) dupeList.push({ g, m, extra: num - 1 });
-        });
-    }
-    dupeList.sort((a, b) => b.extra - a.extra);
-
-    if(dupeList.length === 0) {
-        const empty = document.createElement('div');
-        empty.style.cssText = "font-size:12px; color:#888; margin-top:6px;";
-        empty.textContent = "目前沒有重複的卡片";
-        box.appendChild(empty);
-        return;
-    }
-
-    const wrap = document.createElement('div');
-    wrap.className = "dupe-wrap";
-    dupeList.forEach(d => {
-        const chip = document.createElement('span');
-        chip.className = "dupe-chip";
-        chip.textContent = `${d.m}（${groupLabel(d.g)}）+${d.extra}`;
-        chip.onclick = () => openCardView(d.g, d.m);
-        wrap.appendChild(chip);
-    });
-    box.appendChild(wrap);
-}
-
 // ==================== 蒐集冊排序 ====================
 // 排的是團的順序，團裡的成員照名單順序不動。選了哪一種只存本機（lsWrite），不存資料庫
 const BOOK_SORTS = {
@@ -2312,7 +2254,6 @@ function renderBookSort() {
 }
 
 function renderCollection() {
-    renderBookSummary();
     renderBookSort();
 
     const container = document.getElementById('collection-container');
@@ -2400,7 +2341,23 @@ function renderCollection() {
         sec.appendChild(grid);
         container.appendChild(sec);
     }
+    updateBookScroll();
 }
+
+// 蒐集冊往下滑超過約一個畫面，右下角才出現「回到頂端」鈕
+function updateBookScroll() {
+    const page = document.getElementById('page-book');
+    const topBtn = document.getElementById('book-top');
+    if (!topBtn) return;
+    topBtn.classList.toggle('show', !!page && page.classList.contains('active') && window.scrollY > 600);
+}
+
+let bookScrollQueued = false;
+window.addEventListener('scroll', () => {
+    if (bookScrollQueued) return;
+    bookScrollQueued = true;
+    requestAnimationFrame(() => { bookScrollQueued = false; updateBookScroll(); });
+}, { passive: true });
 
 function openCardView(group, member) {
     const imgEl = document.getElementById('view-img');

@@ -31,7 +31,7 @@
 
 **挑戰畫面 `#page-challenge`**：`.task-box`（題目框）、`.btn-main`（挑戰成功）、`.btn-sec`。
 
-**蒐集冊 `#page-book`**：`#book-summary`（總進度）、`.group-section`（一團一區，集滿的多一個 `.group-complete`）、`.group-name`（團名）、`.member-card`（成員小卡格子，擁有的多一個 `.owned`）、`.card-thumb`（小卡圖）。
+**蒐集冊 `#page-book`**：`.group-section`（一團一區，集滿的多一個 `.group-complete`）、`.group-name`（團名）、`.member-card`（成員小卡格子，擁有的多一個 `.owned`）、`.card-thumb`（小卡圖）。
 
 **點開卡片／抽到卡片**：`.card-view-content`（放大的卡片框）、`.card-big-img`、`.card-big-name`（成員名）、`.card-big-group`（團名）、`.draw-card-wrap`（抽卡結果，新卡多 `.is-new`）。
 

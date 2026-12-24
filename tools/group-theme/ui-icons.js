@@ -19,7 +19,8 @@ window.UIIcons = (function(){
   let st = null, obs = null;
   const re = /(☁️|☁|♻️|♻|🎤|📕|🃏|📊|👑|🎲|✨)/u;
   const swap = node => {
-    if (node.nodeType !== 3 || !re.test(node.nodeValue) || node.parentNode?.closest?.('script,style,textarea,input')) return;
+    // 同一批變動裡先被移出畫面（或已經換過）的文字節點沒有 parentNode，跳過
+    if (node.nodeType !== 3 || !node.parentNode || !re.test(node.nodeValue) || node.parentNode?.closest?.('script,style,textarea,input')) return;
     const frag = document.createDocumentFragment();
     node.nodeValue.split(re).forEach(part => {
       if (EMO[part]) { const s = document.createElement('span'); s.className = 'ti ti-' + EMO[part]; s.setAttribute('aria-hidden', 'true'); s.dataset.e = part; frag.appendChild(s); }

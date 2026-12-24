@@ -7,7 +7,7 @@
 - 擁有者同意：改好、在本機測過，可以直接推 `main`，不用開 PR。推上去約半分鐘網址就更新，等於直接上線。
 - commit 作者用 `cass10635 <145196825+cass10635@users.noreply.github.com>`（repo 是 public，不要用公司 email）。
 - 本機測試不要連正式資料庫：把 Firebase 的三行 `<script>` 換成假的記憶體版本再開本機伺服器測。
-- 新增成員時要放兩張圖：`images/<團名>_<成員>.jpg`（原圖），再跑 `bash tools/make-thumbs.sh`：超過 750×1000 的原圖會縮小（有色彩設定檔的先轉 sRGB），並產生 `images/thumbs/` 的小圖。團名的空白換成 `_`，其他非英數字元拿掉（見 `getCardImage`）。
+- 新增成員時要放兩張圖：`images/<團名>_<成員>.jpg`（原圖），再跑 `bash tools/make-thumbs.sh`：超過 750×1000 的原圖會縮小（有色彩設定檔的先轉 sRGB），並產生 `images/thumbs/` 的小圖。團名的空白換成 `_`，其他非英數字元拿掉（見 `getCardImage`）。小圖預設從上方裁成正方形，臉比較低的會只剩頭頂：新圖先跑 `uv run tools/find-faces.py <檔名…>`（只給新的檔名，全部跑會列出一堆已經看過、偵測抓錯的），建議的行寫進 `tools/thumb-crop.txt`、刪掉那張小圖再跑 `make-thumbs.sh`，親眼看新小圖有沒有臉（偵測常抓到身體或背景，抓錯就看原圖自己填數字）。偵測不到臉的也要自己看。
 
 ## 決定與待辦
 
@@ -37,6 +37,8 @@
   - `GroupTheme.apply(團名)`／`clear()` 換風格不用重新整理（登出是 `location.reload()`）；表情符號圖示可以換回（`UIIcons.on/off`）。預設用團名字樣（有 LOGO SVG 的團）。登入比風格檔快時 `initMyTheme` 會等它載完再套。
   - 結算頁的歌手輸入列、輸入框風格包沒設計，淺色系的團在 fixes.css 改成白底。
 - 2026-12-11：擁有者決定拿掉標題的版本號（分頁標題、登入頁大標題原本是「V74」）。本機存檔 key 的 `v73_`／`v70_` 不是版本號顯示，不能改（改了讀不到舊存檔）。
+
+- 2026-12-24：蒐集冊小圖改成對臉裁切。原本一律從上方裁成正方形，臉比較低的只剩頭頂；32 張改照 `tools/thumb-crop.txt` 裁（其他小圖不動）；新圖的做法見「規則」新增成員那條。前後對照的白板（Artifact，UIC-GITA 2026-12-24 開）：https://claude.ai/artifact/7214JRunZnFSS3RpE6YShx 。
 
 ### 團體風格的規則
 
